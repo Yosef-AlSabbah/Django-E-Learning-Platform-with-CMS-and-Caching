@@ -8,7 +8,15 @@
     <p><a href="{% url 'manage_course_list' %}">{% translate "Courses you teach" %}</a></p>
     <h1>{{ course.title }}</h1>
   </div>
-  <a class="button secondary" href="{% url 'student_course_detail_module' course.id module.id %}">{% icon "eye" %}{% translate "View as a student" %}</a>
+  <div class="row">
+    {% if course.is_published %}<span class="tag good">{% translate "Published" %}</span>{% else %}<span class="tag">{% translate "Draft" %}</span>{% endif %}
+    <a class="button secondary" href="{% url 'student_course_detail_module' course.id module.id %}">{% icon "eye" %}{% translate "View as a student" %}</a>
+    <form action="{% url 'course_publish' course.id %}" method="post">
+      {% csrf_token %}
+      {% if course.is_published %}<button class="button secondary" type="submit" name="publish" value="0">{% translate "Unpublish" %}</button>
+      {% else %}<button class="button" type="submit" name="publish" value="1">{% translate "Publish" %}</button>{% endif %}
+    </form>
+  </div>
 </div>
 <div class="player">
   <section class="stack" aria-labelledby="modules-heading">

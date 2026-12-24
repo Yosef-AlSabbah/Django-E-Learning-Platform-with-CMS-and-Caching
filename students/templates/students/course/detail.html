@@ -6,12 +6,14 @@
   <details class="outline" open>
     <summary>{{ course.title }}{% icon "down" %}</summary>
     <nav aria-label="{% translate 'Modules' %}">
+      {% if enrolled and progress.total %}{% include "students/progress.html" %}{% endif %}
       <ol class="outline-list">
         {% for item in modules %}
-          <li><a href="{% url 'student_course_detail_module' course.id item.id %}" {% if item == module %}aria-current="page"{% endif %}><span class="outline-number">{{ forloop.counter }}</span><span>{{ item.title }}</span></a></li>
+          <li><a href="{% url 'student_course_detail_module' course.id item.id %}" {% if item == module %}aria-current="page"{% endif %}><span class="outline-number">{{ forloop.counter }}</span><span>{{ item.title }}</span>{% if item.is_finished %}<span class="outline-done">{% icon "check" %}<span class="visually-hidden">{% translate "Finished" %}</span></span>{% endif %}</a></li>
         {% endfor %}
       </ol>
       <div class="outline-links">
+        {% if certificate %}<a href="{{ certificate.get_absolute_url }}">{% icon "award" %}{% translate "Your certificate" %}</a>{% endif %}
         <a href="{% url 'chat:course_chat_room' course.id %}">{% icon "chat" %}{% translate "Class chat" %}</a>
         <a href="{{ course.get_absolute_url }}">{% icon "book" %}{% translate "About this course" %}</a>
       </div>
@@ -28,6 +30,14 @@
               <section class="lesson-item" id="lesson-{{ content.id }}">
                 <h2>{{ item.title }}</h2>
                 {{ item.render }}
+                {% if enrolled %}
+                  <form class="lesson-done" action="{% url 'student_lesson' content.id %}" method="post">
+                    {% csrf_token %}
+                    {% if content.is_done %}<span class="tag good">{% icon "check" %}{% translate "Done" %}</span>
+                      <button class="text-button" type="submit" name="done" value="0">{% translate "Not done yet" %}<span class="visually-hidden">: {{ item.title }}</span></button>
+                    {% else %}<button class="button secondary" type="submit" name="done" value="1">{% icon "check" %}{% translate "Mark as done" %}<span class="visually-hidden">: {{ item.title }}</span></button>{% endif %}
+                  </form>
+                {% endif %}
               </section>
             {% endif %}{% endwith %}
           {% empty %}
@@ -37,7 +47,12 @@
       </article>
       <nav class="pager" aria-label="{% translate 'Between modules' %}">
         {% if previous_module %}<a class="button secondary" href="{% url 'student_course_detail_module' course.id previous_module.id %}">{% icon "previous" %}{{ previous_module.title }}</a>{% endif %}
-        {% if next_module %}<a class="button" href="{% url 'student_course_detail_module' course.id next_module.id %}">{{ next_module.title }}{% icon "next" %}</a>{% endif %}
+        {% if enrolled and contents and not module.is_finished %}
+          <form action="{% url 'student_module_finish' course.id module.id %}" method="post">
+            {% csrf_token %}
+            <button class="button" type="submit">{% if next_module %}{% translate "Finish module and continue" %}{% icon "next" %}{% else %}{% translate "Finish module" %}{% icon "check" %}{% endif %}</button>
+          </form>
+        {% elif next_module %}<a class="button" href="{% url 'student_course_detail_module' course.id next_module.id %}">{{ next_module.title }}{% icon "next" %}</a>{% endif %}
       </nav>
     {% else %}
       <div class="empty">

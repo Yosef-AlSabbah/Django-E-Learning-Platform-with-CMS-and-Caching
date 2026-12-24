@@ -6,8 +6,14 @@
 <div class="course-page">
   <aside class="course-side">
     {% include "includes/cover.html" %}
+    {% if not course.is_published %}<p class="notice">{% translate "Draft: only you and enrolled students can see this page." %}</p>{% endif %}
     {% if can_access %}
       <a class="button large block" href="{% url 'student_course_detail' course.id %}">{% translate "Go to the lessons" %}</a>
+      {% if enrolled %}
+        <form action="{% url 'student_leave' course.id %}" method="post" data-confirm="{% translate 'Leave this course? Your progress is kept if you enrol again.' %}">
+          {% csrf_token %}<button class="text-button" type="submit">{% translate "Leave this course" %}</button>
+        </form>
+      {% endif %}
     {% elif user.is_authenticated %}
       <form action="{% url 'student_enroll_course' %}" method="post">
         {% csrf_token %}{{ enroll_form }}

@@ -9,6 +9,8 @@ from django.db import transaction
 from chat.models import Message
 from courses import demo
 from courses.models import Content, Course, File, Image, Module, Subject, Text, Video
+from students.models import Completion
+from students.progress import award_certificate
 
 PASSWORD = 'learn-together'  # noqa: S105 - public on purpose, local use only
 
@@ -50,6 +52,7 @@ class Command(BaseCommand):
             course = Course.objects.create(
                 owner=people[data['owner']],
                 subject=subjects[data['subject']],
+                status=Course.Status.PUBLISHED,
                 **{key: data[key] for key in ('title', 'slug', 'overview')},
             )
             for title, description, items in data['modules']:
@@ -60,6 +63,16 @@ class Command(BaseCommand):
             course.students.add(*(students[1:] if position < 2 else students[: position + 1]))
             for username, text in demo.CHAT.get(course.slug, []):
                 Message.objects.create(user=people[username], course=course, content=text)
+
+        self.create_progress(people['demo-student'])
+
+    def create_progress(self, student):
+        for slug, share in demo.PROGRESS.items():
+            course = student.courses_joined.get(slug=slug)
+            contents = list(Content.objects.filter(module__course=course).order_by('module', 'pk'))
+            for content in contents[: round(len(contents) * share)]:
+                Completion.objects.create(user=student, content=content)
+            award_certificate(student, course)
 
     def create_user(self, username, first_name, last_name):
         user, created = User.objects.get_or_create(

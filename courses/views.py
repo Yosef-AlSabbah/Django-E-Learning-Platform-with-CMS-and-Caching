@@ -3,8 +3,9 @@ import json
 from django.apps import apps
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+from django.core.paginator import Paginator
 from django.db import transaction
-from django.db.models import Count
+from django.db.models import Count, Q
 from django.http import FileResponse, Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse, reverse_lazy
@@ -86,6 +87,29 @@ class CourseDeleteView(OwnerMixin, InstructorMixin, DeleteView):
     def form_valid(self, form):
         messages.success(self.request, _('Course deleted.'))
         return super().form_valid(form)
+
+
+class CoursePublishView(InstructorMixin, View):
+    """Show a course in the catalogue, or take it out again."""
+
+    def post(self, request, *args, **kwargs):
+        course = get_object_or_404(Course, pk=kwargs['pk'], owner=request.user)
+        publish = request.POST.get('publish') == '1'
+        if publish and not Content.objects.filter(module__course=course).exists():
+            messages.error(request, _('Add at least one lesson before you publish.'))
+        else:
+            course.status = Course.Status.PUBLISHED if publish else Course.Status.DRAFT
+            course.save(update_fields=['status'])
+            if publish:
+                messages.success(request, _('Published. Students can find the course now.'))
+            else:
+                messages.success(
+                    request, _('Back to draft. Only students who already joined can open it.')
+                )
+        module = course.modules.first()
+        if module:
+            return redirect('module_content_list', module.pk)
+        return redirect('manage_course_list')
 
 
 class CourseModuleUpdateView(InstructorMixin, TemplateResponseMixin, View):
@@ -266,11 +290,16 @@ class ItemFileView(LoginRequiredMixin, View):
         return response
 
 
-def list_courses(**filters):
-    return list(
-        Course.objects.filter(**filters)
+def published_courses():
+    """Annotation: how many published courses a subject has."""
+    return Count('courses', filter=Q(courses__status=Course.Status.PUBLISHED))
+
+
+def catalogue():
+    return (
+        Course.objects.published()
         .select_related('subject', 'owner')
-        .annotate(total_modules=Count('modules'))
+        .annotate(total_modules=Count('modules', distinct=True))
     )
 
 
@@ -278,33 +307,67 @@ class HomeView(TemplateView):
     template_name = 'home.html'
 
     def get_context_data(self, **kwargs):
-        courses = cached_catalogue('courses:all', list_courses)
-        return super().get_context_data(courses=courses[:8], **kwargs)
+        courses = cached_catalogue('newest', lambda: list(catalogue()[:8]))
+        return super().get_context_data(courses=courses, **kwargs)
 
 
 class CourseListView(TemplateResponseMixin, View):
-    model = Course
+    """The catalogue: by subject, by search words, newest or most popular first."""
+
     template_name = 'courses/course/list.html'
+    page_size = 12
+    orders = {
+        'newest': ('-created', '-pk'),
+        # Enrolments do not refresh the cache, so this may lag a few minutes.
+        'popular': ('-total_students', '-created', '-pk'),
+    }
+
+    def get_courses(self, subject, words, order):
+        courses = catalogue()
+        if subject:
+            courses = courses.filter(subject=subject)
+        for word in words:
+            courses = courses.filter(
+                Q(title__icontains=word)
+                | Q(overview__icontains=word)
+                | Q(subject__title__icontains=word)
+                | Q(owner__first_name__icontains=word)
+                | Q(owner__last_name__icontains=word)
+                | Q(pk__in=Module.objects.filter(title__icontains=word).values('course'))
+            )
+        if order == 'popular':
+            courses = courses.annotate(total_students=Count('students', distinct=True))
+        return courses.order_by(*self.orders[order])
 
     def get(self, request, *args, **kwargs):
         subjects = cached_catalogue(
             'subjects',
-            lambda: list(Subject.objects.annotate(total_courses=Count('courses'))),
+            lambda: list(Subject.objects.annotate(total_courses=published_courses())),
         )
         slug = kwargs.get('subject') or request.GET.get('subject')
         subject = get_object_or_404(Subject, slug=slug) if slug else None
+        query = request.GET.get('q', '').strip()[:100]
+        order = request.GET.get('order')
+        if order not in self.orders:
+            order = 'newest'
 
-        if subject:
-            courses = cached_catalogue(
-                f'courses:{subject.pk}', lambda: list_courses(subject=subject)
-            )
+        if query:
+            courses = self.get_courses(subject, query.split()[:8], order)
         else:
-            courses = cached_catalogue('courses:all', list_courses)
+            # Only fixed combinations are cached, never free text.
+            courses = cached_catalogue(
+                f'courses:{subject.pk if subject else "all"}:{order}',
+                lambda: list(self.get_courses(subject, [], order)),
+            )
+        page = Paginator(courses, self.page_size).get_page(request.GET.get('page'))
         return self.render_to_response(
             {
                 'subjects': subjects,
                 'subject': subject,
-                'courses': courses,
+                'courses': page.object_list,
+                'page_obj': page,
+                'query': query,
+                'order': order,
             }
         )
 
@@ -312,11 +375,17 @@ class CourseListView(TemplateResponseMixin, View):
 class CourseDetailView(DetailView):
     template_name = 'courses/course/detail.html'
     context_object_name = 'course'
-    queryset = Course.objects.select_related('subject', 'owner')
+
+    def get_queryset(self):
+        return Course.objects.visible_to(self.request.user).select_related('subject', 'owner')
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['enroll_form'] = CourseEnrollForm(initial={'course': self.object})
         context['modules'] = self.object.modules.all()
-        context['can_access'] = self.object.can_access(self.request.user)
+        user = self.request.user
+        context['can_access'] = self.object.can_access(user)
+        context['enrolled'] = (
+            user.is_authenticated and self.object.students.filter(pk=user.pk).exists()
+        )
         return context

@@ -13,7 +13,7 @@
         <div class="notebook" aria-hidden="true">{% cover_art course.slug course.subject_id %}</div>
         <div class="grow">
           <h2>{{ course.title }}</h2>
-          <p class="meta">{% block course_meta %}<span>{{ course.subject.title }}</span>{% endblock %}</p>
+          <p class="meta">{% block course_meta %}{% if course.is_published %}<span class="tag good">{% translate "Published" %}</span>{% else %}<span class="tag">{% translate "Draft" %}</span>{% endif %}<span>{{ course.subject.title }}</span>{% endblock %}</p>
         </div>
         <div class="row">
           {% with module=course.modules.first %}

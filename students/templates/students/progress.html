@@ -1,0 +1,4 @@
+{% load i18n %}<div class="progress">
+  <progress max="100" value="{{ progress.percent }}" aria-label="{% translate 'Progress in this course' %}">{{ progress.percent }}%</progress>
+  <span>{% blocktranslate with done=progress.done total=progress.total %}{{ done }} of {{ total }} done{% endblocktranslate %}</span>
+</div>

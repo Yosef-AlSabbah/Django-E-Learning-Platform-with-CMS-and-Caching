@@ -1,0 +1,16 @@
+{% load course i18n %}<ul class="shelf">
+  {% for course in courses %}
+    <li class="course-card">
+      {% include "includes/cover.html" %}
+      <div>
+        <h3 class="card-title"><a href="{% url 'student_course_detail' course.id %}">{{ course.title }}</a></h3>
+        <p class="meta"><span>{{ course.owner|person }}</span></p>
+        {% if course.progress.finished %}
+          {% if course.certificate %}<p class="card-action"><a href="{{ course.certificate.get_absolute_url }}">{% icon "award" %}{% translate "Certificate" %}</a></p>{% endif %}
+        {% elif course.progress.total %}
+          {% include "students/progress.html" with progress=course.progress %}
+        {% endif %}
+      </div>
+    </li>
+  {% endfor %}
+</ul>

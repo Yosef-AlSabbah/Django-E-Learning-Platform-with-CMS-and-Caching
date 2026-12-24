@@ -9,9 +9,11 @@ class SubjectSerializer(serializers.ModelSerializer):
     popular_courses = serializers.SerializerMethodField()
 
     def get_popular_courses(self, obj):
-        courses = obj.courses.annotate(total_students=Count('students')).order_by(
-            '-total_students', 'title'
-        )[:3]
+        courses = (
+            obj.courses.published()
+            .annotate(total_students=Count('students'))
+            .order_by('-total_students', 'title')[:3]
+        )
         return [f'{course.title} ({course.total_students})' for course in courses]
 
     class Meta:

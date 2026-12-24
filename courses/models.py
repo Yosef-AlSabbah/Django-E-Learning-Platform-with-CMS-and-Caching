@@ -4,8 +4,10 @@ from django.contrib.auth.models import User
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
 from django.db import models
+from django.db.models import Q
 from django.template.loader import render_to_string
 from django.urls import reverse
+from django.utils.translation import gettext_lazy as _
 
 from .fields import OrderField
 from .validators import (
@@ -28,14 +30,36 @@ class Subject(models.Model):
         return self.title
 
 
+class CourseQuerySet(models.QuerySet):
+    def published(self):
+        return self.filter(status=Course.Status.PUBLISHED)
+
+    def visible_to(self, user):
+        """Published courses, plus drafts the user teaches or already joined."""
+        if not user.is_authenticated:
+            return self.published()
+        if user.is_superuser:
+            return self
+        # A subquery keeps later joins and counts free of duplicate rows.
+        joined = Course.students.through.objects.filter(user=user).values('course')
+        return self.filter(Q(status=Course.Status.PUBLISHED) | Q(owner=user) | Q(pk__in=joined))
+
+
 class Course(models.Model):
+    class Status(models.TextChoices):
+        DRAFT = 'draft', _('Draft')
+        PUBLISHED = 'published', _('Published')
+
     owner = models.ForeignKey(User, related_name='courses_created', on_delete=models.CASCADE)
     subject = models.ForeignKey(Subject, related_name='courses', on_delete=models.CASCADE)
     title = models.CharField(max_length=200)
     slug = models.SlugField(max_length=200, unique=True, validators=[validate_course_slug])
     overview = models.TextField()
+    status = models.CharField(max_length=10, choices=Status, default=Status.DRAFT, db_index=True)
     created = models.DateTimeField(auto_now_add=True)
     students = models.ManyToManyField(User, related_name='courses_joined', blank=True)
+
+    objects = CourseQuerySet.as_manager()
 
     class Meta:
         ordering = ['-created']
@@ -45,6 +69,10 @@ class Course(models.Model):
 
     def get_absolute_url(self):
         return reverse('course_detail', args=[self.slug])
+
+    @property
+    def is_published(self):
+        return self.status == self.Status.PUBLISHED
 
     def can_access(self, user):
         """Whether the user may open the lessons, files and chat."""

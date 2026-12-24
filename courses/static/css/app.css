@@ -651,3 +651,45 @@ input[type="checkbox"], input[type="radio"] { inline-size: 1.25rem; block-size: 
   .outline-list a[aria-current], .filters a[aria-current] { outline: 2px solid; }
 }
 [dir="rtl"] .flip { transform: scaleX(-1); }
+
+/* Search */
+
+.search { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-block-end: 1.25rem; }
+.search input[type="search"] { flex: 1 1 16rem; inline-size: auto; }
+.search select { flex: 0 1 13rem; inline-size: auto; }
+
+/* Progress */
+
+.progress { display: grid; gap: 0.3rem; margin-block-start: 0.6rem; font-size: 0.95rem; color: var(--soft); }
+.progress progress { appearance: none; inline-size: 100%; block-size: 0.6rem; border: 0; border-radius: 0.3rem; overflow: hidden; background: var(--line); }
+.progress progress::-webkit-progress-bar { background: var(--line); }
+.progress progress::-webkit-progress-value { background: var(--good); border-radius: 0.3rem; }
+.progress progress::-moz-progress-bar { background: var(--good); border-radius: 0.3rem; }
+.outline-done { margin-inline-start: auto; color: var(--good); }
+.outline-list a[aria-current] .outline-done { color: inherit; }
+.lesson-done { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem; min-block-size: 2.75rem; margin-block-start: 1.5rem; }
+.card-action { position: relative; z-index: 2; margin-block-start: 0.4rem; }
+.card-action a { display: inline-flex; align-items: center; gap: 0.4rem; }
+
+/* Certificates: always on paper, in both themes and in print */
+
+.certificate { display: grid; max-inline-size: 60rem; margin-inline: auto; background: #fffdf6; color: #18213d; box-shadow: var(--shadow); }
+.certificate-art { position: relative; min-block-size: 7rem; }
+.certificate-art .cover-art { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+.certificate-body { margin: 1rem; padding: clamp(1.5rem, 5vw, 3.5rem); outline: 1px solid #18213d; }
+.certificate h1 { margin-block: 0.4rem 1rem; padding-block-end: 0.6rem; border-block-end: 2px solid #d8434e; font-size: clamp(2rem, 1.2rem + 3.5vw, 3.4rem); }
+.certificate-course { margin-block: 0.3rem 2rem; font: 700 clamp(1.3rem, 1rem + 1.4vw, 1.9rem)/1.25 var(--display); }
+.certificate dl { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin: 0; }
+.certificate dt { color: #454e6b; font-size: 0.95rem; }
+.certificate dd { margin: 0; font-weight: 600; }
+.certificate-code { margin-block-start: 2rem; color: #454e6b; font-size: 0.85rem; overflow-wrap: anywhere; }
+@media (min-width: 48rem) { .certificate { grid-template-columns: 14rem 1fr; } }
+
+@media print {
+  .site-header, .site-footer, .notices, .no-print, .skip-link { display: none !important; }
+  body { background: #ffffff; }
+  .main { padding: 0; }
+  .certificate { box-shadow: none; grid-template-columns: 12rem 1fr; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  @page { size: landscape; margin: 1.2cm; }
+}
+.later { margin-block-start: 3.5rem; }
