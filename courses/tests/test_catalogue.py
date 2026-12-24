@@ -24,7 +24,9 @@ class CatalogueTests(TestCase):
         music, physics = make_subject(title='Music'), make_subject(title='Physics')
         make_course(title='Harmony', subject=music)
         make_course(title='Optics', subject=physics)
-        self.assertEqual(self.titles(reverse('course_list_subject', args=[music.slug])), ['Harmony'])
+        self.assertEqual(
+            self.titles(reverse('course_list_subject', args=[music.slug])), ['Harmony']
+        )
         self.assertEqual(self.titles(f'/course/?subject={physics.slug}'), ['Optics'])
 
     def test_unknown_subject_is_not_found(self):
@@ -60,7 +62,9 @@ class CatalogueTests(TestCase):
         self.client.force_login(student)
         self.assertContains(self.client.get(url), reverse('student_enroll_course'))
         course.students.add(student)
-        self.assertContains(self.client.get(url), reverse('student_course_detail', args=[course.pk]))
+        self.assertContains(
+            self.client.get(url), reverse('student_course_detail', args=[course.pk])
+        )
 
     def test_slugs_that_would_hide_site_pages_are_refused(self):
         course = make_course()

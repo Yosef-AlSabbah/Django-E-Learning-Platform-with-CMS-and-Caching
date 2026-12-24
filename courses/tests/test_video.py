@@ -14,7 +14,10 @@ class VideoTests(SimpleTestCase):
             'https://vimeo.com/76979871': ('embed', 'https://player.vimeo.com/video/76979871'),
             'https://cdn.example.com/a.MP4?x=1': ('file', 'https://cdn.example.com/a.MP4?x=1'),
             'https://example.com/talk': ('link', 'https://example.com/talk'),
-            'https://www.youtube.com/watch?v="><script>': ('link', 'https://www.youtube.com/watch?v="><script>'),
+            'https://www.youtube.com/watch?v="><script>': (
+                'link',
+                'https://www.youtube.com/watch?v="><script>',
+            ),
             'javascript:alert(1)': ('link', ''),
         }
         for url, expected in cases.items():

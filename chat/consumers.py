@@ -65,13 +65,16 @@ class ChatConsumer(AsyncWebsocketConsumer):
         message = await Message.objects.acreate(
             user=self.user, course_id=self.course_id, content=content
         )
-        await self.channel_layer.group_send(self.room_group_name, {
-            'type': 'chat_message',
-            'id': message.pk,
-            'message': message.content,
-            'user': self.user.get_username(),
-            'datetime': message.sent_on.isoformat(),
-        })
+        await self.channel_layer.group_send(
+            self.room_group_name,
+            {
+                'type': 'chat_message',
+                'id': message.pk,
+                'message': message.content,
+                'user': self.user.get_username(),
+                'datetime': message.sent_on.isoformat(),
+            },
+        )
 
     async def chat_message(self, event):
         await self.send(text_data=json.dumps(event))

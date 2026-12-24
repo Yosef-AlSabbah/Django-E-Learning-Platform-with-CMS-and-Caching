@@ -1,53 +1,28 @@
-# Ignore PyCharm specific files
-.idea/
-*.iml
-
-# Ignore Python compiled files
+# Python
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
-
-# Ignore virtual environments
+*.py[cod]
 venv/
-.env/
+.venv/
 env/
 
-# Ignore environment variables file
+# Local configuration and data
 .env
-
-# Ignore database files
 *.sqlite3
 *.db
-
-# Ignore migrations cache (keep actual migrations)
-**/migrations/__pycache__/
-**/migrations/*.pyc
-
-# Ignore logs
+*.rdb
 *.log
-logs/
-debug.log
+/media/
+/staticfiles/
 
-# Ignore media and static files (if generated dynamically)
-media/
-staticfiles/
-
-# Ignore Docker files
-.dockerignore
-
-# Ignore coverage and testing files
+# Tests
 .coverage
-*.cover
-htmlcov/
-nosetests.xml
+.coverage.*
 coverage.xml
-*.mo
-*.pot
+htmlcov/
+.ruff_cache/
 
-# Ignore compiled UI files (if using PyQt or similar)
-*.qrc
-*.ui
-
-# Ignore Jupyter Notebook checkpoints (if applicable)
-.ipynb_checkpoints/
+# Editors and systems
+.idea/
+.vscode/
+*.iml
+.DS_Store

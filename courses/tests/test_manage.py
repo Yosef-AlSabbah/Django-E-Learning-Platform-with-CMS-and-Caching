@@ -53,7 +53,10 @@ class AccessTests(InstructorTestCase):
             ('get', reverse('course_module_update', args=[self.course.pk])),
             ('get', reverse('module_content_list', args=[self.module.pk])),
             ('get', self.create_url('text')),
-            ('get', reverse('module_content_update', args=[self.module.pk, 'text', content.object_id])),
+            (
+                'get',
+                reverse('module_content_update', args=[self.module.pk, 'text', content.object_id]),
+            ),
             ('post', reverse('module_content_delete', args=[content.pk])),
         ]
 
@@ -103,12 +106,22 @@ class CourseTests(InstructorTestCase):
         self.assertEqual((Message.objects.count(), Text.objects.count()), (0, 0))
 
     def test_modules_are_added_through_the_formset(self):
-        self.client.post(reverse('course_module_update', args=[self.course.pk]), {
-            'modules-TOTAL_FORMS': 2, 'modules-INITIAL_FORMS': 1,
-            'modules-0-id': self.module.pk, 'modules-0-title': 'One', 'modules-0-description': '',
-            'modules-1-id': '', 'modules-1-title': 'Two', 'modules-1-description': '',
-        })
-        self.assertEqual(list(self.course.modules.values_list('title', 'order')), [('One', 0), ('Two', 1)])
+        self.client.post(
+            reverse('course_module_update', args=[self.course.pk]),
+            {
+                'modules-TOTAL_FORMS': 2,
+                'modules-INITIAL_FORMS': 1,
+                'modules-0-id': self.module.pk,
+                'modules-0-title': 'One',
+                'modules-0-description': '',
+                'modules-1-id': '',
+                'modules-1-title': 'Two',
+                'modules-1-description': '',
+            },
+        )
+        self.assertEqual(
+            list(self.course.modules.values_list('title', 'order')), [('One', 0), ('Two', 1)]
+        )
 
 
 class ContentTests(InstructorTestCase):
@@ -123,7 +136,9 @@ class ContentTests(InstructorTestCase):
             with self.subTest(kind=kind):
                 self.assertEqual(self.client.get(self.create_url(kind)).status_code, 200)
                 response = self.client.post(self.create_url(kind), {'title': kind, **data})
-                self.assertRedirects(response, reverse('module_content_list', args=[self.module.pk]))
+                self.assertRedirects(
+                    response, reverse('module_content_list', args=[self.module.pk])
+                )
                 content = self.module.contents.last()
                 self.assertIsInstance(content.item, model)
                 self.assertEqual((content.order, content.item.owner), (position, self.owner))
@@ -220,7 +235,10 @@ class FileAccessTests(InstructorTestCase):
                     response.close()
 
     def test_documents_download_and_images_display(self):
-        file, image = self.client.get(self.file.get_file_url()), self.client.get(self.image.get_file_url())
+        file, image = (
+            self.client.get(self.file.get_file_url()),
+            self.client.get(self.image.get_file_url()),
+        )
         self.assertTrue(file['Content-Disposition'].startswith('attachment'))
         self.assertTrue(image['Content-Disposition'].startswith('inline'))
         self.assertEqual(file['X-Content-Type-Options'], 'nosniff')
@@ -244,7 +262,9 @@ class OrderTests(InstructorTestCase):
         )
 
     def test_every_module_is_moved(self):
-        response = self.send('module_order', {self.third.pk: 0, self.module.pk: 1, self.second.pk: 2})
+        response = self.send(
+            'module_order', {self.third.pk: 0, self.module.pk: 1, self.second.pk: 2}
+        )
         self.assertEqual(response.json(), {'saved': 'OK'})
         self.assertEqual(
             list(self.course.modules.values_list('title', flat=True)), ['Three', 'One', 'Two']
@@ -274,5 +294,7 @@ class OrderTests(InstructorTestCase):
         self.assertEqual(self.send('module_order', {self.module.pk: 3}, strict).status_code, 403)
         strict.get(reverse('module_content_list', args=[self.module.pk]))
         token = strict.cookies['csrftoken'].value
-        response = self.send('module_order', {self.module.pk: 3}, strict, headers={'X-CSRFToken': token})
+        response = self.send(
+            'module_order', {self.module.pk: 3}, strict, headers={'X-CSRFToken': token}
+        )
         self.assertEqual(response.status_code, 200)

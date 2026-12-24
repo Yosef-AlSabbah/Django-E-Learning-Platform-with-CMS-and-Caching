@@ -11,37 +11,23 @@ urlpatterns = [
     path(
         'module/<int:module_id>/content/<slug:model_name>/create/',
         views.ContentCreateUpdateView.as_view(),
-        name='module_content_create'
+        name='module_content_create',
     ),
     path(
         'module/<int:module_id>/content/<slug:model_name>/<int:id>/',
         views.ContentCreateUpdateView.as_view(),
-        name='module_content_update'
+        name='module_content_update',
     ),
     path(
-        'content/<int:id>/delete/',
-        views.ContentDeleteView.as_view(),
-        name='module_content_delete'
+        'content/<int:id>/delete/', views.ContentDeleteView.as_view(), name='module_content_delete'
     ),
     path(
-        'module/<int:module_id>/',
-        views.ModuleContentListView.as_view(),
-        name='module_content_list'
+        'module/<int:module_id>/', views.ModuleContentListView.as_view(), name='module_content_list'
     ),
+    path('module/order/', views.ModuleOrderView.as_view(), name='module_order'),
+    path('content/order/', views.ContentOrderView.as_view(), name='content_order'),
     path(
-        'module/order/',
-        views.ModuleOrderView.as_view(),
-        name='module_order'
-    ),
-    path(
-        'content/order/',
-        views.ContentOrderView.as_view(),
-        name='content_order'
-    ),
-    path(
-        'files/<slug:model_name>/<int:id>/',
-        views.ItemFileView.as_view(),
-        name='course_item_file'
+        'files/<slug:model_name>/<int:id>/', views.ItemFileView.as_view(), name='course_item_file'
     ),
     path('', views.CourseListView.as_view(), name='course_list'),
     path('subject/<slug:subject>', views.CourseListView.as_view(), name='course_list_subject'),
