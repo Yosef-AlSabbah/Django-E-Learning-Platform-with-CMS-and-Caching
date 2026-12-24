@@ -232,7 +232,8 @@ class FileAccessTests(InstructorTestCase):
                     self.client.force_login(user)
                     response = self.client.get(url)
                     self.assertEqual(response.status_code, status)
-                    response.close()
+                    if status == 200:
+                        self.assertTrue(response.getvalue())
 
     def test_documents_download_and_images_display(self):
         file, image = (
@@ -242,8 +243,9 @@ class FileAccessTests(InstructorTestCase):
         self.assertTrue(file['Content-Disposition'].startswith('attachment'))
         self.assertTrue(image['Content-Disposition'].startswith('inline'))
         self.assertEqual(file['X-Content-Type-Options'], 'nosniff')
-        file.close()
-        image.close()
+        # Reading a file to the end also closes it.
+        self.assertEqual(file.getvalue(), b'notes')
+        self.assertTrue(image.getvalue())
 
     def test_media_folder_is_not_published(self):
         self.assertEqual(self.client.get(f'/media/{self.file.file.name}').status_code, 404)
