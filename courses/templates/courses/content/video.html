@@ -1,2 +1,12 @@
-{% load embed_video_tags %}
-{% video item.url "small" %}
+{% with player=item.player %}
+    {% if player.kind == "embed" %}
+        {# YouTube refuses to play without a referrer, which Django hides by default. #}
+        <iframe src="{{ player.url }}" title="{{ item.title }}" width="560" height="315"
+                loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+                allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
+    {% elif player.kind == "file" %}
+        <video src="{{ player.url }}" controls preload="metadata"></video>
+    {% elif player.url %}
+        <p><a href="{{ player.url }}" rel="noopener noreferrer" target="_blank">Watch the video</a></p>
+    {% endif %}
+{% endwith %}

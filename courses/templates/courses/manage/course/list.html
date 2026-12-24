@@ -10,6 +10,11 @@
                     <a href="{% url "course_edit" course.id %}">Edit</a>
                     <a href="{% url "course_delete" course.id %}">Delete</a>
                     <a href="{% url "course_module_update" course.id %}">Edit modules</a>
+                    {% with module=course.modules.first %}
+                        {% if module %}
+                            <a href="{% url "module_content_list" module.id %}">Manage contents</a>
+                        {% endif %}
+                    {% endwith %}
                 </p>
             </div>
         {% empty %}

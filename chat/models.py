@@ -11,7 +11,7 @@ class Message(models.Model):
     course = models.ForeignKey(
         'courses.Course',
         related_name='chat_messages',
-        on_delete=models.PROTECT,
+        on_delete=models.CASCADE,
     )
     content = models.TextField()
     sent_on = models.DateTimeField(auto_now_add=True)

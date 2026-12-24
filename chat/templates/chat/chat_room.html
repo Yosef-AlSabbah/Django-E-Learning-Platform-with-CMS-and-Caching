@@ -16,7 +16,7 @@
     {% endfor %}
   </div>
   <div id="chat-input">
-    <input id="chat-message-input" type="text">
+    <input id="chat-message-input" type="text" maxlength="2000" aria-label="Message">
     <input id="chat-message-submit" type="submit" value="Send">
   </div>
 {% endblock %}
@@ -33,12 +33,15 @@
   const requestUser = JSON.parse(
     document.getElementById('request-user').textContent
   );
-  const url = 'ws://' + window.location.host +
+  const url = (window.location.protocol === 'https:' ? 'wss://' : 'ws://') + window.location.host +
               '/ws/chat/room/' + courseId + '/';
   const chatSocket = new WebSocket(url);
 
   chatSocket.onmessage = function(event) {
     const data = JSON.parse(event.data);
+    if (data.type !== 'chat_message') {
+      return;
+    }
     const chat = document.getElementById('chat');
 
     const dateOptions = {hour: 'numeric', minute: 'numeric', hour12: true};
@@ -47,10 +50,16 @@
     const source = isMe ? 'me' : 'other';
     const name = isMe ? 'Me' : data.user;
 
-    chat.innerHTML += '<div class="message ' + source + '">' +
-                      '<strong>' + name + '</strong> ' +
-                      '<span class="date">' + datetime + '</span><br>' +
-                      data.message + '</div>';
+    // Build nodes instead of HTML: message text comes from other people.
+    const author = document.createElement('strong');
+    author.textContent = name;
+    const date = document.createElement('span');
+    date.className = 'date';
+    date.textContent = datetime;
+    const message = document.createElement('div');
+    message.className = 'message ' + source;
+    message.append(author, ' ', date, document.createElement('br'), data.message);
+    chat.append(message);
     chat.scrollTop = chat.scrollHeight;
   };
 

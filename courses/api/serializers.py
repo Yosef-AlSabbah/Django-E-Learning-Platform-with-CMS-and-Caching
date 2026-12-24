@@ -11,7 +11,7 @@ class SubjectSerializer(serializers.ModelSerializer):
     def get_popular_courses(self, obj):
         courses = obj.courses.annotate(
             total_students=Count('students')
-        ).order_by('total_students')[:3]
+        ).order_by('-total_students', 'title')[:3]
         return [
             f'{course.title} ({course.total_students})' for course in courses
         ]
@@ -58,7 +58,7 @@ class ContentSerializer(serializers.ModelSerializer):
 
 
 class ModuleWithContentsSerializer(serializers.ModelSerializer):
-    content = ContentSerializer(many=True, read_only=True)
+    contents = ContentSerializer(many=True, read_only=True)
 
     class Meta:
         model = Module

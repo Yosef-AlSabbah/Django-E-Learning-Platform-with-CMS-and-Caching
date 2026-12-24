@@ -3,8 +3,16 @@ from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
 from django.db import models
 from django.template.loader import render_to_string
+from django.urls import reverse
 
 from .fields import OrderField
+from .validators import (
+    MaxSizeValidator,
+    validate_course_slug,
+    validate_document,
+    validate_image,
+)
+from .video import parse_video
 
 
 class Subject(models.Model):
@@ -22,7 +30,7 @@ class Course(models.Model):
     owner = models.ForeignKey(User, related_name='courses_created', on_delete=models.CASCADE)
     subject = models.ForeignKey(Subject, related_name='courses', on_delete=models.CASCADE)
     title = models.CharField(max_length=200)
-    slug = models.SlugField(max_length=200, unique=True)
+    slug = models.SlugField(max_length=200, unique=True, validators=[validate_course_slug])
     overview = models.TextField()
     created = models.DateTimeField(auto_now_add=True)
     students = models.ManyToManyField(User, related_name='courses_joined', blank=True)
@@ -32,6 +40,19 @@ class Course(models.Model):
 
     def __str__(self):
         return self.title
+
+    def get_absolute_url(self):
+        return reverse('course_detail', args=[self.slug])
+
+    def can_access(self, user):
+        """Whether the user may open the lessons, files and chat."""
+        if not user.is_authenticated:
+            return False
+        return (
+            user.is_superuser
+            or self.owner_id == user.pk
+            or self.students.filter(pk=user.pk).exists()
+        )
 
 
 class Module(models.Model):
@@ -58,6 +79,12 @@ class ItemBase(models.Model):
     created = models.DateTimeField(auto_now_add=True)
     updated = models.DateTimeField(auto_now=True)
 
+    class Meta:
+        abstract = True
+
+    def __str__(self):
+        return self.title
+
     def render(self):
         return render_to_string(
             template_name=f'courses/content/{self._meta.model_name}.html',
@@ -65,9 +92,6 @@ class ItemBase(models.Model):
                 'item': self,
             }
         )
-
-    class Meta:
-        abstract = True
 
 
 class Content(models.Model):
@@ -95,13 +119,32 @@ class Text(ItemBase):
     content = models.TextField()
 
 
-class File(ItemBase):
-    file = models.FileField(upload_to='files')
+class UploadedItem(ItemBase):
+    class Meta:
+        abstract = True
+
+    def get_file_url(self):
+        """Address that checks access, unlike a direct link to the media folder."""
+        return reverse('course_item_file', args=[self._meta.model_name, self.pk])
 
 
-class Image(ItemBase):
-    file = models.FileField(upload_to='images')
+class File(UploadedItem):
+    file = models.FileField(
+        upload_to='files',
+        validators=[MaxSizeValidator('MAX_FILE_UPLOAD_SIZE'), validate_document],
+    )
+
+
+class Image(UploadedItem):
+    file = models.FileField(
+        upload_to='images',
+        validators=[MaxSizeValidator('MAX_IMAGE_UPLOAD_SIZE'), validate_image],
+    )
 
 
 class Video(ItemBase):
     url = models.URLField()
+
+    @property
+    def player(self):
+        return parse_video(self.url)
