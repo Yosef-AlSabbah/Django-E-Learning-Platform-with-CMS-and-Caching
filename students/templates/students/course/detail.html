@@ -14,6 +14,7 @@
       </ol>
       <div class="outline-links">
         {% if certificate %}<a href="{{ certificate.get_absolute_url }}">{% icon "award" %}{% translate "Your certificate" %}</a>{% endif %}
+        <a href="{% url 'community:announcements' course.id %}">{% icon "megaphone" %}{% translate "Announcements" %}</a>
         <a href="{% url 'chat:course_chat_room' course.id %}">{% icon "chat" %}{% translate "Class chat" %}</a>
         <a href="{{ course.get_absolute_url }}">{% icon "book" %}{% translate "About this course" %}</a>
       </div>

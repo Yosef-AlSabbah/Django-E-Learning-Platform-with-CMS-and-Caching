@@ -6,6 +6,10 @@ Changes that people who use or run the platform will notice. The format follows 
 
 ### Added
 
+- Ratings and reviews, and courses ordered by rating.
+- Announcements for a class, shown on the students' start page.
+- A page for each course with its students, their progress and its rating. Instructors can remove a student.
+- Chat: remove messages, load earlier ones, and catch up after a lost connection.
 - Quizzes with automatic grading, attempt limits and results for instructors. They count towards progress and certificates.
 - Lesson progress, and courses that open where you left off.
 - Certificates with a public link to check them, ready to print.

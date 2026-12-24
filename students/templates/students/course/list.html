@@ -1,8 +1,9 @@
 {% extends "base.html" %}
-{% load course i18n %}
+{% load community course i18n %}
 {% block title %}{% translate "My learning" %}{% endblock %}
 {% block content %}
 <div class="page-head"><h1>{% translate "My learning" %}</h1></div>
+{% recent_news %}
 {% if current %}
   <section class="stack">
     <h2>{% translate "Keep going" %}</h2>

@@ -19,6 +19,7 @@ urlpatterns = [
     path('api/', include('courses.api.urls', namespace='api')),
     path('chat/', include('chat.urls')),
     path('quizzes/', include('quizzes.urls')),
+    path('community/', include('community.urls')),
 ]
 
 if settings.DEBUG_TOOLBAR:

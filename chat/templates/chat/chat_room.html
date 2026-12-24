@@ -3,7 +3,7 @@
 {% block title %}{% blocktranslate with title=course.title %}{{ title }}: class chat{% endblocktranslate %}{% endblock %}
 {% block content %}
 <div class="narrow" style="max-inline-size: 54rem">
-  <section class="chat" id="chat" data-user="{{ user.get_username }}" data-path="/ws/chat/room/{{ course.id }}/">
+  <section class="chat" id="chat" data-user="{{ user.get_username }}" data-path="/ws/chat/room/{{ course.id }}/" data-history="{% url 'chat:course_messages' course.id %}"{% if can_moderate %} data-moderator{% endif %}>
     <header class="chat-head">
       <div>
         <h1>{% translate "Class chat" %}</h1>
@@ -12,8 +12,9 @@
       <p class="chat-status" id="chat-status" role="status" data-state="connecting"></p>
     </header>
     <div class="chat-log" id="chat-log" role="log" tabindex="0" aria-label="{% translate 'Messages' %}">
+      {% if has_earlier %}<button class="button secondary chat-earlier" id="chat-earlier" type="button">{% translate "Show earlier messages" %}</button>{% endif %}
       {% for message in latest_messages %}
-        {% include "chat/message.html" with mine=message.is_mine %}
+        {% include "chat/message.html" with mine=message.is_mine removable=message.is_removable %}
       {% empty %}
         <div class="empty" id="chat-empty">
           <h2>{% translate "Say hello" %}</h2>
@@ -31,7 +32,7 @@
     </div>
   </section>
 </div>
-<template id="message-template">{% include "chat/message.html" with message=None mine=False %}</template>
+<template id="message-template">{% include "chat/message.html" with message=None mine=False removable=True %}</template>
 {{ texts|json_script:"chat-texts" }}
 {% endblock %}
 {% block scripts %}<script type="module" src="{% static 'js/chat.js' %}"></script>{% endblock %}

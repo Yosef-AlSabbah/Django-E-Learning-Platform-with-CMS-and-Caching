@@ -315,6 +315,30 @@ CHAT = {
 }  # fmt: skip
 
 
+ANNOUNCEMENTS = {
+    'python-from-the-first-line': [
+        ('Live question hour on Thursday', 'Bring one program that does **not** work. We will find '
+         'out why together, in the class chat at 18:00.'),
+    ],
+    'how-a-song-is-built': [
+        ('New listening list', 'Three short songs to practise with. Count the bars before you read '
+         'the answer.'),
+    ],
+}  # fmt: skip
+
+REVIEWS = {
+    'python-from-the-first-line': [
+        ('demo-kofi', 5, 'Short lessons, and every one ends with something that runs.'),
+        ('demo-mei', 4, 'Clear and friendly. I would like more exercises on loops.'),
+    ],
+    'physics-in-the-kitchen': [
+        ('demo-student', 5, 'I will never look at a kettle the same way again.'),
+        ('demo-mei', 5, ''),
+    ],
+    'how-a-song-is-built': [('demo-kofi', 4, 'Good examples. Bring headphones.')],
+}
+
+
 def draw(name):
     """Draw one of the lesson pictures and return a Pillow image."""
     from PIL import Image, ImageDraw

@@ -1,6 +1,6 @@
 """How far students are in their courses."""
 
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 
 from django.db.models import Count
@@ -56,6 +56,19 @@ def progress_by_course(user, courses):
 
 def course_progress(user, course):
     return progress_by_course(user, [course])[course.pk]
+
+
+def progress_by_student(course):
+    """Map the id of each student who did something in the course to their progress."""
+    total = sum(_totals([course.pk], 'module__course').values())
+    lessons = Completion.objects.filter(content__module__course=course)
+    quizzes = Attempt.objects.filter(
+        passed=True, quiz__in=Quiz.objects.ready(), quiz__module__course=course
+    )
+    done = _count(lessons, 'user') + _count(quizzes, 'user', 'quiz')
+    return defaultdict(
+        lambda: Progress(0, total), {pk: Progress(n, total) for pk, n in done.items()}
+    )
 
 
 def finished_modules(user, course):

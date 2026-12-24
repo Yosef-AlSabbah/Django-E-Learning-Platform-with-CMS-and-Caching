@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load community course i18n %}
+{% block title %}{% blocktranslate with title=course.title %}Students: {{ title }}{% endblocktranslate %}{% endblock %}
+{% block content %}
+<div class="stack">
+  <p><a href="{% url 'manage_course_list' %}">{% translate "Teaching" %}</a></p>
+  <div class="page-head" style="margin-block-end: 0">
+    <h1>{{ course.title }}</h1>
+    <a class="button secondary" href="{% url 'community:announcements' course.id %}">{% icon "megaphone" %}{% translate "Announcements" %}</a>
+  </div>
+  <dl class="figures">
+    <div><dt>{% translate "Students" %}</dt><dd>{{ total }}</dd></div>
+    <div><dt>{% translate "Average progress" %}</dt><dd>{{ average }}%</dd></div>
+    <div><dt>{% translate "Certificates" %}</dt><dd>{{ certificates }}</dd></div>
+    <div><dt>{% translate "Rating" %}</dt><dd>{% if rating %}{{ rating|floatformat:"-1" }}{% else %}<span class="soft">{% translate "None yet" %}</span>{% endif %}</dd></div>
+  </dl>
+  {% if total %}
+    <h2>{% translate "Students" %}</h2>
+    <div class="table" tabindex="0" role="region" aria-label="{% translate 'Students' %}">
+      <table>
+        <thead><tr><th scope="col">{% translate "Student" %}</th><th scope="col">{% translate "Progress" %}</th><th scope="col">{% translate "Last opened" %}</th><th scope="col">{% translate "Certificate" %}</th><th scope="col"><span class="visually-hidden">{% translate "Actions" %}</span></th></tr></thead>
+        <tbody>
+          {% for student in page_obj %}
+            <tr>
+              <th scope="row">{{ student|person }}</th>
+              <td><progress value="{{ student.progress.percent }}" max="100" aria-label="{% translate 'Progress' %}: {{ student|person }}"></progress> {{ student.progress.percent }}%</td>
+              <td>{% if student.last_opened %}{{ student.last_opened|date }}{% else %}<span class="soft">{% translate "Never" %}</span>{% endif %}</td>
+              <td>{% if student.is_certified %}<span class="tag good">{% icon "check" %}{% translate "Earned" %}</span>{% endif %}</td>
+              <td><form action="{% url 'community:remove_student' course.id student.id %}" method="post" data-confirm="{% blocktranslate with name=student|person %}Remove {{ name }} from the course? They can enrol again.{% endblocktranslate %}">{% csrf_token %}<button class="text-button danger" type="submit">{% translate "Remove" %}<span class="visually-hidden"> {{ student|person }}</span></button></form></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% include "includes/pages.html" %}
+  {% else %}
+    <div class="empty"><h2>{% translate "No students yet" %}</h2><p>{% translate "Share the link to your course page to invite the first ones." %}</p><a class="button secondary" href="{{ course.get_absolute_url }}">{% translate "Open the course page" %}</a></div>
+  {% endif %}
+</div>
+{% endblock %}

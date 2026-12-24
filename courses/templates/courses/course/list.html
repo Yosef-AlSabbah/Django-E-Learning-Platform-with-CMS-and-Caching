@@ -12,6 +12,7 @@
   <select id="order" name="order">
     <option value="newest" {% if order == "newest" %}selected{% endif %}>{% translate "Newest first" %}</option>
     <option value="popular" {% if order == "popular" %}selected{% endif %}>{% translate "Most popular first" %}</option>
+    <option value="rated" {% if order == "rated" %}selected{% endif %}>{% translate "Best rated first" %}</option>
   </select>
   <button class="button" type="submit">{% icon "search" %}{% translate "Search" %}</button>
 </form>
@@ -28,13 +29,7 @@
 {% endif %}
 {% if courses %}
   <ul class="shelf">{% for course in courses %}{% include "includes/course_card.html" %}{% endfor %}</ul>
-  {% if page_obj.has_other_pages %}
-    <nav class="pager" aria-label="{% translate 'Pages' %}">
-      {% if page_obj.has_previous %}<a class="button secondary" href="{% querystring page=page_obj.previous_page_number %}">{% icon "previous" %}{% translate "Previous" %}</a>{% endif %}
-      <span class="soft">{% blocktranslate with number=page_obj.number total=page_obj.paginator.num_pages %}Page {{ number }} of {{ total }}{% endblocktranslate %}</span>
-      {% if page_obj.has_next %}<a class="button secondary" href="{% querystring page=page_obj.next_page_number %}">{% translate "Next" %}{% icon "next" %}</a>{% endif %}
-    </nav>
-  {% endif %}
+  {% include "includes/pages.html" %}
 {% elif query %}
   <div class="empty">
     <h2>{% translate "No course matches that" %}</h2>

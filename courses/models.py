@@ -74,6 +74,9 @@ class Course(models.Model):
     def is_published(self):
         return self.status == self.Status.PUBLISHED
 
+    def can_moderate(self, user):
+        return user.is_superuser or self.owner_id == user.pk
+
     def can_access(self, user):
         """Whether the user may open the lessons, files and chat."""
         if not user.is_authenticated:

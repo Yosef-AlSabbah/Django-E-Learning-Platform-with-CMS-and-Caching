@@ -1,0 +1,18 @@
+{% load community course i18n %}
+<section class="stack" id="reviews">
+  <div class="section-head" style="margin-block-end: 0">
+    <h2>{% translate "Reviews" %}</h2>
+    {% if total %}{% stars rating total %}{% endif %}
+  </div>
+  {% if can_review %}<p><a class="button secondary" href="{% url 'community:review' course.id %}">{% icon "star" %}{% if mine %}{% translate "Change your review" %}{% else %}{% translate "Write a review" %}{% endif %}</a></p>{% endif %}
+  {% if reviews %}
+    <ul class="reviews">
+      {% for review in reviews %}
+        <li>
+          <p class="meta"><strong>{{ review.user|person }}</strong>{% stars review.rating %}<time datetime="{{ review.updated|date:'c' }}">{{ review.updated|date }}</time></p>
+          <p>{{ review.text|linebreaksbr }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  {% elif not total %}<p class="soft">{% translate "Nobody has reviewed this course yet." %}</p>{% endif %}
+</section>

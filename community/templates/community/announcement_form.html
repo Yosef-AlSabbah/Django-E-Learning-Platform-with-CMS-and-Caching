@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Edit announcement" %}{% endblock %}
+{% block content %}
+<div class="narrow stack">
+  <h1>{% translate "Edit announcement" %}</h1>
+  <form class="form panel" method="post" novalidate>
+    {% csrf_token %}
+    {% include "includes/fields.html" %}
+    <div class="form-actions">
+      <button class="button" type="submit">{% translate "Save" %}</button>
+      <a class="button secondary" href="{{ announcement.get_absolute_url }}">{% translate "Cancel" %}</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
