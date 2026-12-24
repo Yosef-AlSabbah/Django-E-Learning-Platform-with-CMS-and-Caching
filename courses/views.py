@@ -222,6 +222,7 @@ class ModuleContentListView(InstructorMixin, TemplateResponseMixin, View):
                 'course': module.course,
                 'modules': module.course.modules.all(),
                 'contents': module.contents.prefetch_related('item'),
+                'quizzes': module.quizzes.annotate(total_questions=Count('questions')),
             }
         )
 

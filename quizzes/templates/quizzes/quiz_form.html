@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load course i18n %}
+{% block title %}{% if quiz %}{{ quiz.title }}{% else %}{% translate "New quiz" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="narrow stack">
+  <p><a href="{% url 'module_content_list' module.id %}">{{ module.title }}</a></p>
+  <h1>{% if quiz %}{{ quiz.title }}{% else %}{% translate "New quiz" %}{% endif %}</h1>
+  {% if quiz %}
+    <section class="stack">
+      <div class="section-head" style="margin-block-end: 0">
+        <h2>{% translate "Questions" %}</h2>
+        <span class="row"><a href="{{ quiz.get_absolute_url }}">{% translate "Preview" %}</a><a href="{% url 'quizzes:results' quiz.id %}">{% translate "Results" %}</a></span>
+      </div>
+      {% if questions %}
+        <ol class="items">
+          {% for question in questions %}
+            <li>
+              <span class="outline-number">{{ forloop.counter }}</span>
+              <span class="grow">{{ question.text }}</span>
+              <a href="{% url 'quizzes:question_edit' question.id %}">{% translate "Edit" %}<span class="visually-hidden"> {{ question.text }}</span></a>
+              <form action="{% url 'quizzes:question_delete' question.id %}" method="post" data-confirm="{% translate 'Delete this question and the answers students gave to it?' %}">
+                {% csrf_token %}<button class="text-button danger" type="submit">{% translate "Delete" %}<span class="visually-hidden"> {{ question.text }}</span></button>
+              </form>
+            </li>
+          {% endfor %}
+        </ol>
+      {% else %}
+        <p class="notice">{% translate "Students see this quiz once it has a question." %}</p>
+      {% endif %}
+      <p><a class="button" href="{% url 'quizzes:question_create' quiz.id %}">{% icon "plus" %}{% translate "Add a question" %}</a></p>
+    </section>
+    <h2>{% translate "Settings" %}</h2>
+  {% endif %}
+  <form class="form panel" method="post" novalidate>
+    {% csrf_token %}
+    {% include "includes/fields.html" %}
+    <div class="form-actions">
+      <button class="button" type="submit">{% if quiz %}{% translate "Save quiz" %}{% else %}{% translate "Save and add questions" %}{% endif %}</button>
+      <a class="button secondary" href="{% url 'module_content_list' module.id %}">{% translate "Cancel" %}</a>
+    </div>
+  </form>
+  {% if quiz %}
+    <form action="{% url 'quizzes:delete' quiz.id %}" method="post" data-confirm="{% translate 'Delete this quiz and all its results?' %}">
+      {% csrf_token %}<button class="text-button danger" type="submit">{% translate "Delete this quiz" %}</button>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}

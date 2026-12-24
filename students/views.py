@@ -148,6 +148,7 @@ class StudentCourseDetailView(LoginRequiredMixin, DetailView):
         context.update(
             module=module,
             contents=contents,
+            quizzes=list(module.quizzes.ready()),
             previous_module=modules[index - 1] if index else None,
             next_module=modules[index + 1] if index + 1 < len(modules) else None,
         )
@@ -163,6 +164,9 @@ class StudentCourseDetailView(LoginRequiredMixin, DetailView):
             )
             for content in contents:
                 content.is_done = content.pk in done
+            passed = set(user.quiz_attempts.filter(passed=True).values_list('quiz', flat=True))
+            for quiz in context['quizzes']:
+                quiz.is_passed = quiz.pk in passed
             context['progress'] = course_progress(user, self.object)
             context['certificate'] = user.certificates.filter(course=self.object).first()
         return context
@@ -216,6 +220,12 @@ class ModuleCompletionView(ProgressMixin, View):
         response = self.celebrate(module.course)
         if response:
             return response
+        # A quiz is part of the module, so it comes before the next one.
+        quiz = module.quizzes.ready().exclude(
+            attempts__in=request.user.quiz_attempts.filter(passed=True)
+        )
+        if quiz:
+            return redirect(quiz.first())
         modules = list(module.course.modules.values_list('pk', flat=True))
         following = modules[modules.index(module.pk) + 1 :]
         return redirect(

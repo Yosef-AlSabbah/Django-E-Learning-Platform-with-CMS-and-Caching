@@ -6,6 +6,7 @@ Changes that people who use or run the platform will notice. The format follows 
 
 ### Added
 
+- Quizzes with automatic grading, attempt limits and results for instructors. They count towards progress and certificates.
 - Lesson progress, and courses that open where you left off.
 - Certificates with a public link to check them, ready to print.
 - Draft and published courses. Existing courses stay published.

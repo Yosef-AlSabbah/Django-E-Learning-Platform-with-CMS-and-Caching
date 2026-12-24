@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% blocktranslate with title=quiz.title %}Results: {{ title }}{% endblocktranslate %}{% endblock %}
+{% block content %}
+<div class="stack">
+  <p><a href="{% url 'quizzes:edit' quiz.id %}">{{ quiz.title }}</a></p>
+  <h1>{% translate "Results" %}</h1>
+  {% if results %}
+    <p class="lead">{% blocktranslate count total=results|length %}{{ total }} student tried, {{ passed }} passed.{% plural %}{{ total }} students tried, {{ passed }} passed.{% endblocktranslate %}</p>
+    <div class="table" tabindex="0" role="region" aria-label="{% translate 'Results' %}">
+      <table>
+        <thead><tr><th scope="col">{% translate "Student" %}</th><th scope="col">{% translate "Best score" %}</th><th scope="col">{% translate "Attempts" %}</th><th scope="col">{% translate "Last attempt" %}</th><th scope="col">{% translate "Result" %}</th><th scope="col"><span class="visually-hidden">{% translate "Actions" %}</span></th></tr></thead>
+        <tbody>
+          {% for row in results %}
+            <tr>
+              <th scope="row">{{ row.name }}</th>
+              <td>{{ row.best }}</td><td>{{ row.attempts }}</td><td>{{ row.last|date:"SHORT_DATETIME_FORMAT" }}</td>
+              <td>{% if row.passed %}<span class="tag good">{% translate "Passed" %}</span>{% else %}<span class="tag">{% translate "Not yet" %}</span>{% endif %}</td>
+              <td><form action="{% url 'quizzes:reset' quiz.id row.user %}" method="post" data-confirm="{% blocktranslate with name=row.name %}Delete all attempts by {{ name }}?{% endblocktranslate %}">{% csrf_token %}<button class="text-button" type="submit">{% translate "Reset attempts" %}<span class="visually-hidden"> {{ row.name }}</span></button></form></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty"><h2>{% translate "No answers yet" %}</h2><p>{% translate "Results appear here as soon as a student hands in the quiz." %}</p></div>
+  {% endif %}
+</div>
+{% endblock %}

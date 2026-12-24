@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Question" %}{% endblock %}
+{% block content %}
+<div class="narrow stack">
+  <p><a href="{% url 'quizzes:edit' quiz.id %}">{{ quiz.title }}</a></p>
+  <h1>{% if form.instance.pk %}{% translate "Edit question" %}{% else %}{% translate "New question" %}{% endif %}</h1>
+  <form class="form panel" method="post" novalidate>
+    {% csrf_token %}
+    {% include "includes/fields.html" %}
+    {{ formset.management_form }}
+    <fieldset class="plain form">
+      <legend><h2>{% translate "Answers" %}</h2></legend>
+      <p class="field-hint">{% translate "Mark every right answer. With more than one, students are asked to choose several. Leave spare rows empty." %}</p>
+      {% for error in formset.non_form_errors %}<p class="notice error" role="alert">{{ error }}</p>{% endfor %}
+      {% for choice in formset %}
+        <div class="choice-row">
+          {% for field in choice.hidden_fields %}{{ field }}{% endfor %}
+          <div class="field grow">
+            <label class="visually-hidden" for="{{ choice.text.id_for_label }}">{% blocktranslate with number=forloop.counter %}Answer {{ number }}{% endblocktranslate %}</label>
+            {{ choice.text }}
+            {% for error in choice.text.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+          </div>
+          <label class="check">{{ choice.is_correct }} {% translate "Right" %}<span class="visually-hidden"> ({{ forloop.counter }})</span></label>
+          {% if choice.DELETE %}<label class="check">{{ choice.DELETE }} {% translate "Delete" %}<span class="visually-hidden"> ({{ forloop.counter }})</span></label>{% endif %}
+        </div>
+      {% endfor %}
+    </fieldset>
+    <div class="form-actions">
+      <button class="button" type="submit">{% translate "Save question" %}</button>
+      <button class="button secondary" type="submit" name="another">{% translate "Save and add another" %}</button>
+      <a class="button secondary" href="{% url 'quizzes:edit' quiz.id %}">{% translate "Cancel" %}</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
