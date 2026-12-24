@@ -1,25 +1,17 @@
 {% extends "base.html" %}
-{% block title %}
-    {% if object %}
-        Edit content "{{ object.title }}"
-    {% else %}
-        Add new content
-    {% endif %}
-{% endblock %}
+{% load i18n %}
+{% block title %}{% if object %}{% translate "Edit lesson" %}{% else %}{% translate "Add a lesson" %}{% endif %}{% endblock %}
 {% block content %}
-    <h1>
-        {% if object %}
-            Edit content "{{ object.title }}"
-        {% else %}
-            Add new content
-        {% endif %}
-    </h1>
-    <div class="module">
-        <h2>Course info</h2>
-        <form action="" method="post" enctype="multipart/form-data">
-            {{ form.as_p }}
-            {% csrf_token %}
-            <p><input type="submit" value="Save content"></p>
-        </form>
+<div class="narrow stack">
+  <p><a href="{% url 'module_content_list' module.id %}">{{ module.title }}</a></p>
+  <h1>{% if object %}{{ object.title }}{% else %}{% translate "Add a lesson" %}{% endif %}</h1>
+  <form class="form panel" method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    {% include "includes/fields.html" %}
+    <div class="form-actions">
+      <button class="button" type="submit">{% translate "Save lesson" %}</button>
+      <a class="button secondary" href="{% url 'module_content_list' module.id %}">{% translate "Cancel" %}</a>
     </div>
+  </form>
+</div>
 {% endblock %}

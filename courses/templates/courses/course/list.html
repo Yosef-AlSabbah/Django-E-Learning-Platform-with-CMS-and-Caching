@@ -1,50 +1,25 @@
 {% extends "base.html" %}
-{% block title %}
-    {% if subject %}
-        {{ subject.title }} courses
-    {% else %}
-        All courses
-    {% endif %}
-{% endblock %}
+{% load i18n %}
+{% block title %}{% if subject %}{{ subject.title }}{% else %}{% translate "All courses" %}{% endif %}{% endblock %}
 {% block content %}
-    <h1>
-        {% if subject %}
-            {{ subject.title }} courses
-        {% else %}
-            All courses
-        {% endif %}
-    </h1>
-    <div class="contents">
-        <h3>Subjects</h3>
-        <ul id="modules">
-            <li {% if not subject %}class="selected"{% endif %}>
-                <a href="{% url "course_list" %}">All</a>
-            </li>
-            {% for s in subjects %}
-                <li {% if subject == s %}class="selected"{% endif %}>
-                    <a href="{% url "course_list_subject" s.slug %}">
-                        {{ s.title }}
-                        <br>
-                        <span>{{ s.total_courses }} course{{ s.total_courses|pluralize }}</span>
-                    </a>
-                </li>
-            {% endfor %}
-        </ul>
-    </div>
-    <div class="module">
-        {% for course in courses %}
-            {% with subject=course.subject %}
-                <h3>
-                    <a href="{% url "course_detail" course.slug %}">
-                        {{ course.title }}
-                    </a>
-                </h3>
-                <p>
-                    <a href="{% url "course_list_subject" subject.slug %}">{{ subject }}</a>.
-                    {{ course.total_modules }} modules.
-                    Instructor: {{ course.owner.get_full_name }}
-                </p>
-            {% endwith %}
-        {% endfor %}
-    </div>
+<div class="page-head">
+  <h1>{% if subject %}{{ subject.title }}{% else %}{% translate "All courses" %}{% endif %}</h1>
+</div>
+{% if subjects %}
+  <nav class="filters" aria-label="{% translate 'Subjects' %}">
+    <a href="{% url 'course_list' %}" {% if not subject %}aria-current="true"{% endif %}>{% translate "All" %}</a>
+    {% for item in subjects %}
+      <a href="{% url 'course_list_subject' item.slug %}" {% if subject == item %}aria-current="true"{% endif %}>{{ item.title }} <span class="count">{{ item.total_courses }}</span></a>
+    {% endfor %}
+  </nav>
+{% endif %}
+{% if courses %}
+  <ul class="shelf">{% for course in courses %}{% include "includes/course_card.html" %}{% endfor %}</ul>
+{% else %}
+  <div class="empty">
+    <h2>{% translate "No courses here yet" %}</h2>
+    <p>{% if subject %}{% translate "Nobody has published a course on this subject so far." %}{% else %}{% translate "Courses appear here as soon as an instructor adds one." %}{% endif %}</p>
+    {% if subject %}<a class="button secondary" href="{% url 'course_list' %}">{% translate "See all courses" %}</a>{% endif %}
+  </div>
+{% endif %}
 {% endblock %}

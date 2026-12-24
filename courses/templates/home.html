@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load course i18n %}
+{% block title %}{% translate "Learn at your own pace" %}{% endblock %}
+{% block meta %}<meta name="description" content="{% translate 'Open a course, work through its lessons, and talk to your class.' %}">{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>{% blocktranslate %}Open a notebook. <mark>Learn something.</mark>{% endblocktranslate %}</h1>
+    <p class="lead">{% translate "Pick a course, work through its lessons in your own time, and ask your class when you get stuck." %}</p>
+    <div class="row">
+      <a class="button large" href="{% url 'course_list' %}">{% translate "Browse courses" %}</a>
+      {% if not user.is_authenticated %}<a class="button large secondary" href="{% url 'student_registration' %}">{% translate "Create an account" %}</a>
+      {% else %}<a class="button large secondary" href="{% url 'student_course_list' %}">{% translate "My learning" %}</a>{% endif %}
+    </div>
+  </div>
+  {% if courses|length > 2 %}
+    <div class="fan">
+      {% for course in courses|slice:":3" %}{% include "includes/cover.html" %}{% endfor %}
+    </div>
+  {% endif %}
+</section>
+<section class="section">
+  <div class="section-head">
+    <h2>{% translate "New courses" %}</h2>
+    {% if courses %}<a href="{% url 'course_list' %}">{% translate "See all courses" %}</a>{% endif %}
+  </div>
+  {% if courses %}
+    <ul class="shelf">{% for course in courses %}{% include "includes/course_card.html" %}{% endfor %}</ul>
+  {% else %}
+    <div class="empty">
+      <h3>{% translate "The shelf is still empty" %}</h3>
+      <p>{% translate "Courses appear here as soon as an instructor adds one." %}</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

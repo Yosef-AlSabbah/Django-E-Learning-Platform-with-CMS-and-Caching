@@ -1,25 +1,18 @@
 {% extends "base.html" %}
-{% block title %}
-    {% if object %}
-        Edit course "{{ object.title }}"
-    {% else %}
-        Create a new course
-    {% endif %}
-{% endblock %}
+{% load i18n %}
+{% block title %}{% if object %}{% translate "Course details" %}{% else %}{% translate "New course" %}{% endif %}{% endblock %}
 {% block content %}
-    <h1>
-        {% if object %}
-            Edit course "{{ object.title }}"
-        {% else %}
-            Create a new course
-        {% endif %}
-    </h1>
-    <div class="module">
-        <h2>Course info</h2>
-        <form method="post">
-            {{ form.as_p }}
-            {% csrf_token %}
-            <p><input type="submit" value="Save course"></p>
-        </form>
+<div class="narrow stack">
+  <p><a href="{% url 'manage_course_list' %}">{% translate "Courses you teach" %}</a></p>
+  <h1>{% if object %}{{ object.title }}{% else %}{% translate "New course" %}{% endif %}</h1>
+  <form class="form panel" method="post" novalidate>
+    {% csrf_token %}
+    {% include "includes/fields.html" %}
+    <div class="form-actions">
+      <button class="button" type="submit">{% if object %}{% translate "Save details" %}{% else %}{% translate "Save and add modules" %}{% endif %}</button>
+      <a class="button secondary" href="{% url 'manage_course_list' %}">{% translate "Cancel" %}</a>
     </div>
+  </form>
+  {% if object %}<p><a class="text-button danger" href="{% url 'course_delete' object.id %}">{% translate "Delete this course" %}</a></p>{% endif %}
+</div>
 {% endblock %}

@@ -1,14 +1,15 @@
 import json
 
 from django.apps import apps
+from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.db import transaction
 from django.db.models import Count
-from django.forms import modelform_factory
 from django.http import FileResponse, Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect
-from django.urls import reverse_lazy
-from django.views.generic import DetailView
+from django.urls import reverse, reverse_lazy
+from django.utils.translation import gettext as _
+from django.views.generic import DetailView, TemplateView
 from django.views.generic.base import TemplateResponseMixin, View
 from django.views.generic.edit import CreateView, DeleteView, UpdateView
 from django.views.generic.list import ListView
@@ -16,7 +17,7 @@ from django.views.generic.list import ListView
 from students.forms import CourseEnrollForm
 
 from .caching import cached_catalogue
-from .forms import ModuleFormSet
+from .forms import CourseForm, ModuleFormSet, item_form
 from .models import Content, Course, Module, Subject
 
 ITEM_MODELS = ('text', 'video', 'image', 'file')
@@ -49,7 +50,7 @@ class OwnerEditMixin:
 class OwnerCourseMixin(InstructorMixin, OwnerMixin):
     template_name = 'courses/manage/course/form.html'
     model = Course
-    fields = ['subject', 'title', 'slug', 'overview']
+    form_class = CourseForm
     success_url = reverse_lazy('manage_course_list')
 
 
@@ -57,19 +58,34 @@ class ManageCourseListView(OwnerCourseMixin, ListView):
     permission_required = 'courses.view_course'
     template_name = 'courses/manage/course/list.html'
 
+    def get_queryset(self):
+        return super().get_queryset().select_related('subject').prefetch_related('modules')
+
 
 class CourseCreateView(OwnerCourseMixin, OwnerEditMixin, CreateView):
     permission_required = 'courses.add_course'
+
+    def get_success_url(self):
+        return reverse('course_module_update', args=[self.object.pk])
 
 
 class CourseUpdateView(OwnerCourseMixin, OwnerEditMixin, UpdateView):
     permission_required = 'courses.change_course'
 
+    def form_valid(self, form):
+        messages.success(self.request, _('Course details saved.'))
+        return super().form_valid(form)
 
-class CourseDeleteView(OwnerCourseMixin, DeleteView):
+
+class CourseDeleteView(OwnerMixin, InstructorMixin, DeleteView):
+    model = Course
     permission_required = 'courses.delete_course'
     template_name = 'courses/manage/course/delete.html'
-    fields = None
+    success_url = reverse_lazy('manage_course_list')
+
+    def form_valid(self, form):
+        messages.success(self.request, _('Course deleted.'))
+        return super().form_valid(form)
 
 
 class CourseModuleUpdateView(InstructorMixin, TemplateResponseMixin, View):
@@ -92,6 +108,10 @@ class CourseModuleUpdateView(InstructorMixin, TemplateResponseMixin, View):
         formset = ModuleFormSet(instance=course, data=request.POST)
         if formset.is_valid():
             formset.save()
+            messages.success(request, _('Modules saved.'))
+            module = course.modules.first()
+            if module:
+                return redirect('module_content_list', module.pk)
             return redirect('manage_course_list')
         return self.render_to_response({'formset': formset, 'course': course})
 
@@ -119,8 +139,7 @@ class ContentCreateUpdateView(InstructorMixin, TemplateResponseMixin, View):
             self.obj = get_object_or_404(self.model, pk=content.object_id)
 
     def get_form(self, *args):
-        form_class = modelform_factory(self.model, exclude=['owner', 'created', 'updated'])
-        return form_class(*args, instance=self.obj)
+        return item_form(self.model)(*args, instance=self.obj)
 
     def render_form(self, form):
         return self.render_to_response(
@@ -151,6 +170,7 @@ class ContentCreateUpdateView(InstructorMixin, TemplateResponseMixin, View):
                 Content.objects.create(module=self.module, item=item)
         if old_name and item.file.name != old_name:
             item.file.storage.delete(old_name)
+        messages.success(request, _('Lesson saved.'))
         return redirect('module_content_list', self.module.id)
 
 
@@ -159,6 +179,7 @@ class ContentDeleteView(InstructorMixin, View):
         content = get_object_or_404(Content, pk=kwargs['id'], module__course__owner=request.user)
         module_id = content.module_id
         content.delete()
+        messages.success(request, _('Lesson deleted.'))
         return redirect('module_content_list', module_id)
 
 
@@ -166,8 +187,19 @@ class ModuleContentListView(InstructorMixin, TemplateResponseMixin, View):
     template_name = 'courses/manage/content/content_list.html'
 
     def get(self, request, *args, **kwargs):
-        module = get_object_or_404(Module, pk=kwargs['module_id'], course__owner=request.user)
-        return self.render_to_response({'module': module})
+        module = get_object_or_404(
+            Module.objects.select_related('course'),
+            pk=kwargs['module_id'],
+            course__owner=request.user,
+        )
+        return self.render_to_response(
+            {
+                'module': module,
+                'course': module.course,
+                'modules': module.course.modules.all(),
+                'contents': module.contents.prefetch_related('item'),
+            }
+        )
 
 
 class OrderView(InstructorMixin, View):
@@ -234,6 +266,22 @@ class ItemFileView(LoginRequiredMixin, View):
         return response
 
 
+def list_courses(**filters):
+    return list(
+        Course.objects.filter(**filters)
+        .select_related('subject', 'owner')
+        .annotate(total_modules=Count('modules'))
+    )
+
+
+class HomeView(TemplateView):
+    template_name = 'home.html'
+
+    def get_context_data(self, **kwargs):
+        courses = cached_catalogue('courses:all', list_courses)
+        return super().get_context_data(courses=courses[:8], **kwargs)
+
+
 class CourseListView(TemplateResponseMixin, View):
     model = Course
     template_name = 'courses/course/list.html'
@@ -246,17 +294,17 @@ class CourseListView(TemplateResponseMixin, View):
         slug = kwargs.get('subject') or request.GET.get('subject')
         subject = get_object_or_404(Subject, slug=slug) if slug else None
 
-        def build():
-            courses = Course.objects.select_related('subject', 'owner').annotate(
-                total_modules=Count('modules')
+        if subject:
+            courses = cached_catalogue(
+                f'courses:{subject.pk}', lambda: list_courses(subject=subject)
             )
-            return list(courses.filter(subject=subject) if subject else courses)
-
+        else:
+            courses = cached_catalogue('courses:all', list_courses)
         return self.render_to_response(
             {
                 'subjects': subjects,
                 'subject': subject,
-                'courses': cached_catalogue(f'courses:{subject.pk if subject else "all"}', build),
+                'courses': courses,
             }
         )
 
@@ -269,5 +317,6 @@ class CourseDetailView(DetailView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['enroll_form'] = CourseEnrollForm(initial={'course': self.object})
+        context['modules'] = self.object.modules.all()
         context['can_access'] = self.object.can_access(self.request.user)
         return context

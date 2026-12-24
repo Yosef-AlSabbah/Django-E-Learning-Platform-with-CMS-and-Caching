@@ -1,40 +1,51 @@
 {% extends "base.html" %}
-{% block title %}
-    {{ object.title }}
-{% endblock %}
+{% load course i18n %}
+{% block title %}{% if module %}{{ module.title }}{% else %}{{ course.title }}{% endif %}{% endblock %}
 {% block content %}
-    <h1>
-        {{ module.title }}
-    </h1>
-    <div class="contents">
-        <h3>Modules</h3>
-        <ul id="modules">
-            {% for m in object.modules.all %}
-                <li data-id="{{ m.id }}" {% if m == module %}class="selected"{% endif %}>
-                    <a href="{% url "student_course_detail_module" object.id m.id %}">
- <span>
- Module <span class="order">{{ m.order|add:1 }}</span>
- </span>
-                        <br>
-                        {{ m.title }}
-                    </a>
-                </li>
-            {% empty %}
-                <li>No modules yet.</li>
-            {% endfor %}
-        </ul>
-        <h3>
-            <a href="{% url "chat:course_chat_room" object.id %}">
-                Course chat room
-            </a>
-        </h3>
-    </div>
-    <div class="module">
-            {% for content in module.contents.all %}
-                {% with item=content.item %}
-                    <h2>{{ item.title }}</h2>
-                    {{ item.render }}
-                {% endwith %}
-            {% endfor %}
-    </div>
+<div class="player">
+  <details class="outline" open>
+    <summary>{{ course.title }}{% icon "down" %}</summary>
+    <nav aria-label="{% translate 'Modules' %}">
+      <ol class="outline-list">
+        {% for item in modules %}
+          <li><a href="{% url 'student_course_detail_module' course.id item.id %}" {% if item == module %}aria-current="page"{% endif %}><span class="outline-number">{{ forloop.counter }}</span><span>{{ item.title }}</span></a></li>
+        {% endfor %}
+      </ol>
+      <div class="outline-links">
+        <a href="{% url 'chat:course_chat_room' course.id %}">{% icon "chat" %}{% translate "Class chat" %}</a>
+        <a href="{{ course.get_absolute_url }}">{% icon "book" %}{% translate "About this course" %}</a>
+      </div>
+    </nav>
+  </details>
+  <div>
+    {% if module %}
+      <article class="sheet">
+        <h1>{{ module.title }}</h1>
+        {% if module.description %}<p class="lead">{{ module.description }}</p>{% endif %}
+        <div style="margin-block-start: 2rem">
+          {% for content in contents %}
+            {% with item=content.item %}{% if item %}
+              <section class="lesson-item" id="lesson-{{ content.id }}">
+                <h2>{{ item.title }}</h2>
+                {{ item.render }}
+              </section>
+            {% endif %}{% endwith %}
+          {% empty %}
+            <p class="soft">{% translate "This module has no lessons yet. Check back soon." %}</p>
+          {% endfor %}
+        </div>
+      </article>
+      <nav class="pager" aria-label="{% translate 'Between modules' %}">
+        {% if previous_module %}<a class="button secondary" href="{% url 'student_course_detail_module' course.id previous_module.id %}">{% icon "previous" %}{{ previous_module.title }}</a>{% endif %}
+        {% if next_module %}<a class="button" href="{% url 'student_course_detail_module' course.id next_module.id %}">{{ next_module.title }}{% icon "next" %}</a>{% endif %}
+      </nav>
+    {% else %}
+      <div class="empty">
+        <h1>{{ course.title }}</h1>
+        <p>{% translate "The instructor has not added any modules yet." %}</p>
+        <a class="button secondary" href="{% url 'student_course_list' %}">{% translate "My learning" %}</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
 {% endblock %}

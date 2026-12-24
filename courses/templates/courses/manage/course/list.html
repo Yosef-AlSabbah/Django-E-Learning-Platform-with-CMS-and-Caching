@@ -1,27 +1,36 @@
 {% extends "base.html" %}
-{% block title %}My courses{% endblock %}
+{% load course i18n %}
+{% block title %}{% translate "Teaching" %}{% endblock %}
 {% block content %}
-    <h1>My courses</h1>
-    <div class="module">
-        {% for course in object_list %}
-            <div class="course-info">
-                <h3>{{ course.title }}</h3>
-                <p>
-                    <a href="{% url "course_edit" course.id %}">Edit</a>
-                    <a href="{% url "course_delete" course.id %}">Delete</a>
-                    <a href="{% url "course_module_update" course.id %}">Edit modules</a>
-                    {% with module=course.modules.first %}
-                        {% if module %}
-                            <a href="{% url "module_content_list" module.id %}">Manage contents</a>
-                        {% endif %}
-                    {% endwith %}
-                </p>
-            </div>
-        {% empty %}
-            <p>You haven't created any courses yet.</p>
-        {% endfor %}
-        <p>
-            <a href="{% url "course_create" %}" class="button">Create new course</a>
-        </p>
-    </div>
+<div class="page-head">
+  <h1>{% translate "Courses you teach" %}</h1>
+  <a class="button" href="{% url 'course_create' %}">{% icon "plus" %}{% translate "New course" %}</a>
+</div>
+{% if object_list %}
+  <ul class="items">
+    {% for course in object_list %}
+      <li>
+        <div class="notebook" aria-hidden="true">{% cover_art course.slug course.subject_id %}</div>
+        <div class="grow">
+          <h2>{{ course.title }}</h2>
+          <p class="meta">{% block course_meta %}<span>{{ course.subject.title }}</span>{% endblock %}</p>
+        </div>
+        <div class="row">
+          {% with module=course.modules.first %}
+            {% if module %}<a href="{% url 'module_content_list' module.id %}">{% translate "Lessons" %}</a>{% endif %}
+          {% endwith %}
+          <a href="{% url 'course_module_update' course.id %}">{% translate "Modules" %}</a>
+          <a href="{% url 'course_edit' course.id %}">{% translate "Details" %}</a>
+          <a href="{{ course.get_absolute_url }}">{% translate "View" %}</a>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <div class="empty">
+    <h2>{% translate "Teach your first course" %}</h2>
+    <p>{% translate "Give it a title and a short overview, split it into modules, then fill them with text, pictures, videos and files." %}</p>
+    <a class="button" href="{% url 'course_create' %}">{% translate "New course" %}</a>
+  </div>
+{% endif %}
 {% endblock %}

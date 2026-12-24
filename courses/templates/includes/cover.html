@@ -1,0 +1,7 @@
+{% load course %}<div class="notebook" aria-hidden="true">
+  {% cover_art course.slug course.subject_id %}
+  <div class="plate">
+    <span class="plate-title">{{ course.title }}</span>
+    <span class="plate-subject">{{ course.subject.title }}</span>
+  </div>
+</div>

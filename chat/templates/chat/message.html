@@ -1,0 +1,4 @@
+{% load course i18n %}<div class="message{% if mine %} me{% endif %}" data-id="{{ message.id }}">
+  <p class="byline"><strong data-author>{% if mine %}{% translate "You" %}{% elif message %}{{ message.user|person }}{% endif %}</strong> <time datetime="{{ message.sent_on|date:'c' }}">{{ message.sent_on|date:"DATETIME_FORMAT" }}</time></p>
+  <div class="bubble" data-text>{{ message.content }}</div>
+</div>

@@ -72,6 +72,7 @@ class ChatConsumer(AsyncWebsocketConsumer):
                 'id': message.pk,
                 'message': message.content,
                 'user': self.user.get_username(),
+                'name': self.user.get_full_name() or self.user.get_username(),
                 'datetime': message.sent_on.isoformat(),
             },
         )

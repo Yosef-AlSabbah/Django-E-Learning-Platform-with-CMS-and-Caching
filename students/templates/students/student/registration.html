@@ -1,17 +1,14 @@
-{% extends "base.html" %}
-{% block title %}
-    Sign up
-{% endblock %}
-{% block content %}
-    <h1>
-        Sign up
-    </h1>
-    <div class="module">
-        <p>Enter your details to create an account:</p>
-        <form method="post">
-            {{ form.as_p }}
-            {% csrf_token %}
-            <p><input type="submit" value="Create my account"></p>
-        </form>
-    </div>
+{% extends "includes/entry.html" %}
+{% load i18n %}
+{% block title %}{% translate "Create an account" %}{% endblock %}
+{% block entry %}
+<h1>{% translate "Create an account" %}</h1>
+<p class="soft">{% translate "It is free, and takes a minute." %}</p>
+<form class="form" method="post" novalidate>
+  {% csrf_token %}
+  {% include "includes/fields.html" %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <button class="button" type="submit">{% translate "Create account" %}</button>
+</form>
+<p>{% translate "Already have an account?" %} <a href="{% url 'login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "Sign in" %}</a></p>
 {% endblock %}

@@ -1,20 +1,15 @@
-{% extends "base.html" %}
-{% block title %}Log-in{% endblock %}
-{% block content %}
-    <h1>Log-in</h1>
-    <div class="module">
-        {% if form.errors %}
-            <p>Your username and password didn't match. Please try again.</p>
-        {% else %}
-            <p>Please, use the following form to log-in:</p>
-        {% endif %}
-        <div class="login-form">
-            <form action="{% url 'login' %}" method="post">
-                {{ form.as_p }}
-                {% csrf_token %}
-                <input type="hidden" name="next" value="{{ next }}"/>
-                <p><input type="submit" value="Log-in"></p>
-            </form>
-        </div>
-    </div>
+{% extends "includes/entry.html" %}
+{% load i18n %}
+{% block title %}{% translate "Sign in" %}{% endblock %}
+{% block entry %}
+<h1>{% translate "Sign in" %}</h1>
+<p class="soft">{% translate "Carry on where you left off." %}</p>
+<form class="form" method="post" novalidate>
+  {% csrf_token %}
+  {% include "includes/fields.html" %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <button class="button" type="submit">{% translate "Sign in" %}</button>
+</form>
+<p>{% translate "New here?" %} <a href="{% url 'student_registration' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "Create an account" %}</a></p>
+{% block entry_extra %}{% endblock %}
 {% endblock %}

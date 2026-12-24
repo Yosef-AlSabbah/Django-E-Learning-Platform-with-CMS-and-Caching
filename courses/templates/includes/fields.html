@@ -1,0 +1,19 @@
+{% load i18n %}{% comment %}Every field of `form`, with its label, help and errors tied together for screen readers.{% endcomment %}
+{% if form.non_field_errors %}
+  <div class="notice error" role="alert">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>
+{% endif %}
+{% for field in form.hidden_fields %}{{ field }}{% endfor %}
+{% for field in form.visible_fields %}
+  <div class="field">
+    {% if field.widget_type == "checkbox" %}
+      <label class="check">{{ field }} {{ field.label }}</label>
+    {% elif field.use_fieldset %}
+      <fieldset>{{ field.legend_tag }}{{ field }}</fieldset>
+    {% else %}
+      <label for="{{ field.id_for_label }}">{{ field.label }}{% if not field.field.required %} <span class="soft">({% translate "optional" %})</span>{% endif %}</label>
+      {{ field }}
+    {% endif %}
+    {% if field.help_text %}<div class="field-hint" id="{{ field.auto_id }}_helptext">{{ field.help_text|safe }}</div>{% endif %}
+    {% if field.errors %}<div id="{{ field.auto_id }}_error">{% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}</div>{% endif %}
+  </div>
+{% endfor %}

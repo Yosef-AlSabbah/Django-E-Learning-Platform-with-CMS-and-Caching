@@ -1,16 +1,25 @@
 {% extends "base.html" %}
-{% block title %}
-    Edit "{{ course.title }}"
-{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Modules" %}{% endblock %}
 {% block content %}
-    <h1>Edit "{{ course.title }}"</h1>
-    <div class="module">
-        <h2>Course modules</h2>
-        <form method="post">
-            {{ formset }}
-            {{ formset.management_form }}
-            {% csrf_token %}
-            <input type="submit" value="Save modules">
-        </form>
+<div class="narrow stack">
+  <p><a href="{% url 'manage_course_list' %}">{% translate "Courses you teach" %}</a></p>
+  <h1>{% blocktranslate with title=course.title %}Modules of {{ title }}{% endblocktranslate %}</h1>
+  <p class="lead">{% translate "A module is one sitting: a title, a line about it, and the lessons inside. Leave spare rows empty." %}</p>
+  <form class="form" method="post" novalidate>
+    {% csrf_token %}
+    {{ formset.management_form }}
+    {% for error in formset.non_form_errors %}<p class="notice error" role="alert">{{ error }}</p>{% endfor %}
+    {% for form in formset %}
+      <fieldset class="panel form" style="margin: 0">
+        <legend class="tag">{% if form.instance.pk %}{% blocktranslate with number=forloop.counter %}Module {{ number }}{% endblocktranslate %}{% else %}{% translate "New module" %}{% endif %}</legend>
+        {% include "includes/fields.html" %}
+      </fieldset>
+    {% endfor %}
+    <div class="form-actions">
+      <button class="button" type="submit">{% translate "Save modules" %}</button>
+      <a class="button secondary" href="{% url 'manage_course_list' %}">{% translate "Cancel" %}</a>
     </div>
+  </form>
+</div>
 {% endblock %}

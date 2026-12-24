@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load course %}
+{% comment %}Shared frame of the sign-in, sign-up and password pages.{% endcomment %}
+{% block content %}
+<div class="entry">
+  <div class="entry-art">{% cover_art SITE_NAME art|default:2 %}</div>
+  <div class="entry-form">{% block entry %}{% endblock %}</div>
+</div>
+{% endblock %}

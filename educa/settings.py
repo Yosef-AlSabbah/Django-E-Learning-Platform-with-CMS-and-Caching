@@ -63,12 +63,15 @@ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+SITE_NAME = env.str('SITE_NAME', default='Educa')
 
 ROOT_URLCONF = 'educa.urls'
 WSGI_APPLICATION = 'educa.wsgi.application'
@@ -85,6 +88,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'educa.context_processors.site',
             ],
         },
     },
@@ -132,8 +136,9 @@ if TESTING:
 
 # Language and time
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'en'
 TIME_ZONE = env.str('TIME_ZONE', default='UTC')
+LANGUAGES = [('en', 'English')]
 USE_I18N = True
 USE_TZ = True
 
@@ -162,20 +167,21 @@ REST_FRAMEWORK = {
     ],
 }
 
-# Development tools, when requirements-dev.txt is installed.
+# Development tools from requirements-dev.txt.
 
 INTERNAL_IPS = ['127.0.0.1']
-DEBUG_TOOLBAR = DEBUG and not TESTING and find_spec('debug_toolbar') is not None
+DEBUG_TOOLBAR = DEBUG and not TESTING and env.bool('DEBUG_TOOLBAR', default=False)
 if DEBUG_TOOLBAR:
     INSTALLED_APPS.append('debug_toolbar')
     MIDDLEWARE.insert(2, 'debug_toolbar.middleware.DebugToolbarMiddleware')
 if DEBUG and REDIS_URL and find_spec('redisboard'):
     INSTALLED_APPS.append('redisboard')
 
-LOG_LEVEL = env.str('LOG_LEVEL', default='WARNING')
+LOG_LEVEL = 'CRITICAL' if TESTING else env.str('LOG_LEVEL', default='WARNING')
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
     'handlers': {'console': {'class': 'logging.StreamHandler'}},
-    'root': {'handlers': ['console'], 'level': 'ERROR' if TESTING else LOG_LEVEL},
+    'root': {'handlers': ['console'], 'level': LOG_LEVEL},
+    'loggers': {'django.request': {'level': 'CRITICAL'}} if TESTING else {},
 }
