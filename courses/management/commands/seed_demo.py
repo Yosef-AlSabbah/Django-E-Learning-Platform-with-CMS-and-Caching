@@ -1,11 +1,12 @@
 from io import BytesIO
 
 from django.conf import settings
-from django.contrib.auth.models import Permission, User
+from django.contrib.auth.models import User
 from django.core.files.base import ContentFile
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
+from accounts.instructors import make_instructor
 from chat.models import Message
 from community.models import Announcement, Review
 from courses import demo
@@ -43,11 +44,8 @@ class Command(BaseCommand):
             username: self.create_user(username, first, last)
             for username, first, last in demo.INSTRUCTORS + demo.STUDENTS
         }
-        teaching = Permission.objects.filter(
-            content_type__app_label='courses', content_type__model='course'
-        )
         for username, _, _ in demo.INSTRUCTORS:
-            people[username].user_permissions.add(*teaching)
+            make_instructor(people[username])
 
         students = [people[username] for username, _, _ in demo.STUDENTS]
         for position, data in enumerate(demo.COURSES):

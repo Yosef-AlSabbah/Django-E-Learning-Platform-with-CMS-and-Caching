@@ -1,5 +1,7 @@
 from django.db.models import Count
+from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
+from rest_framework.reverse import reverse
 
 from courses.models import Content, Course, Module, Subject
 
@@ -8,7 +10,7 @@ class SubjectSerializer(serializers.ModelSerializer):
     total_courses = serializers.IntegerField(read_only=True)
     popular_courses = serializers.SerializerMethodField()
 
-    def get_popular_courses(self, obj):
+    def get_popular_courses(self, obj) -> list[str]:
         courses = (
             obj.courses.published()
             .annotate(total_students=Count('students'))
@@ -35,17 +37,31 @@ class CourseSerializer(serializers.ModelSerializer):
         fields = ['id', 'subject', 'title', 'slug', 'overview', 'created', 'owner', 'modules']
 
 
+@extend_schema_field(str)
 class ItemRelatedField(serializers.RelatedField):
-    def to_representation(self, value):
+    """The lesson as HTML, cleaned of scripts."""
+
+    def to_representation(self, value) -> str:
         return value.render()
 
 
 class ContentSerializer(serializers.ModelSerializer):
+    kind = serializers.SerializerMethodField(help_text='text, video, image or file')
+    title = serializers.CharField(source='item.title', read_only=True)
     item = ItemRelatedField(read_only=True)
+    file = serializers.SerializerMethodField(help_text='Where to download an image or file.')
+
+    def get_kind(self, content) -> str:
+        return content.content_type.model
+
+    def get_file(self, content) -> str | None:
+        if content.content_type.model not in ('image', 'file'):
+            return None
+        return reverse('api:lesson-file', args=[content.pk], request=self.context.get('request'))
 
     class Meta:
         model = Content
-        fields = ['order', 'item']
+        fields = ['id', 'order', 'kind', 'title', 'item', 'file']
 
 
 class ModuleWithContentsSerializer(serializers.ModelSerializer):

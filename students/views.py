@@ -1,6 +1,5 @@
 from django.contrib import messages
 from django.contrib.auth import login
-from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect
@@ -11,6 +10,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 from django.views.generic import CreateView, DetailView, FormView, ListView, View
 
+from accounts.forms import RegistrationForm
 from courses.models import Content, Course, Module
 
 from .forms import CourseEnrollForm
@@ -20,7 +20,7 @@ from .progress import award_certificate, course_progress, finished_modules, prog
 
 class StudentRegistrationView(CreateView):
     template_name = 'students/student/registration.html'
-    form_class = UserCreationForm
+    form_class = RegistrationForm
 
     def get_success_url(self):
         # Only follow links that stay on this site.

@@ -273,6 +273,17 @@ class ContentOrderView(OrderView):
         return Content.objects.filter(module__course__owner=self.request.user)
 
 
+def serve_upload(item):
+    try:
+        upload = item.file.open('rb')
+    except FileNotFoundError:
+        raise Http404 from None
+    response = FileResponse(upload, as_attachment=item._meta.model_name == 'file')
+    response['X-Content-Type-Options'] = 'nosniff'
+    response['Cache-Control'] = 'private, max-age=300'
+    return response
+
+
 class ItemFileView(LoginRequiredMixin, View):
     """Serve an uploaded file to people who may open a course that uses it."""
 
@@ -289,14 +300,7 @@ class ItemFileView(LoginRequiredMixin, View):
             course.can_access(request.user) for course in courses
         ):
             raise Http404
-        try:
-            upload = item.file.open('rb')
-        except FileNotFoundError:
-            raise Http404 from None
-        response = FileResponse(upload, as_attachment=kwargs['model_name'] == 'file')
-        response['X-Content-Type-Options'] = 'nosniff'
-        response['Cache-Control'] = 'private, max-age=300'
-        return response
+        return serve_upload(item)
 
 
 def published_courses():

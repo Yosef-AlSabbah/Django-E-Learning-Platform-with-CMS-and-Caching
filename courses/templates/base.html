@@ -48,6 +48,7 @@
             {% icon "down" %}
           </summary>
           <div class="menu-list">
+            <a href="{% url 'profile' %}">{% translate "Your account" %}</a>
             {% if user.is_staff %}<a href="{% url 'admin:index' %}">{% translate "Administration" %}</a>{% endif %}
             <form action="{% url 'logout' %}" method="post">
               {% csrf_token %}
