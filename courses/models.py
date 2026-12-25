@@ -3,6 +3,7 @@ from pathlib import Path
 from django.contrib.auth.models import User
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
+from django.core.files.images import get_image_dimensions
 from django.db import models
 from django.db.models import Q
 from django.template.loader import render_to_string
@@ -170,6 +171,18 @@ class Image(UploadedItem):
         upload_to='images',
         validators=[MaxSizeValidator('MAX_IMAGE_UPLOAD_SIZE'), validate_image],
     )
+    # Lets the browser keep the space free while a picture loads. Empty for
+    # pictures from before these columns existed.
+    width = models.PositiveIntegerField(null=True, editable=False)
+    height = models.PositiveIntegerField(null=True, editable=False)
+
+    def save(self, *args, **kwargs):
+        if self.file and not self.file._committed:
+            try:
+                self.width, self.height = get_image_dimensions(self.file)
+            except (OSError, ValueError):
+                self.width = self.height = None
+        super().save(*args, **kwargs)
 
 
 class Video(ItemBase):

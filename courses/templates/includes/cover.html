@@ -1,4 +1,4 @@
-{% load course %}<div class="notebook" aria-hidden="true">
+{% load course %}<div class="notebook" aria-hidden="true"{% if moves %} style="view-transition-name: cover-{{ course.id }}"{% endif %}>
   {% cover_art course.slug course.subject_id %}
   <div class="plate">
     <span class="plate-title">{{ course.title }}</span>

@@ -1,5 +1,5 @@
 {% load community course i18n %}<li class="course-card">
-  {% include "includes/cover.html" %}
+  {% include "includes/cover.html" with moves=True %}
   <div>
     <h2 class="card-title"><a href="{{ course.get_absolute_url }}">{{ course.title }}</a></h2>
     <p class="meta">

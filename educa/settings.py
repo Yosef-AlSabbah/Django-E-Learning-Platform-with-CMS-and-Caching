@@ -68,6 +68,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
+    'educa.middleware.CompressPagesMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -103,6 +104,12 @@ TEMPLATES = [
 # Database: SQLite unless DATABASE_URL names another one.
 
 DATABASES = {'default': env.db_url('DATABASE_URL', default=f'sqlite:///{BASE_DIR / "db.sqlite3"}')}
+if DATABASES['default']['ENGINE'].endswith('postgresql'):
+    # Every request runs in its own thread, so without a pool each one would
+    # open a new connection.
+    DATABASES['default'].setdefault('OPTIONS', {}).setdefault(
+        'pool', {'min_size': 1, 'max_size': env.int('DATABASE_POOL_SIZE', default=10)}
+    )
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Cache and chat. Redis is needed as soon as more than one process serves the
@@ -122,6 +129,9 @@ if REDIS_URL:
             'CONFIG': {'hosts': [REDIS_URL]},
         }
     }
+    # Saves a query on every page. Only with a cache that all processes share:
+    # otherwise signing out in one process would not reach the others.
+    SESSION_ENGINE = 'django.contrib.sessions.backends.cached_db'
 else:
     CACHES = {'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache'}}
     CHANNEL_LAYERS = {'default': {'BACKEND': 'channels.layers.InMemoryChannelLayer'}}

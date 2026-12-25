@@ -4,6 +4,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.decorators import method_decorator
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
@@ -15,7 +16,7 @@ from courses.models import Content, Course, Module
 
 from .forms import CourseEnrollForm
 from .models import Bookmark, Certificate, Completion
-from .progress import award_certificate, course_progress, finished_modules, progress_by_course
+from .progress import Progress, award_certificate, progress_by_course, progress_by_module
 
 
 class StudentRegistrationView(CreateView):
@@ -87,13 +88,21 @@ class StudentCourseListView(LoginRequiredMixin, ListView):
         user = self.request.user
         courses = list(self.object_list)
         progress = progress_by_course(user, courses)
-        opened = dict(user.bookmarks.values_list('course', 'updated'))
+        places = {
+            course: (updated, title)
+            for course, updated, title in user.bookmarks.values_list(
+                'course', 'updated', 'module__title'
+            )
+        }
         certificates = {c.course_id: c for c in user.certificates.all()}
         for course in courses:
             course.progress = progress[course.pk]
             course.certificate = certificates.pop(course.pk, None)
+            course.opened, course.place = places.get(course.pk, (None, ''))
         # The course opened last comes first.
-        courses.sort(key=lambda course: (course.pk in opened, opened.get(course.pk)), reverse=True)
+        courses.sort(
+            key=lambda course: course.opened.timestamp() if course.opened else 0, reverse=True
+        )
         context['current'] = [c for c in courses if not c.progress.finished]
         context['finished'] = [c for c in courses if c.progress.finished]
         context['other_certificates'] = certificates.values()
@@ -108,7 +117,9 @@ class StudentCourseDetailView(LoginRequiredMixin, DetailView):
 
     def get_object(self, queryset=None):
         course = super().get_object(queryset)
-        if not course.can_access(self.request.user):
+        user = self.request.user
+        self.enrolled = course.students.filter(pk=user.pk).exists()
+        if not (self.enrolled or course.can_moderate(user)):
             raise Http404
         return course
 
@@ -131,10 +142,16 @@ class StudentCourseDetailView(LoginRequiredMixin, DetailView):
             raise Http404
         return 0
 
+    def keep_place(self, module):
+        place = {'user': self.request.user, 'course': self.object}
+        # Nearly always one query. update_or_create would take four.
+        if not Bookmark.objects.filter(**place).update(module=module, updated=timezone.now()):
+            Bookmark.objects.update_or_create(**place, defaults={'module': module})
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         user = self.request.user
-        enrolled = self.object.students.filter(pk=user.pk).exists()
+        enrolled = self.enrolled
         modules = list(self.object.modules.all())
         context.update(modules=modules, enrolled=enrolled)
         if not modules:
@@ -153,21 +170,26 @@ class StudentCourseDetailView(LoginRequiredMixin, DetailView):
             next_module=modules[index + 1] if index + 1 < len(modules) else None,
         )
         if enrolled:
-            Bookmark.objects.update_or_create(
-                user=user, course=self.object, defaults={'module': module}
-            )
-            finished = finished_modules(user, self.object)
+            self.keep_place(module)
+            progress = progress_by_module(user, self.object)
             for item in modules:
-                item.is_finished = item.pk in finished
+                item.is_finished = item.pk in progress and progress[item.pk].finished
             done = set(
                 user.completions.filter(content__in=contents).values_list('content', flat=True)
             )
             for content in contents:
                 content.is_done = content.pk in done
-            passed = set(user.quiz_attempts.filter(passed=True).values_list('quiz', flat=True))
+            passed = (
+                set(user.quiz_attempts.filter(passed=True).values_list('quiz', flat=True))
+                if context['quizzes']
+                else set()
+            )
             for quiz in context['quizzes']:
                 quiz.is_passed = quiz.pk in passed
-            context['progress'] = course_progress(user, self.object)
+            context['progress'] = Progress(
+                sum(item.done for item in progress.values()),
+                sum(item.total for item in progress.values()),
+            )
             context['certificate'] = user.certificates.filter(course=self.object).first()
         return context
 

@@ -1,1 +1,1 @@
-<img src="{{ item.get_file_url }}" alt="{{ item.title }}" loading="lazy">
+<img src="{{ item.get_file_url }}" alt="{{ item.title }}" loading="lazy"{% if item.width and item.height %} width="{{ item.width }}" height="{{ item.height }}"{% endif %}>
