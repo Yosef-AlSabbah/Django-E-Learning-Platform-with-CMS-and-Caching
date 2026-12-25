@@ -81,7 +81,7 @@
     <p>{% blocktranslate %}{{ SITE_NAME }} is free, open source software for teaching and learning.{% endblocktranslate %}</p>
     <nav aria-label="{% translate 'Footer' %}">
       <a href="{% url 'course_list' %}">{% translate "Courses" %}</a>
-      <a href="https://github.com/Yosef-AlSabbah/Django-E-Learning-Platform-with-CMS-and-Caching">{% translate "Source code" %}</a>
+      <a href="https://github.com/Yosef-AlSabbah/django-elearning">{% translate "Source code" %}</a>
     </nav>
     <form class="languages" action="{% url 'set_language' %}" method="post">
       {% csrf_token %}

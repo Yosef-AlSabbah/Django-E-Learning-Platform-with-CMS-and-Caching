@@ -22,6 +22,6 @@ It applies in issues, pull requests, reviews and every other project space, and 
 
 ## Reporting a problem
 
-Please do not discuss an incident in a public issue. [Send a private report](https://github.com/Yosef-AlSabbah/Django-E-Learning-Platform-with-CMS-and-Caching/security/advisories/new) and start its title with "Conduct". Only the maintainer can read it. You can also [report a comment to GitHub](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam).
+Please do not discuss an incident in a public issue. [Send a private report](https://github.com/Yosef-AlSabbah/django-elearning/security/advisories/new) and start its title with "Conduct". Only the maintainer can read it. You can also [report a comment to GitHub](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam).
 
 Reports are read with respect for everyone's privacy. Depending on what happened, the maintainer may ask for a change in behaviour, remove content, or block someone for a time or permanently.

@@ -4,6 +4,8 @@ Changes that people who use or run the platform will notice. The format follows 
 
 ## Unreleased
 
+## 1.0.0 - 2026-12-25
+
 ### Added
 
 - The site in Arabic, right to left. Visitors get their browser's language and can switch in the footer.

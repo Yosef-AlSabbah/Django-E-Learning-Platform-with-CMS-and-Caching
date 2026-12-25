@@ -110,6 +110,6 @@ print("Hello", name)</code></pre>
   </div>
   {% if perms.courses.add_course %}<a class="button large" href="{% url 'manage_course_list' %}">{% translate "Your courses" %}</a>
   {% elif can_teach %}<a class="button large" href="{% url 'profile' %}">{% translate "Become an instructor" %}</a>
-  {% else %}<a class="button large" href="https://github.com/Yosef-AlSabbah/Django-E-Learning-Platform-with-CMS-and-Caching">{% translate "Run your own site" %}</a>{% endif %}
+  {% else %}<a class="button large" href="https://github.com/Yosef-AlSabbah/django-elearning">{% translate "Run your own site" %}</a>{% endif %}
 </section>
 {% endblock %}
