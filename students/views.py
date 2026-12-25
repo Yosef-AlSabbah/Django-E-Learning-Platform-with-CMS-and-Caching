@@ -1,40 +1,48 @@
-from django.contrib.auth import authenticate, login
+from django.contrib.auth import login
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.urls import reverse_lazy
-from django.views.generic import CreateView, FormView, ListView, DetailView
+from django.http import Http404
+from django.shortcuts import get_object_or_404, redirect
+from django.urls import reverse, reverse_lazy
+from django.utils.decorators import method_decorator
+from django.views.decorators.cache import never_cache
+from django.views.generic import CreateView, DetailView, FormView, ListView
 
 from courses.models import Course
-from students.forms import CourseEnrollForm
+
+from .forms import CourseEnrollForm
 
 
 class StudentRegistrationView(CreateView):
-    template_name = 'courses/student/registration.html'
+    template_name = 'students/student/registration.html'
     form_class = UserCreationForm
     success_url = reverse_lazy('student_course_list')
 
+    def dispatch(self, request, *args, **kwargs):
+        if request.user.is_authenticated:
+            return redirect(self.success_url)
+        return super().dispatch(request, *args, **kwargs)
+
     def form_valid(self, form):
-        result = super().form_valid(form)
-        cd = form.cleaned_data
-        user = authenticate(
-            username=cd['username'],
-            password=cd['password1']
-        )
-        login(self.request, user)
-        return result
+        response = super().form_valid(form)
+        login(self.request, self.object)
+        return response
 
 
 class StudentEnrollCourseView(LoginRequiredMixin, FormView):
-    course = None
     form_class = CourseEnrollForm
 
-    def form_valid(self, form):
-        self.course = form.cleaned_data['course']
-        self.course.students.add(self.request.user)
-        return super().form_valid(form)
+    def get(self, request, *args, **kwargs):
+        # Reached after signing in from an enrol button: there is no form here.
+        return redirect('course_list')
 
-    def get_success_url(self):
-        return reverse_lazy('student_course_detail', args=[self.course.id])
+    def form_valid(self, form):
+        course = form.cleaned_data['course']
+        course.students.add(self.request.user)
+        return redirect(reverse('student_course_detail', args=[course.pk]))
+
+    def form_invalid(self, form):
+        return redirect('course_list')
 
 
 class StudentCourseListView(LoginRequiredMixin, ListView):
@@ -45,24 +53,22 @@ class StudentCourseListView(LoginRequiredMixin, ListView):
         return self.request.user.courses_joined.all()
 
 
+@method_decorator(never_cache, name='dispatch')
 class StudentCourseDetailView(LoginRequiredMixin, DetailView):
     model = Course
     template_name = 'students/course/detail.html'
 
-    def get_queryset(self):
-        qs = super().get_queryset()
-        return qs.filter(students__in=[self.request.user])
+    def get_object(self, queryset=None):
+        course = super().get_object(queryset)
+        if not course.can_access(self.request.user):
+            raise Http404
+        return course
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        # get course object
-        course = self.get_object()
+        modules = self.object.modules.all()
         if 'module_id' in self.kwargs:
-            # get current module
-            context['module'] = course.modules.get(
-                id=self.kwargs['module_id']
-            )
+            context['module'] = get_object_or_404(modules, pk=self.kwargs['module_id'])
         else:
-            # get first module
-            context['module'] = course.modules.all().first()
+            context['module'] = modules.first()
         return context

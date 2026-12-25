@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.1/ref/settings/
 """
 
+import sys
 from pathlib import Path
 
 from django.urls import reverse_lazy
@@ -41,7 +42,6 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'students.apps.StudentsConfig',
     'chat.apps.ChatConfig',
-    'embed_video',
     'redisboard',
     'debug_toolbar',
     'rest_framework',
@@ -130,6 +130,11 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+
+# Largest accepted uploads, in bytes.
+MAX_IMAGE_UPLOAD_SIZE = 5 * 1024 * 1024
+MAX_FILE_UPLOAD_SIZE = 50 * 1024 * 1024
+
 LOGIN_REDIRECT_URL = reverse_lazy('student_course_list')
 
 CACHES = {
@@ -159,3 +164,9 @@ CHANNEL_LAYERS = {
         },
     },
 }
+
+if 'test' in sys.argv:
+    # Tests need no Redis server, and cheap password hashes keep them fast.
+    CACHES = {'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache'}}
+    CHANNEL_LAYERS = {'default': {'BACKEND': 'channels.layers.InMemoryChannelLayer'}}
+    PASSWORD_HASHERS = ['django.contrib.auth.hashers.MD5PasswordHasher']
