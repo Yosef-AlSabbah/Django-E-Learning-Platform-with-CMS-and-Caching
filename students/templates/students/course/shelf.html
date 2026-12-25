@@ -1,7 +1,7 @@
 {% load course i18n %}<ul class="shelf">
   {% for course in courses %}
     <li class="course-card">
-      {% include "includes/cover.html" %}
+      {% include "includes/cover.html" with moves=True %}
       <div>
         <h3 class="card-title"><a href="{% url 'student_course_detail' course.id %}">{{ course.title }}</a></h3>
         <p class="meta"><span>{{ course.owner|person }}</span></p>

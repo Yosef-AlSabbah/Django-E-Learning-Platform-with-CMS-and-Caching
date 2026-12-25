@@ -9,6 +9,6 @@ drf-spectacular==0.30.0
 Markdown==3.11.4
 nh3==0.3.8
 pillow==13.0.0
-psycopg[binary]==3.3.11
+psycopg[binary,pool]==3.3.11
 redis==8.2.1
 whitenoise==6.12.0

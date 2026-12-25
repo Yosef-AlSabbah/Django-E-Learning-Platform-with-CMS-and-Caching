@@ -2,16 +2,27 @@ import tempfile
 from io import StringIO
 
 from django.core.management import CommandError, call_command
+from django.db import connection
 from django.test import SimpleTestCase, TestCase, override_settings
+from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 
 from chat.models import Message
 from courses.covers import draw_cover
 from courses.forms import free_course_slug
 from courses.markdown import render_markdown
-from courses.models import Course
+from courses.models import Course, Image
 
-from .factories import PASSWORD, make_course, make_instructor, make_subject, make_user
+from .factories import (
+    PASSWORD,
+    image_upload,
+    make_course,
+    make_instructor,
+    make_module,
+    make_subject,
+    make_text,
+    make_user,
+)
 
 
 class MarkdownTests(SimpleTestCase):
@@ -106,3 +117,49 @@ class DemoTests(TestCase):
         with self.assertRaises(CommandError):
             call_command('seed_demo')
         self.assertEqual(Course.objects.count(), 0)
+
+
+class SpeedTests(TestCase):
+    """Guards against pages that get slower with every lesson or course."""
+
+    def test_pages_are_compressed_but_downloads_are_not(self):
+        headers = {'accept-encoding': 'gzip'}
+        page = self.client.get(reverse('course_list'), headers=headers)
+        self.assertEqual(page['Content-Encoding'], 'gzip')
+
+        course = make_course()
+        image = Image.objects.create(owner=course.owner, title='Moon', file=image_upload())
+        self.addCleanup(image.file.delete, save=False)
+        self.client.force_login(course.owner)
+        response = self.client.get(image.get_file_url(), headers=headers)
+        self.assertNotIn('Content-Encoding', response)
+        self.assertTrue(response.getvalue())
+        again = self.client.get(
+            image.get_file_url(), headers={'if-modified-since': response['Last-Modified']}
+        )
+        self.assertEqual(again.status_code, 304)
+        self.assertEqual((image.width, image.height), (4, 4))
+        self.assertIn('width="4" height="4"', image.render())
+
+    def test_lesson_page_does_not_ask_once_per_lesson(self):
+        course, student = make_course(), make_user()
+        course.students.add(student)
+        self.client.force_login(student)
+        module = make_module(course)
+        make_text(module)
+
+        def count(url):
+            self.client.get(url)
+            with CaptureQueriesContext(connection) as queries:
+                self.client.get(url)
+            return len(queries)
+
+        urls = [
+            reverse('student_course_detail', args=[course.pk]),
+            reverse('api:course-contents', args=[course.pk]),
+        ]
+        before = [count(url) for url in urls]
+        for number in range(5):
+            make_text(module)
+            make_text(make_module(course, f'Module {number}'))
+        self.assertEqual([count(url) for url in urls], before)

@@ -71,10 +71,10 @@ def progress_by_student(course):
     )
 
 
-def finished_modules(user, course):
-    """Ids of the modules in which nothing is left to do."""
+def progress_by_module(user, course):
+    """Map each module id to the user's progress. Modules without lessons are left out."""
     done = _done(user, [course.pk], 'module')
-    return {pk for pk, total in _totals([course.pk], 'module').items() if done[pk] >= total}
+    return {pk: Progress(done[pk], total) for pk, total in _totals([course.pk], 'module').items()}
 
 
 def award_certificate(user, course):

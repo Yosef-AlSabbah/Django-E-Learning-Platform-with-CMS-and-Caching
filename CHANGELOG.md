@@ -6,6 +6,8 @@ Changes that people who use or run the platform will notice. The format follows 
 
 ### Added
 
+- A fuller home page with a question to try, the way through a course, and the subjects.
+- **My learning** starts with the course and module you opened last.
 - Password reset by e-mail, password change and an account page.
 - Names and e-mail addresses at sign-up.
 - An "Instructors" group with the right permissions, and an optional button to become an instructor.
@@ -29,6 +31,8 @@ Changes that people who use or run the platform will notice. The format follows 
 
 ### Changed
 
+- Faster pages: compressed HTML, fewer database queries on lesson pages and in the API, a PostgreSQL connection pool, and images the browser can reuse.
+- Pages no longer jump while fonts and pictures load.
 - Python 3.12 or newer and Django 5.2 LTS are required.
 - `DEBUG` is off by default. Copy `.env.example` to `.env` for local work.
 - Redis is optional when a single process serves the site.

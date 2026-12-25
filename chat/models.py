@@ -33,6 +33,10 @@ class Message(models.Model):
 
     objects = MessageQuerySet.as_manager()
 
+    class Meta:
+        # For the newest messages of one course.
+        indexes = [models.Index(fields=['course', '-id'])]
+
     def __str__(self):
         return f'{self.user} on {self.course} at {self.sent_on}'
 

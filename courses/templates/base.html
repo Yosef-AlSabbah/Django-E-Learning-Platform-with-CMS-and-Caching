@@ -84,6 +84,8 @@
   </div>
 </footer>
 <script type="module" src="{% static 'js/app.js' %}"></script>
+{# Fetch a course or catalogue page when the pointer rests on its link. #}
+<script type="speculationrules">{"prefetch": [{"where": {"selector_matches": ".course-card a[href^='/course/'], .filters a, .spines a"}, "eagerness": "moderate"}]}</script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

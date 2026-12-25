@@ -3,7 +3,7 @@ from django.templatetags.static import static
 from django.utils.html import format_html
 from django.utils.safestring import mark_safe
 
-from courses.covers import draw_cover
+from courses.covers import cloth_for, draw_cover
 from courses.markdown import render_markdown
 
 register = template.Library()
@@ -26,6 +26,12 @@ def markdown(text):
 def person(user):
     """The name to show for a user."""
     return user.get_full_name() or user.get_username()
+
+
+@register.filter
+def cloth(subject_id):
+    """The dark colour of a subject's covers, for white text."""
+    return cloth_for(subject_id)[2]
 
 
 @register.simple_tag

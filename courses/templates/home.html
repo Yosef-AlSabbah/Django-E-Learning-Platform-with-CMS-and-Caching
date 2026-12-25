@@ -19,6 +19,7 @@
     </div>
   {% endif %}
 </section>
+
 <section class="section">
   <div class="section-head">
     <h2>{% translate "New courses" %}</h2>
@@ -32,5 +33,83 @@
       <p>{% translate "Courses appear here as soon as an instructor adds one." %}</p>
     </div>
   {% endif %}
+</section>
+
+{# Works without scripts: the answers show and hide with :has(:checked). #}
+<section class="section try">
+  <div>
+    <h2>{% translate "Try a question" %}</h2>
+    <p class="lead">{% translate "Quizzes tell you right away what you know and what to read again." %}</p>
+  </div>
+  <div class="question">
+    <fieldset class="plain">
+      <legend>{% translate "Which is more, one third or one quarter of the same ribbon?" %}</legend>
+      <label class="option"><input type="radio" name="try" value="third"> <span>{% translate "One third" %}</span></label>
+      <label class="option"><input type="radio" name="try" value="quarter"> <span>{% translate "One quarter" %}</span></label>
+      <label class="option"><input type="radio" name="try" value="same"> <span>{% translate "They are the same" %}</span></label>
+    </fieldset>
+    <div class="ribbons" aria-hidden="true">
+      <div class="ribbon thirds"><span></span><span></span><span></span></div>
+      <div class="ribbon quarters"><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="try-answer" role="status">
+      <p class="when-right"><strong>{% translate "Right." %}</strong> {% translate "Cut into fewer pieces, each piece is bigger." %}</p>
+      <p class="when-wrong"><strong>{% translate "Not quite." %}</strong> {% translate "Look at the ribbons: cut into three, each piece is bigger." %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>{% translate "From first page to certificate" %}</h2>
+  <ol class="path">
+    <li>
+      <div><h3>{% translate "Read" %}</h3><p>{% translate "Lessons mix text, pictures, videos and files. The course opens where you stopped." %}</p></div>
+      <div class="scrap" aria-hidden="true">
+        <strong>{% translate "Say something" %}</strong>
+        <pre dir="ltr"><code>name = input()
+print("Hello", name)</code></pre>
+        <span class="tag good">{% icon "check" %}{% translate "Done" %}</span>
+      </div>
+    </li>
+    <li>
+      <div><h3>{% translate "Check" %}</h3><p>{% translate "Take the quiz at the end of a module. Explanations follow once you pass." %}</p></div>
+      <div class="scrap scrap-score" aria-hidden="true"><b>100%</b><span><strong>{% translate "You passed" %}</strong><br>{% translate "3 of 3 right" %}</span></div>
+    </li>
+    <li>
+      <div><h3>{% translate "Ask" %}</h3><p>{% translate "Every course has a live chat with your class and the instructor." %}</p></div>
+      <div class="scrap scrap-chat" aria-hidden="true">
+        <span class="bubble">{% translate "Why does it print an empty name?" %}</span>
+        <span class="bubble mine">{% translate "You pressed Enter too soon. I did that too!" %}</span>
+      </div>
+    </li>
+    <li>
+      <div><h3>{% translate "Finish" %}</h3><p>{% translate "Your certificate has its own link, so a school or employer can check it." %}</p></div>
+      <div class="scrap scrap-certificate" aria-hidden="true">{% icon "award" %}<strong>{% translate "Certificate of completion" %}</strong></div>
+    </li>
+  </ol>
+</section>
+
+{% if subjects %}
+  <section class="section">
+    <h2>{% translate "Pick a subject" %}</h2>
+    <ul class="spines">
+      {% for subject in subjects %}
+        <li><a href="{% url 'course_list_subject' subject.slug %}" style="--cloth: {{ subject.pk|cloth }}">
+          <span class="spine-title">{{ subject.title }}</span>
+          <span class="spine-count">{{ subject.total_courses }}<span class="visually-hidden"> {% blocktranslate count total=subject.total_courses %}course{% plural %}courses{% endblocktranslate %}</span></span>
+        </a></li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}
+
+<section class="teach">
+  <div>
+    <h2>{% translate "Teach what you know" %}</h2>
+    <p>{% translate "Write lessons, add pictures, videos and files, and drag them into order. Quizzes grade themselves. A course stays private until you publish it." %}</p>
+  </div>
+  {% if perms.courses.add_course %}<a class="button large" href="{% url 'manage_course_list' %}">{% translate "Your courses" %}</a>
+  {% elif can_teach %}<a class="button large" href="{% url 'profile' %}">{% translate "Become an instructor" %}</a>
+  {% else %}<a class="button large" href="https://github.com/Yosef-AlSabbah/Django-E-Learning-Platform-with-CMS-and-Caching">{% translate "Run your own site" %}</a>{% endif %}
 </section>
 {% endblock %}

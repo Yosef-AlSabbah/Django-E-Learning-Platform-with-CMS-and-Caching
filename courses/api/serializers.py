@@ -1,4 +1,4 @@
-from django.db.models import Count
+from django.contrib.contenttypes.models import ContentType
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 from rest_framework.reverse import reverse
@@ -11,12 +11,7 @@ class SubjectSerializer(serializers.ModelSerializer):
     popular_courses = serializers.SerializerMethodField()
 
     def get_popular_courses(self, obj) -> list[str]:
-        courses = (
-            obj.courses.published()
-            .annotate(total_students=Count('students'))
-            .order_by('-total_students', 'title')[:3]
-        )
-        return [f'{course.title} ({course.total_students})' for course in courses]
+        return [f'{course.title} ({course.total_students})' for course in obj.popular]
 
     class Meta:
         model = Subject
@@ -52,10 +47,11 @@ class ContentSerializer(serializers.ModelSerializer):
     file = serializers.SerializerMethodField(help_text='Where to download an image or file.')
 
     def get_kind(self, content) -> str:
-        return content.content_type.model
+        # Content types are cached, unlike the relation itself.
+        return ContentType.objects.get_for_id(content.content_type_id).model
 
     def get_file(self, content) -> str | None:
-        if content.content_type.model not in ('image', 'file'):
+        if self.get_kind(content) not in ('image', 'file'):
             return None
         return reverse('api:lesson-file', args=[content.pk], request=self.context.get('request'))
 

@@ -5,7 +5,7 @@
 {% block content %}
 <div class="course-page">
   <aside class="course-side">
-    {% include "includes/cover.html" %}
+    {% include "includes/cover.html" with moves=True %}
     {% if not course.is_published %}<p class="notice">{% translate "Draft: only you and enrolled students can see this page." %}</p>{% endif %}
     {% if can_access %}
       <a class="button large block" href="{% url 'student_course_detail' course.id %}">{% translate "Go to the lessons" %}</a>

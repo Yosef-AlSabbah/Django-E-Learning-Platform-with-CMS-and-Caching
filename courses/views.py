@@ -1,6 +1,7 @@
 import json
 
 from django.apps import apps
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.core.paginator import Paginator
@@ -10,6 +11,8 @@ from django.db.models.functions import Coalesce
 from django.http import FileResponse, Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse, reverse_lazy
+from django.utils.cache import get_conditional_response
+from django.utils.http import http_date
 from django.utils.translation import gettext as _
 from django.views.generic import DetailView, TemplateView
 from django.views.generic.base import TemplateResponseMixin, View
@@ -273,15 +276,20 @@ class ContentOrderView(OrderView):
         return Content.objects.filter(module__course__owner=self.request.user)
 
 
-def serve_upload(item):
+def serve_upload(request, item):
     try:
+        modified = item.file.storage.get_modified_time(item.file.name)
         upload = item.file.open('rb')
     except FileNotFoundError:
         raise Http404 from None
     response = FileResponse(upload, as_attachment=item._meta.model_name == 'file')
     response['X-Content-Type-Options'] = 'nosniff'
     response['Cache-Control'] = 'private, max-age=300'
-    return response
+    response['Last-Modified'] = http_date(modified.timestamp())
+    # After five minutes the browser asks again, and only downloads what changed.
+    return get_conditional_response(
+        request, last_modified=int(modified.timestamp()), response=response
+    )
 
 
 class ItemFileView(LoginRequiredMixin, View):
@@ -300,7 +308,7 @@ class ItemFileView(LoginRequiredMixin, View):
             course.can_access(request.user) for course in courses
         ):
             raise Http404
-        return serve_upload(item)
+        return serve_upload(request, item)
 
 
 def published_courses():
@@ -330,12 +338,23 @@ def catalogue():
     )
 
 
+def all_subjects():
+    return cached_catalogue(
+        'subjects', lambda: list(Subject.objects.annotate(total_courses=published_courses()))
+    )
+
+
 class HomeView(TemplateView):
     template_name = 'home.html'
 
     def get_context_data(self, **kwargs):
         courses = cached_catalogue('newest', lambda: list(catalogue()[:8]))
-        return super().get_context_data(courses=courses, **kwargs)
+        return super().get_context_data(
+            courses=courses,
+            subjects=[subject for subject in all_subjects() if subject.total_courses],
+            can_teach=settings.INSTRUCTOR_SELF_SIGNUP,
+            **kwargs,
+        )
 
 
 class CourseListView(TemplateResponseMixin, View):
@@ -370,10 +389,7 @@ class CourseListView(TemplateResponseMixin, View):
         return courses.order_by(*self.orders[order])
 
     def get(self, request, *args, **kwargs):
-        subjects = cached_catalogue(
-            'subjects',
-            lambda: list(Subject.objects.annotate(total_courses=published_courses())),
-        )
+        subjects = all_subjects()
         slug = kwargs.get('subject') or request.GET.get('subject')
         subject = get_object_or_404(Subject, slug=slug) if slug else None
         query = request.GET.get('q', '').strip()[:100]

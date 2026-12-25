@@ -1,3 +1,4 @@
+from django.db.models import Count, Prefetch
 from django.http import Http404
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema
@@ -55,7 +56,15 @@ class TokenView(APIView):
 
 
 class SubjectViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = Subject.objects.annotate(total_courses=published_courses())
+    queryset = Subject.objects.annotate(total_courses=published_courses()).prefetch_related(
+        Prefetch(
+            'courses',
+            queryset=Course.objects.published()
+            .annotate(total_students=Count('students'))
+            .order_by('-total_students', 'title')[:3],
+            to_attr='popular',
+        )
+    )
     serializer_class = SubjectSerializer
     pagination_class = StandardPagination
 
@@ -66,9 +75,12 @@ class CourseViewSet(viewsets.ReadOnlyModelViewSet):
     pagination_class = StandardPagination
 
     def get_queryset(self):
+        courses = super().get_queryset()
         if self.action == 'list':
-            return super().get_queryset().published()
-        return super().get_queryset().visible_to(self.request.user)
+            return courses.published()
+        if self.action == 'contents':
+            courses = courses.prefetch_related('modules__contents__item')
+        return courses.visible_to(self.request.user)
 
     @extend_schema(responses=CourseSerializer(many=True))
     @action(detail=False, permission_classes=[IsAuthenticated])
@@ -145,4 +157,4 @@ class LessonViewSet(mixins.RetrieveModelMixin, viewsets.GenericViewSet):
         lesson = self.get_object()
         if lesson.content_type.model not in ('image', 'file') or lesson.item is None:
             raise Http404
-        return serve_upload(lesson.item)
+        return serve_upload(request, lesson.item)

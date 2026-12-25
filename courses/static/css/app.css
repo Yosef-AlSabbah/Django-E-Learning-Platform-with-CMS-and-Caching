@@ -62,6 +62,24 @@
   unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
 }
 
+/* Shown while the fonts load. Same width, so nothing moves when they arrive. */
+@font-face {
+  font-family: "Besley Fallback";
+  src: local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"), local("Liberation Serif Bold");
+  size-adjust: 126.3%;
+  ascent-override: 98.9%;
+  descent-override: 33.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Atkinson Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  size-adjust: 99.6%;
+  ascent-override: 98.8%;
+  descent-override: 31.7%;
+  line-gap-override: 0%;
+}
+
 :root {
   color-scheme: light;
   --page: #f4f6fb;
@@ -85,8 +103,8 @@
   --bad-tint: #fbe5e3;
   --shadow: 0 1px 2px rgb(24 33 61 / 8%), 0 10px 24px -12px rgb(24 33 61 / 28%);
 
-  --display: "Besley", "Readex Pro", Georgia, serif;
-  --body: "Atkinson Hyperlegible Next", "Readex Pro", system-ui, sans-serif;
+  --display: "Besley", "Readex Pro", "Besley Fallback", Georgia, serif;
+  --body: "Atkinson Hyperlegible Next", "Readex Pro", "Atkinson Fallback", system-ui, sans-serif;
   --mono: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
 
   --gap: 1.5rem;
@@ -190,7 +208,7 @@ code, pre { font-family: var(--mono); font-size: 0.94em; }
   margin-inline: auto;
   padding-inline: 1.25rem;
 }
-.main { flex: 1; padding-block: clamp(1.75rem, 1rem + 3vw, 3.5rem) 4rem; }
+.main { flex: 1; overflow-x: clip; padding-block: clamp(1.75rem, 1rem + 3vw, 3.5rem) 4rem; }
 .stack > * + * { margin-block-start: var(--gap); }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
 .page-head {
@@ -468,16 +486,16 @@ code, pre { font-family: var(--mono); font-size: 0.94em; }
 /* Home */
 
 .hero { display: grid; gap: 3rem; align-items: center; padding-block: 1rem 4rem; }
-.hero h1 { font-size: clamp(2.4rem, 1.5rem + 3.2vw, 3.9rem); font-weight: 800; }
+.hero h1 { font-size: clamp(2.5rem, 1.3rem + 4.4vw, 5rem); font-weight: 800; line-height: 1.04; letter-spacing: -0.03em; }
 .hero .lead { font-size: 1.25rem; margin-block: 1.6rem 1.9rem; }
 .hero mark { background: linear-gradient(transparent 58%, var(--marker) 58% 92%, transparent 92%); color: inherit; }
 :root[data-theme="dark"] .hero mark { background: none; color: var(--marker); }
-.fan { display: grid; grid-template-columns: repeat(3, 1fr); max-inline-size: 30rem; margin-inline: auto; inline-size: 100%; padding: 1.5rem 0.5rem; }
+.fan { display: grid; grid-template-columns: repeat(3, 1fr); max-inline-size: 36rem; margin-inline: auto; inline-size: 100%; padding: 1.5rem 0.5rem; }
 .fan .notebook { inline-size: 128%; }
 .fan > :nth-child(1) { transform: rotate(-7deg) translateY(8%); }
 .fan > :nth-child(2) { z-index: 1; margin-inline-start: -14%; transform: translateY(-3%) scale(1.06); }
 .fan > :nth-child(3) { margin-inline-start: -28%; transform: rotate(7deg) translateY(8%); }
-@media (min-width: 56rem) { .hero { grid-template-columns: 1.1fr 1fr; } }
+@media (min-width: 56rem) { .hero { grid-template-columns: 1fr 1.05fr; } }
 .section { padding-block: 3rem; border-block-start: 1px solid var(--line); }
 .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1.5rem; margin-block-end: 1.75rem; }
 
@@ -609,7 +627,7 @@ input[type="checkbox"], input[type="radio"] { inline-size: 1.25rem; block-size: 
 .chat { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; block-size: min(46rem, calc(100dvh - 9rem)); min-block-size: 24rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .chat-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.9rem 1.25rem; border-block-end: 1px solid var(--line); }
 .chat-head h1 { font-size: 1.25rem; }
-.chat-status { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--soft); font-size: 0.95rem; }
+.chat-status { min-block-size: 1.6em; display: inline-flex; align-items: center; gap: 0.5rem; color: var(--soft); font-size: 0.95rem; }
 .chat-status::before { content: ""; inline-size: 0.65rem; block-size: 0.65rem; border-radius: 50%; border: 2px solid var(--bad); }
 .chat-status[data-state="open"]::before { border-color: var(--good); background: var(--good); }
 .chat-log { overflow-y: auto; overscroll-behavior: contain; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.9rem; }
@@ -744,10 +762,95 @@ fieldset { min-inline-size: 0; }
 .announcement .prose { margin-block: 0.75rem; }
 .news { margin-block-end: 2.5rem; padding: 1.25rem 1.5rem; border-radius: var(--radius); background: var(--tint); }
 .news h2 { display: flex; align-items: center; gap: 0.6rem; font-size: 1.2rem; }
-.news ul { display: grid; gap: 0.5rem; margin-block-start: 0.75rem; padding: 0; list-style: none; }
+.news ul { display: grid; gap: 0.5rem; margin-block: 0.75rem 0; padding: 0; list-style: none; }
 .figures { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin-block: 1.25rem; }
 .figures dt { color: var(--soft); }
 .figures dd { margin: 0; font: 700 clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem)/1.2 var(--display); }
 .table progress { inline-size: 7rem; accent-color: var(--good); vertical-align: middle; }
 .chat-earlier { align-self: center; }
 .message .text-button { font-size: inherit; }
+
+/* Home, below the shelf */
+
+.try { display: grid; gap: 2rem; }
+@media (min-width: 56rem) { .try { grid-template-columns: 1fr 1.3fr; gap: 4rem; align-items: start; } }
+.ribbons { display: grid; gap: 0.6rem; margin-block-start: 1.25rem; }
+.ribbon { display: flex; gap: 3px; }
+.ribbon span { position: relative; flex: 1; block-size: 2rem; overflow: hidden; background: var(--tint); }
+.ribbon span:first-child::before { content: ""; position: absolute; inset: 0; background: var(--margin-line); transform: scaleX(0); transform-origin: left; }
+[dir="rtl"] .ribbon span:first-child::before { transform-origin: right; }
+.try:has(:checked) .ribbon span:first-child::before { transform: none; }
+.try-answer { min-block-size: 3.4rem; margin-block-start: 1rem; }
+.try-answer p { display: none; margin: 0; }
+.try:has([value="third"]:checked) .when-right, .try:has(:checked):not(:has([value="third"]:checked)) .when-wrong { display: block; }
+.when-right strong { color: var(--good); }
+.when-wrong strong { color: var(--bad); }
+
+.path { position: relative; display: grid; gap: clamp(2.5rem, 6vw, 4.5rem); margin-block-start: 2.5rem; padding-inline-start: clamp(1.75rem, 5vw, 4rem); }
+.path::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 3px; background: var(--margin-line); transform-origin: top; }
+.path > li { position: relative; display: grid; gap: 1.25rem; align-items: center; }
+.path > li::before { content: ""; position: absolute; inset-inline-start: calc(-1 * clamp(1.75rem, 5vw, 4rem) - 0.5rem + 1.5px); inset-block-start: 0.35rem; inline-size: 1rem; block-size: 1rem; border: 3px solid var(--margin-line); border-radius: 50%; background: var(--page); }
+.path h3 { font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.6rem); }
+.path p { max-inline-size: 42ch; margin-block-start: 0.4rem; color: var(--soft); font-size: 1.1rem; }
+@media (min-width: 50rem) { .path > li { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+.scrap { display: grid; justify-items: start; gap: 0.8rem; padding: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.scrap :is(pre, code) { font-family: ui-monospace, monospace; } /* not worth a font download */
+.scrap pre { inline-size: 100%; margin: 0; padding: 0.9rem 1rem; overflow: hidden; background: var(--tint); border-radius: 0.3rem; text-align: left; }
+.scrap-score { grid-template-columns: auto 1fr; align-items: center; gap: 1.5rem; background: var(--good-tint); }
+.scrap-score b { font: 800 clamp(2.4rem, 2rem + 2vw, 3.75rem)/1 var(--display); }
+.scrap-chat .bubble { max-inline-size: 85%; padding: 0.6rem 0.95rem; border-radius: 0.9rem; background: var(--tint); }
+.scrap-chat .mine { justify-self: end; background: var(--primary); color: var(--on-primary); }
+.scrap-certificate { justify-items: center; padding-block: 2.25rem; outline: 2px solid var(--margin-line); outline-offset: -0.75rem; font-family: var(--display); font-size: 1.25rem; text-align: center; }
+.scrap-certificate .icon { inline-size: 2.5rem; block-size: 2.5rem; color: var(--margin-line); }
+
+.spines { display: flex; align-items: end; gap: 4px; margin-block-start: 2rem; overflow-x: auto; padding-block-start: 0.75rem; border-block-end: 6px solid var(--ink); }
+.spines li { flex: 1 0 3.4rem; max-inline-size: 7rem; }
+.spines li:nth-child(3n + 1) a { block-size: 17rem; }
+.spines li:nth-child(3n + 2) a { block-size: 15.5rem; }
+.spines a { display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 1rem; block-size: 18rem; padding-block: 1.1rem 0.9rem; border-radius: 0.25rem 0.25rem 0 0; background: var(--cloth); color: #ffffff; text-decoration: none; }
+.spine-title { writing-mode: vertical-rl; min-block-size: 0; overflow: hidden; font: 700 1.35rem/1.15 var(--display); }
+.spine-count { display: grid; place-items: center; min-inline-size: 2rem; padding-block: 0.2rem; background: #fffdf6; color: #18213d; font-weight: 700; }
+.spines a:focus-visible { outline-offset: -5px; outline-color: #ffffff; }
+
+.teach { display: grid; gap: 1.75rem; align-items: center; margin-block-start: 3.5rem; padding: clamp(1.75rem, 5vw, 3.5rem); border-radius: var(--radius); background: var(--marker); color: var(--on-marker); }
+.teach p { max-inline-size: 58ch; margin-block-start: 0.75rem; font-size: 1.1rem; }
+.teach h2 { font-size: clamp(1.7rem, 1.3rem + 1.8vw, 2.75rem); }
+.teach .button { background: #18213d; border-color: #18213d; color: #ffffff; }
+.teach .button:focus-visible { outline-color: #18213d; }
+@media (min-width: 56rem) { .teach { grid-template-columns: 1fr auto; gap: 3rem; } }
+
+/* My learning */
+
+.resume { display: grid; grid-template-columns: clamp(7.75rem, 32vw, 13rem) minmax(0, 1fr); gap: clamp(1.1rem, 4vw, 3rem); align-items: center; padding: clamp(1rem, 3vw, 2rem); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.resume h3 { font-size: clamp(1.35rem, 1rem + 2vw, 2.25rem); }
+.resume p { margin-block-start: 0.5rem; }
+.resume .progress { max-inline-size: 26rem; margin-block: 1rem 1.4rem; }
+.resume + .shelf { margin-block-start: 2.5rem; }
+
+/* Motion. Everything above is complete without it. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  /* Only covers move. The rest of the page must take clicks at once. */
+  :root { view-transition-name: none; }
+  ::view-transition { pointer-events: none; }
+  ::view-transition-group(*) { animation-duration: 0.28s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  .button:active, .icon-button:active { transform: translateY(1px); }
+  .ribbon span:first-child::before { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  .spines a { transition: translate 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+  .spines a:hover { translate: 0 -0.6rem; }
+
+  /* The margin line is drawn by scrolling, and passes the steps on its way. */
+  @supports (animation-timeline: view()) {
+    .path::before { animation: draw-line linear both; animation-timeline: view(); animation-range: entry 35% exit-crossing 55%; }
+    .path > li::before { animation: pass-step linear both; animation-timeline: view(); animation-range: entry 100% cover 45%; }
+    .scrap { animation: lay-down linear both; animation-timeline: view(); animation-range: entry 0% cover 32%; }
+    .fan > :nth-child(1) { animation: fan-start linear both; animation-timeline: scroll(); animation-range: 0 30rem; }
+    .fan > :nth-child(3) { animation: fan-end linear both; animation-timeline: scroll(); animation-range: 0 30rem; }
+  }
+}
+@keyframes draw-line { from { transform: scaleY(0); } }
+@keyframes pass-step { to { background: var(--margin-line); } }
+@keyframes lay-down { from { transform: translateY(2.5rem) rotate(2deg); } }
+@keyframes fan-start { to { transform: rotate(-16deg) translate(-10%, 4%); } }
+@keyframes fan-end { to { transform: rotate(16deg) translate(10%, 4%); } }
