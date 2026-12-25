@@ -231,6 +231,13 @@ FILES = {
     ),
 }
 
+# Which part of a course the student account has finished.
+PROGRESS = {
+    'physics-in-the-kitchen': 1,
+    'python-from-the-first-line': 0.4,
+    'how-a-song-is-built': 0.3,
+}
+
 CHAT = {
     'python-from-the-first-line': [
         ('demo-kofi', 'My program says "Hello, !" when I just press Enter. Is that a bug?'),

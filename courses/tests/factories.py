@@ -41,6 +41,7 @@ def make_course(owner=None, **kwargs):
     kwargs.setdefault('title', f'Course {number}')
     kwargs.setdefault('slug', f'course-{number}')
     kwargs.setdefault('overview', 'An overview.')
+    kwargs.setdefault('status', Course.Status.PUBLISHED)
     kwargs.setdefault('subject', None)
     kwargs['subject'] = kwargs['subject'] or make_subject()
     return Course.objects.create(owner=owner or make_instructor(), **kwargs)

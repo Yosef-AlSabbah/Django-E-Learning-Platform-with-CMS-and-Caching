@@ -15,8 +15,8 @@ class ModuleInline(admin.StackedInline):
 
 @admin.register(Course)
 class CourseAdmin(admin.ModelAdmin):
-    list_display = ['title', 'owner', 'subject', 'created']
-    list_filter = ['created', 'subject', 'owner']
+    list_display = ['title', 'owner', 'subject', 'status', 'created']
+    list_filter = ['status', 'created', 'subject', 'owner']
     search_fields = ['title', 'overview']
     prepopulated_fields = {'slug': ('title',)}
     inlines = [ModuleInline]

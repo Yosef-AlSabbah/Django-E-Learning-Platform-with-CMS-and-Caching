@@ -6,6 +6,11 @@ Changes that people who use or run the platform will notice. The format follows 
 
 ### Added
 
+- Lesson progress, and courses that open where you left off.
+- Certificates with a public link to check them, ready to print.
+- Draft and published courses. Existing courses stay published.
+- Course search, ordering and pages in the catalogue.
+- Leaving a course without losing progress.
 - A new interface with light and dark themes, for desktop and phone, with generated course covers.
 - Lesson text in Markdown.
 - `seed_demo`, which fills a local site with example courses and accounts.

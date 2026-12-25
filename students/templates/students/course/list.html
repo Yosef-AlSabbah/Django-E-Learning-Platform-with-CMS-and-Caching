@@ -3,23 +3,29 @@
 {% block title %}{% translate "My learning" %}{% endblock %}
 {% block content %}
 <div class="page-head"><h1>{% translate "My learning" %}</h1></div>
-{% if object_list %}
-  <ul class="shelf">
-    {% for course in object_list %}
-      <li class="course-card">
-        {% include "includes/cover.html" %}
-        <div>
-          <h2 class="card-title"><a href="{% url 'student_course_detail' course.id %}">{{ course.title }}</a></h2>
-          <p class="meta"><span>{{ course.owner|person }}</span></p>
-        </div>
-      </li>
-    {% endfor %}
-  </ul>
-{% else %}
+{% if current %}
+  <section class="stack">
+    <h2>{% translate "Keep going" %}</h2>
+    {% include "students/course/shelf.html" with courses=current %}
+  </section>
+{% endif %}
+{% if finished %}
+  <section class="stack later">
+    <h2>{% translate "Finished" %}</h2>
+    {% include "students/course/shelf.html" with courses=finished %}
+  </section>
+{% endif %}
+{% if not object_list %}
   <div class="empty">
     <h2>{% translate "Your shelf is empty" %}</h2>
     <p>{% translate "Enrol in a course and it stays here, ready to open again." %}</p>
     <a class="button" href="{% url 'course_list' %}">{% translate "Browse courses" %}</a>
   </div>
+{% endif %}
+{% if other_certificates %}
+  <section class="stack later">
+    <h2>{% translate "Other certificates" %}</h2>
+    <ul>{% for certificate in other_certificates %}<li><a href="{{ certificate.get_absolute_url }}">{{ certificate.course_title }}</a></li>{% endfor %}</ul>
+  </section>
 {% endif %}
 {% endblock %}

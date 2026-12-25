@@ -3,17 +3,19 @@ from django.contrib.auth import login
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.http import Http404
-from django.shortcuts import redirect
+from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse
 from django.utils.decorators import method_decorator
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
-from django.views.generic import CreateView, DetailView, FormView, ListView
+from django.views.generic import CreateView, DetailView, FormView, ListView, View
 
-from courses.models import Course
+from courses.models import Content, Course, Module
 
 from .forms import CourseEnrollForm
+from .models import Bookmark, Certificate, Completion
+from .progress import award_certificate, course_progress, finished_modules, progress_by_course
 
 
 class StudentRegistrationView(CreateView):
@@ -61,12 +63,41 @@ class StudentEnrollCourseView(LoginRequiredMixin, FormView):
         return redirect('course_list')
 
 
+class StudentLeaveCourseView(LoginRequiredMixin, View):
+    """End an enrolment. Progress is kept in case the student comes back."""
+
+    def post(self, request, *args, **kwargs):
+        course = get_object_or_404(Course, pk=kwargs['pk'], students=request.user)
+        course.students.remove(request.user)
+        messages.success(
+            request, _('You left the course. Your progress is kept if you enrol again.')
+        )
+        return redirect('student_course_list')
+
+
 class StudentCourseListView(LoginRequiredMixin, ListView):
     model = Course
     template_name = 'students/course/list.html'
 
     def get_queryset(self):
         return self.request.user.courses_joined.select_related('subject', 'owner')
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        user = self.request.user
+        courses = list(self.object_list)
+        progress = progress_by_course(user, courses)
+        opened = dict(user.bookmarks.values_list('course', 'updated'))
+        certificates = {c.course_id: c for c in user.certificates.all()}
+        for course in courses:
+            course.progress = progress[course.pk]
+            course.certificate = certificates.pop(course.pk, None)
+        # The course opened last comes first.
+        courses.sort(key=lambda course: (course.pk in opened, opened.get(course.pk)), reverse=True)
+        context['current'] = [c for c in courses if not c.progress.finished]
+        context['finished'] = [c for c in courses if c.progress.finished]
+        context['other_certificates'] = certificates.values()
+        return context
 
 
 @method_decorator(never_cache, name='dispatch')
@@ -81,22 +112,123 @@ class StudentCourseDetailView(LoginRequiredMixin, DetailView):
             raise Http404
         return course
 
+    def get_module(self, modules, enrolled):
+        """The module in the address, else the one opened last, else the first."""
+        if 'module_id' in self.kwargs:
+            wanted = self.kwargs['module_id']
+        elif enrolled:
+            wanted = (
+                self.request.user.bookmarks.filter(course=self.object)
+                .values_list('module', flat=True)
+                .first()
+            )
+        else:
+            wanted = None
+        for index, module in enumerate(modules):
+            if module.pk == wanted:
+                return index
+        if 'module_id' in self.kwargs:
+            raise Http404
+        return 0
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
+        user = self.request.user
+        enrolled = self.object.students.filter(pk=user.pk).exists()
         modules = list(self.object.modules.all())
-        if 'module_id' in self.kwargs:
-            index = next(
-                (i for i, module in enumerate(modules) if module.pk == self.kwargs['module_id']),
-                None,
-            )
-            if index is None:
+        context.update(modules=modules, enrolled=enrolled)
+        if not modules:
+            if 'module_id' in self.kwargs:
                 raise Http404
-        else:
-            index = 0
-        context['modules'] = modules
-        if modules:
-            context['module'] = modules[index]
-            context['contents'] = modules[index].contents.prefetch_related('item')
-            context['previous_module'] = modules[index - 1] if index else None
-            context['next_module'] = modules[index + 1] if index + 1 < len(modules) else None
+            return context
+
+        index = self.get_module(modules, enrolled)
+        module = modules[index]
+        contents = list(module.contents.prefetch_related('item'))
+        context.update(
+            module=module,
+            contents=contents,
+            previous_module=modules[index - 1] if index else None,
+            next_module=modules[index + 1] if index + 1 < len(modules) else None,
+        )
+        if enrolled:
+            Bookmark.objects.update_or_create(
+                user=user, course=self.object, defaults={'module': module}
+            )
+            finished = finished_modules(user, self.object)
+            for item in modules:
+                item.is_finished = item.pk in finished
+            done = set(
+                user.completions.filter(content__in=contents).values_list('content', flat=True)
+            )
+            for content in contents:
+                content.is_done = content.pk in done
+            context['progress'] = course_progress(user, self.object)
+            context['certificate'] = user.certificates.filter(course=self.object).first()
         return context
+
+
+class ProgressMixin(LoginRequiredMixin):
+    def celebrate(self, course):
+        """Award the certificate, and redirect to it the first time."""
+        certificate = award_certificate(self.request.user, course)
+        if certificate is None:
+            return None
+        messages.success(self.request, _('You finished the course. Congratulations!'))
+        return redirect(certificate)
+
+
+class LessonCompletionView(ProgressMixin, View):
+    """Mark one lesson as done, or as not done."""
+
+    def post(self, request, *args, **kwargs):
+        content = get_object_or_404(
+            Content.objects.select_related('module__course'),
+            pk=kwargs['pk'],
+            module__course__students=request.user,
+        )
+        course = content.module.course
+        if request.POST.get('done') == '1':
+            Completion.objects.get_or_create(user=request.user, content=content)
+            response = self.celebrate(course)
+            if response:
+                return response
+        else:
+            Completion.objects.filter(user=request.user, content=content).delete()
+        url = reverse('student_course_detail_module', args=[course.pk, content.module_id])
+        return redirect(f'{url}#lesson-{content.pk}')
+
+
+class ModuleCompletionView(ProgressMixin, View):
+    """Mark every lesson of a module as done and open the next module."""
+
+    def post(self, request, *args, **kwargs):
+        module = get_object_or_404(
+            Module.objects.select_related('course'),
+            pk=kwargs['module_id'],
+            course=kwargs['pk'],
+            course__students=request.user,
+        )
+        Completion.objects.bulk_create(
+            [Completion(user=request.user, content=content) for content in module.contents.all()],
+            ignore_conflicts=True,
+        )
+        response = self.celebrate(module.course)
+        if response:
+            return response
+        modules = list(module.course.modules.values_list('pk', flat=True))
+        following = modules[modules.index(module.pk) + 1 :]
+        return redirect(
+            'student_course_detail_module',
+            module.course_id,
+            following[0] if following else module.pk,
+        )
+
+
+class CertificateView(DetailView):
+    """Public, so that an employer or school can check a certificate by its link."""
+
+    model = Certificate
+    slug_field = 'code'
+    slug_url_kwarg = 'code'
+    template_name = 'students/certificate.html'

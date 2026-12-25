@@ -98,7 +98,9 @@ class DemoTests(TestCase):
         self.assertTrue(Message.objects.exists())
         self.assertIn('Nothing was changed', self.seed())
         self.assertTrue(self.client.login(username='demo-student', password='learn-together'))
-        self.assertContains(self.client.get(reverse('student_course_list')), 'Python')
+        page = self.client.get(reverse('student_course_list'))
+        self.assertContains(page, 'Python')
+        self.assertEqual(len(page.context['finished']), 1)
 
     def test_demo_is_refused_on_a_public_site(self):
         with self.assertRaises(CommandError):

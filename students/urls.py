@@ -12,4 +12,12 @@ urlpatterns = [
         views.StudentCourseDetailView.as_view(),
         name='student_course_detail_module',
     ),
+    path(
+        'course/<int:pk>/<int:module_id>/finish/',
+        views.ModuleCompletionView.as_view(),
+        name='student_module_finish',
+    ),
+    path('course/<int:pk>/leave/', views.StudentLeaveCourseView.as_view(), name='student_leave'),
+    path('lesson/<int:pk>/', views.LessonCompletionView.as_view(), name='student_lesson'),
+    path('certificates/<uuid:code>/', views.CertificateView.as_view(), name='certificate'),
 ]

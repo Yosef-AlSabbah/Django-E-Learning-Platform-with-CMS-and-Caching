@@ -7,6 +7,7 @@ urlpatterns = [
     path('create/', views.CourseCreateView.as_view(), name='course_create'),
     path('<int:pk>/edit/', views.CourseUpdateView.as_view(), name='course_edit'),
     path('<int:pk>/delete/', views.CourseDeleteView.as_view(), name='course_delete'),
+    path('<int:pk>/publish/', views.CoursePublishView.as_view(), name='course_publish'),
     path('<int:pk>/module/', views.CourseModuleUpdateView.as_view(), name='course_module_update'),
     path(
         'module/<int:module_id>/content/<slug:model_name>/create/',

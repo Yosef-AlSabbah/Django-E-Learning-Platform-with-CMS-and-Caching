@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load course i18n %}
+{% block title %}{% blocktranslate with name=certificate.student_name %}Certificate of {{ name }}{% endblocktranslate %}{% endblock %}
+{% block meta %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<article class="certificate">
+  <div class="certificate-art">{% cover_art certificate.course_title certificate.course.subject_id|default:2 %}</div>
+  <div class="certificate-body">
+    <p>{% translate "This certifies that" %}</p>
+    <h1>{{ certificate.student_name }}</h1>
+    <p>{% translate "completed every lesson of the course" %}</p>
+    <p class="certificate-course">{{ certificate.course_title }}</p>
+    <dl>
+      <div><dt>{% translate "Instructor" %}</dt><dd>{{ certificate.instructor_name }}</dd></div>
+      <div><dt>{% translate "Date" %}</dt><dd>{{ certificate.issued_on|date:"DATE_FORMAT" }}</dd></div>
+      <div><dt>{% translate "Issued by" %}</dt><dd>{{ SITE_NAME }}</dd></div>
+    </dl>
+    <p class="certificate-code">{% translate "Check this certificate at" %}<br><span dir="ltr">{{ request.build_absolute_uri }}</span></p>
+  </div>
+</article>
+<p class="row no-print" style="justify-content: center; margin-block-start: 1.5rem">
+  <button class="button" type="button" data-print hidden>{% translate "Print or save as PDF" %}</button>
+</p>
+{% endblock %}

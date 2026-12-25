@@ -1,10 +1,20 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load course i18n %}
 {% block title %}{% if subject %}{{ subject.title }}{% else %}{% translate "All courses" %}{% endif %}{% endblock %}
 {% block content %}
 <div class="page-head">
   <h1>{% if subject %}{{ subject.title }}{% else %}{% translate "All courses" %}{% endif %}</h1>
 </div>
+<form class="search" action="{{ request.path }}" role="search">
+  <label class="visually-hidden" for="q">{% translate "Search courses" %}</label>
+  <input id="q" type="search" name="q" value="{{ query }}" placeholder="{% translate 'Search by topic, title or instructor' %}">
+  <label class="visually-hidden" for="order">{% translate "Order" %}</label>
+  <select id="order" name="order">
+    <option value="newest" {% if order == "newest" %}selected{% endif %}>{% translate "Newest first" %}</option>
+    <option value="popular" {% if order == "popular" %}selected{% endif %}>{% translate "Most popular first" %}</option>
+  </select>
+  <button class="button" type="submit">{% icon "search" %}{% translate "Search" %}</button>
+</form>
 {% if subjects %}
   <nav class="filters" aria-label="{% translate 'Subjects' %}">
     <a href="{% url 'course_list' %}" {% if not subject %}aria-current="true"{% endif %}>{% translate "All" %}</a>
@@ -13,8 +23,24 @@
     {% endfor %}
   </nav>
 {% endif %}
+{% if query %}
+  <p class="lead" role="status" style="margin-block: 0 1.75rem">{% blocktranslate count total=page_obj.paginator.count %}{{ total }} course matches “{{ query }}”{% plural %}{{ total }} courses match “{{ query }}”{% endblocktranslate %}. <a href="{{ request.path }}">{% translate "Clear search" %}</a></p>
+{% endif %}
 {% if courses %}
   <ul class="shelf">{% for course in courses %}{% include "includes/course_card.html" %}{% endfor %}</ul>
+  {% if page_obj.has_other_pages %}
+    <nav class="pager" aria-label="{% translate 'Pages' %}">
+      {% if page_obj.has_previous %}<a class="button secondary" href="{% querystring page=page_obj.previous_page_number %}">{% icon "previous" %}{% translate "Previous" %}</a>{% endif %}
+      <span class="soft">{% blocktranslate with number=page_obj.number total=page_obj.paginator.num_pages %}Page {{ number }} of {{ total }}{% endblocktranslate %}</span>
+      {% if page_obj.has_next %}<a class="button secondary" href="{% querystring page=page_obj.next_page_number %}">{% translate "Next" %}{% icon "next" %}</a>{% endif %}
+    </nav>
+  {% endif %}
+{% elif query %}
+  <div class="empty">
+    <h2>{% translate "No course matches that" %}</h2>
+    <p>{% translate "Try fewer or more general words, or look through all courses." %}</p>
+    <a class="button secondary" href="{% url 'course_list' %}">{% translate "See all courses" %}</a>
+  </div>
 {% else %}
   <div class="empty">
     <h2>{% translate "No courses here yet" %}</h2>
