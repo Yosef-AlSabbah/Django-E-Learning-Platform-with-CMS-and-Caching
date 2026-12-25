@@ -1,12 +1,12 @@
-{% with player=item.player %}
-    {% if player.kind == "embed" %}
-        {# YouTube refuses to play without a referrer, which Django hides by default. #}
-        <iframe src="{{ player.url }}" title="{{ item.title }}" width="560" height="315"
-                loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
-                allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
-    {% elif player.kind == "file" %}
-        <video src="{{ player.url }}" controls preload="metadata"></video>
-    {% elif player.url %}
-        <p><a href="{{ player.url }}" rel="noopener noreferrer" target="_blank">Watch the video</a></p>
-    {% endif %}
-{% endwith %}
+{% load course i18n %}{% with player=item.player %}{% if player.kind == "embed" %}
+  {# YouTube refuses to play without a referrer, which Django hides by default. #}
+  <iframe class="player-frame" src="{{ player.url }}" title="{{ item.title }}" loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
+{% elif player.kind == "file" %}
+  <video class="player-frame" src="{{ player.url }}" controls preload="metadata"></video>
+{% elif player.url %}
+  <a class="attachment" href="{{ player.url }}" rel="noopener noreferrer" target="_blank">
+    {% icon "link" %}<span>{% translate "Watch the video (opens in a new tab)" %}</span>
+  </a>
+{% endif %}{% endwith %}

@@ -1,94 +1,37 @@
 {% extends "base.html" %}
-
-{% block title %}Chat room for "{{ course.title }}"{% endblock %}
-
+{% load course i18n static %}
+{% block title %}{% blocktranslate with title=course.title %}{{ title }}: class chat{% endblocktranslate %}{% endblock %}
 {% block content %}
-  <div id="chat">
-    {% for message in latest_messages %}
-      <div class="message {% if message.user == request.user %}me{% else %}other{% endif %}">
-        <strong>{{ message.user.username }}</strong>
-        <span class="date">
-          {{ message.sent_on|date:"Y.m.d H:i A" }}
-        </span>
-        <br>
-        {{ message.content }}
+<div class="narrow" style="max-inline-size: 54rem">
+  <section class="chat" id="chat" data-user="{{ user.get_username }}" data-path="/ws/chat/room/{{ course.id }}/">
+    <header class="chat-head">
+      <div>
+        <h1>{% translate "Class chat" %}</h1>
+        <a href="{% url 'student_course_detail' course.id %}">{{ course.title }}</a>
       </div>
-    {% endfor %}
-  </div>
-  <div id="chat-input">
-    <input id="chat-message-input" type="text" maxlength="2000" aria-label="Message">
-    <input id="chat-message-submit" type="submit" value="Send">
-  </div>
+      <p class="chat-status" id="chat-status" role="status" data-state="connecting"></p>
+    </header>
+    <div class="chat-log" id="chat-log" role="log" tabindex="0" aria-label="{% translate 'Messages' %}">
+      {% for message in latest_messages %}
+        {% include "chat/message.html" with mine=message.is_mine %}
+      {% empty %}
+        <div class="empty" id="chat-empty">
+          <h2>{% translate "Say hello" %}</h2>
+          <p>{% translate "Ask a question or share what helped you. Everyone in the course can read it." %}</p>
+        </div>
+      {% endfor %}
+    </div>
+    <div>
+      <form class="chat-form" id="chat-form">
+        <label class="visually-hidden" for="chat-input">{% translate "Your message" %}</label>
+        <textarea id="chat-input" name="message" rows="1" maxlength="2000" autocomplete="off" placeholder="{% translate 'Write a message' %}"></textarea>
+        <button class="button" type="submit" disabled>{% icon "send" %}{% translate "Send" %}</button>
+      </form>
+      <p class="field-error chat-error" id="chat-error" role="alert" hidden></p>
+    </div>
+  </section>
+</div>
+<template id="message-template">{% include "chat/message.html" with message=None mine=False %}</template>
+{{ texts|json_script:"chat-texts" }}
 {% endblock %}
-
-{% block include_js %}
-  {{ course.id|json_script:"course-id" }}
-  {{ request.user.username|json_script:"request-user" }}
-{% endblock %}
-
-{% block domready %}
-  const courseId = JSON.parse(
-    document.getElementById('course-id').textContent
-  );
-  const requestUser = JSON.parse(
-    document.getElementById('request-user').textContent
-  );
-  const url = (window.location.protocol === 'https:' ? 'wss://' : 'ws://') + window.location.host +
-              '/ws/chat/room/' + courseId + '/';
-  const chatSocket = new WebSocket(url);
-
-  chatSocket.onmessage = function(event) {
-    const data = JSON.parse(event.data);
-    if (data.type !== 'chat_message') {
-      return;
-    }
-    const chat = document.getElementById('chat');
-
-    const dateOptions = {hour: 'numeric', minute: 'numeric', hour12: true};
-    const datetime = new Date(data.datetime).toLocaleString('en', dateOptions);
-    const isMe = data.user === requestUser;
-    const source = isMe ? 'me' : 'other';
-    const name = isMe ? 'Me' : data.user;
-
-    // Build nodes instead of HTML: message text comes from other people.
-    const author = document.createElement('strong');
-    author.textContent = name;
-    const date = document.createElement('span');
-    date.className = 'date';
-    date.textContent = datetime;
-    const message = document.createElement('div');
-    message.className = 'message ' + source;
-    message.append(author, ' ', date, document.createElement('br'), data.message);
-    chat.append(message);
-    chat.scrollTop = chat.scrollHeight;
-  };
-
-  chatSocket.onclose = function(event) {
-    console.error('Chat socket closed unexpectedly');
-  };
-
-  const input = document.getElementById('chat-message-input');
-  const submitButton = document.getElementById('chat-message-submit');
-
-  submitButton.addEventListener('click', function(event) {
-    const message = input.value;
-    if(message) {
-      // send message in JSON format
-      chatSocket.send(JSON.stringify({'message': message}));
-      // clear input
-      input.value = '';
-      input.focus();
-    }
-  });
-
-  input.addEventListener('keypress', function(event) {
-    if (event.key === 'Enter') {
-      // cancel the default action, if needed
-      event.preventDefault();
-      // trigger click event on button
-      submitButton.click();
-    }
-  });
-
-  input.focus();
-{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'js/chat.js' %}"></script>{% endblock %}

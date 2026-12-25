@@ -1,36 +1,47 @@
 {% extends "base.html" %}
-{% block title %}
-    {{ object.title }}
-{% endblock %}
+{% load course i18n %}
+{% block title %}{{ course.title }}{% endblock %}
+{% block meta %}<meta name="description" content="{{ course.overview|truncatechars:155 }}">{% endblock %}
 {% block content %}
-    {% with subject=object.subject %}
-        <h1>
-            {{ object.title }}
-        </h1>
-        <div class="module">
-            <h2>Overview</h2>
-            <p>
-                <a href="{% url "course_list_subject" subject.slug %}">
-                    {{ subject.title }}</a>.
-                {{ object.modules.count }} modules.
-                Instructor: {{ object.owner.get_full_name }}
-            </p>
-            {{ object.overview|linebreaks }}
-            {% if can_access %}
-                <a href="{% url "student_course_detail" object.id %}" class="button">
-                    Go to the lessons
-                </a>
-            {% elif request.user.is_authenticated %}
-                <form action="{% url "student_enroll_course" %}" method="post">
-                    {{ enroll_form }}
-                    {% csrf_token %}
-                    <input type="submit" value="Enroll now">
-                </form>
-            {% else %}
-                <a href="{% url "student_registration" %}" class="button">
-                    Register to enroll
-                </a>
-            {% endif %}
-        </div>
-    {% endwith %}
+<div class="course-page">
+  <aside class="course-side">
+    {% include "includes/cover.html" %}
+    {% if can_access %}
+      <a class="button large block" href="{% url 'student_course_detail' course.id %}">{% translate "Go to the lessons" %}</a>
+    {% elif user.is_authenticated %}
+      <form action="{% url 'student_enroll_course' %}" method="post">
+        {% csrf_token %}{{ enroll_form }}
+        <button class="button large block" type="submit">{% translate "Enrol for free" %}</button>
+      </form>
+    {% else %}
+      <a class="button large block" href="{% url 'student_registration' %}?next={{ request.path|urlencode }}">{% translate "Create an account to enrol" %}</a>
+      <p class="soft">{% translate "Already have one?" %} <a href="{% url 'login' %}?next={{ request.path|urlencode }}">{% translate "Sign in" %}</a></p>
+    {% endif %}
+  </aside>
+  <div class="stack">
+    <div>
+      <p><a href="{% url 'course_list_subject' course.subject.slug %}">{{ course.subject.title }}</a></p>
+      <h1>{{ course.title }}</h1>
+      <p class="meta" style="margin-block-start: .75rem">
+        <span>{% blocktranslate with name=course.owner|person %}Taught by {{ name }}{% endblocktranslate %}</span>
+        <span>{% blocktranslate count total=modules|length %}{{ total }} module{% plural %}{{ total }} modules{% endblocktranslate %}</span>
+      </p>
+    </div>
+    <div class="prose">{{ course.overview|markdown }}</div>
+    {% block course_extra %}{% endblock %}
+    <section class="stack">
+      <h2>{% translate "What you will cover" %}</h2>
+      {% if modules %}
+        <ol class="syllabus">
+          {% for module in modules %}
+            <li><div><h3>{{ module.title }}</h3>{% if module.description %}<p>{{ module.description }}</p>{% endif %}</div></li>
+          {% endfor %}
+        </ol>
+      {% else %}
+        <p class="soft">{% translate "The instructor has not added any modules yet." %}</p>
+      {% endif %}
+    </section>
+    {% block course_end %}{% endblock %}
+  </div>
+</div>
 {% endblock %}

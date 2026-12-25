@@ -1,12 +1,14 @@
 {% extends "base.html" %}
-{% block title %}Delete course{% endblock %}
+{% load i18n %}
+{% block title %}{% translate "Delete course" %}{% endblock %}
 {% block content %}
-    <h1>Delete course "{{ object.title }}"</h1>
-    <div class="module">
-        <form action="" method="post">
-            {% csrf_token %}
-            <p>Are you sure you want to delete "{{ object }}"?</p>
-            <input type="submit" value="Confirm">
-        </form>
-    </div>
+<div class="narrow stack">
+  <h1>{% blocktranslate with title=object.title %}Delete “{{ title }}”?{% endblocktranslate %}</h1>
+  <p class="lead">{% translate "This removes its modules, lessons, uploaded files and chat messages for everyone. It cannot be undone." %}</p>
+  <form class="row" method="post">
+    {% csrf_token %}
+    <button class="button danger" type="submit">{% translate "Delete course" %}</button>
+    <a class="button secondary" href="{% url 'manage_course_list' %}">{% translate "Keep it" %}</a>
+  </form>
+</div>
 {% endblock %}

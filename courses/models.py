@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from django.contrib.auth.models import User
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
@@ -119,6 +121,10 @@ class UploadedItem(ItemBase):
     def get_file_url(self):
         """Address that checks access, unlike a direct link to the media folder."""
         return reverse('course_item_file', args=[self._meta.model_name, self.pk])
+
+    @property
+    def filename(self):
+        return Path(self.file.name).name
 
 
 class File(UploadedItem):

@@ -1,20 +1,25 @@
 {% extends "base.html" %}
-{% block title %}My courses{% endblock %}
+{% load course i18n %}
+{% block title %}{% translate "My learning" %}{% endblock %}
 {% block content %}
-    <h1>My courses</h1>
-    <div class="module">
-        {% for course in object_list %}
-            <div class="course-info">
-                <h3>{{ course.title }}</h3>
-                <p><a href="{% url "student_course_detail" course.id %}">
-                    Access contents</a></p>
-            </div>
-        {% empty %}
-            <p>
-                You are not enrolled in any courses yet.
-                <a href="{% url "course_list" %}">Browse courses</a>
-                to enroll in a course.
-            </p>
-        {% endfor %}
-    </div>
+<div class="page-head"><h1>{% translate "My learning" %}</h1></div>
+{% if object_list %}
+  <ul class="shelf">
+    {% for course in object_list %}
+      <li class="course-card">
+        {% include "includes/cover.html" %}
+        <div>
+          <h2 class="card-title"><a href="{% url 'student_course_detail' course.id %}">{{ course.title }}</a></h2>
+          <p class="meta"><span>{{ course.owner|person }}</span></p>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <div class="empty">
+    <h2>{% translate "Your shelf is empty" %}</h2>
+    <p>{% translate "Enrol in a course and it stays here, ready to open again." %}</p>
+    <a class="button" href="{% url 'course_list' %}">{% translate "Browse courses" %}</a>
+  </div>
+{% endif %}
 {% endblock %}

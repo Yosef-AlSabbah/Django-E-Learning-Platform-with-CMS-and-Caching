@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<div class="empty">
+  <h1>{% block heading %}{% endblock %}</h1>
+  <p>{% block explanation %}{% endblock %}</p>
+  <a class="button" href="{% url 'home' %}">{% translate "Go to the home page" %}</a>
+</div>
+{% endblock %}

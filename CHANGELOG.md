@@ -6,6 +6,9 @@ Changes that people who use or run the platform will notice. The format follows 
 
 ### Added
 
+- A new interface with light and dark themes, for desktop and phone, with generated course covers.
+- Lesson text in Markdown.
+- `seed_demo`, which fills a local site with example courses and accounts.
 - Settings from environment variables, PostgreSQL support, a Docker image and a Compose stack.
 - Tests, continuous integration and contributor guides.
 

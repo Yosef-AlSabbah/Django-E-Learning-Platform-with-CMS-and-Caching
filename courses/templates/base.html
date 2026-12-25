@@ -1,39 +1,88 @@
-{% load static %}
-<!DOCTYPE html>
-<html>
+{% load course i18n static %}{% get_current_language as LANGUAGE_CODE %}{% get_current_language_bidi as LANGUAGE_BIDI %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
 <head>
-    <meta charset="utf-8"/>
-    <title>{% block title %}Educa{% endblock %}</title>
-    <link href="{% static "css/base.css" %}" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{% block title %}{% endblock %} · {{ SITE_NAME }}</title>
+  {% block meta %}{% endblock %}
+  <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
+  <script src="{% static 'js/theme.js' %}"></script>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
 </head>
 <body>
-<div id="header">
-    <a href="/" class="logo">Educa</a>
-    <ul class="menu">
-        {% if request.user.is_authenticated %}
-            <li>
-                <form action="{% url "logout" %}" method="post">
-                    {% csrf_token %}
-                    <button type="submit">Sign out</button>
-                </form>
-            </li>
-        {% else %}
-            <li><a href="{% url "login" %}">Sign in</a></li>
+<a class="skip-link" href="#main">{% translate "Skip to content" %}</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{% url 'home' %}">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect x="4" y="2" width="24" height="28" rx="3" fill="var(--primary)"/>
+        <path d="M4 5a3 3 0 0 1 3-3h2v28H7a3 3 0 0 1-3-3z" fill="var(--margin-line)"/>
+        <rect x="12" y="7" width="13" height="9" rx="1" fill="var(--on-primary)"/>
+      </svg>
+      {{ SITE_NAME }}
+    </a>
+    {% with page=request.resolver_match.url_name %}
+      <nav class="site-nav" aria-label="{% translate 'Main' %}">
+        <a href="{% url 'course_list' %}" {% if page == "course_list" or page == "course_list_subject" or page == "course_detail" %}aria-current="page"{% endif %}>{% translate "Courses" %}</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'student_course_list' %}" {% if page == "student_course_list" %}aria-current="page"{% endif %}>{% translate "My learning" %}</a>
         {% endif %}
-    </ul>
-</div>
-<div id="content">
-    {% block content %}
-    {% endblock %}
-</div>
-{% block include_js %}
-{% endblock %}
-<script>
-    document.addEventListener('DOMContentLoaded', (event) => {
-        // DOM loaded
-        {% block domready %}
-        {% endblock %}
-    })
-</script>
+        {% if perms.courses.add_course %}
+          <a href="{% url 'manage_course_list' %}" {% if page == "manage_course_list" %}aria-current="page"{% endif %}>{% translate "Teaching" %}</a>
+        {% endif %}
+      </nav>
+    {% endwith %}
+    <div class="header-tools">
+      <button class="icon-button" type="button" data-theme-toggle aria-pressed="false" aria-label="{% translate 'Dark theme' %}">
+        <span class="when-light">{% icon "moon" %}</span><span class="when-dark">{% icon "sun" %}</span>
+      </button>
+      {% block header_tools %}{% endblock %}
+      {% if user.is_authenticated %}
+        <details class="menu">
+          <summary>
+            <span class="avatar" aria-hidden="true">{{ user|person|first }}</span>
+            <span class="menu-name">{{ user|person }}</span>
+            <span class="visually-hidden">{% translate "Account menu" %}</span>
+            {% icon "down" %}
+          </summary>
+          <div class="menu-list">
+            {% if user.is_staff %}<a href="{% url 'admin:index' %}">{% translate "Administration" %}</a>{% endif %}
+            <form action="{% url 'logout' %}" method="post">
+              {% csrf_token %}
+              <button type="submit">{% translate "Sign out" %}</button>
+            </form>
+          </div>
+        </details>
+      {% else %}
+        <a class="button secondary" href="{% url 'login' %}">{% translate "Sign in" %}</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+<main class="main" id="main" tabindex="-1">
+  <div class="wrap">
+    {% if messages %}
+      <div class="notices" role="status">
+        {% for message in messages %}<p class="notice {{ message.tags }}">{{ message }}</p>{% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>{% blocktranslate %}{{ SITE_NAME }} is free, open source software for teaching and learning.{% endblocktranslate %}</p>
+    <nav aria-label="{% translate 'Footer' %}">
+      <a href="{% url 'course_list' %}">{% translate "Courses" %}</a>
+      <a href="https://github.com/Yosef-AlSabbah/Django-E-Learning-Platform-with-CMS-and-Caching">{% translate "Source code" %}</a>
+    </nav>
+  </div>
+</footer>
+<script type="module" src="{% static 'js/app.js' %}"></script>
+{% block scripts %}{% endblock %}
 </body>
 </html>

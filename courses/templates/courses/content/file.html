@@ -1,3 +1,4 @@
-<p>
-    <a href="{{ item.get_file_url }}" class="button">Download file</a>
-</p>
+{% load course i18n %}<a class="attachment" href="{{ item.get_file_url }}">
+  {% icon "download" %}
+  <span><strong>{% translate "Download" %}</strong> {{ item.filename }}</span>
+</a>
