@@ -1,0 +1,30 @@
+# Changelog
+
+Changes that people who use or run the platform will notice. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## Unreleased
+
+### Added
+
+- Settings from environment variables, PostgreSQL support, a Docker image and a Compose stack.
+- Tests, continuous integration and contributor guides.
+
+### Changed
+
+- Python 3.12 or newer and Django 5.2 LTS are required.
+- `DEBUG` is off by default. Copy `.env.example` to `.env` for local work.
+- Redis is optional when a single process serves the site.
+- Uploads are limited in type and size, and open only for people in the course.
+- Deleting a course also deletes its chat messages.
+
+### Fixed
+
+- Sign-up, subject pages, course content, reordering, deletion and the API contents endpoint.
+- Lessons of courses whose modules share a name no longer mix.
+- New and changed courses appear in the catalogue at once.
+
+### Security
+
+- Production refuses to start with the secret key published in the git history.
+- Instructor pages, chat connections and uploaded files check who is asking.
+- Chat messages can no longer run scripts in other people's browsers.
