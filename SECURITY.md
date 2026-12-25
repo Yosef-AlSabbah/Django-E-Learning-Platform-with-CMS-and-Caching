@@ -6,7 +6,7 @@ Fixes go to the latest state of the `main` branch. Older versions are not update
 
 ## Report a vulnerability
 
-**Please do not open a public issue.** [Send a private report](https://github.com/Yosef-AlSabbah/Django-E-Learning-Platform-with-CMS-and-Caching/security/advisories/new) through GitHub instead.
+**Please do not open a public issue.** [Send a private report](https://github.com/Yosef-AlSabbah/django-elearning/security/advisories/new) through GitHub instead.
 
 It helps to include:
 

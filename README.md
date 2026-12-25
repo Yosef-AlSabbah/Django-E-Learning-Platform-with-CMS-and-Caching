@@ -1,6 +1,6 @@
 # Django e-learning platform
 
-[![CI](https://github.com/Yosef-AlSabbah/Django-E-Learning-Platform-with-CMS-and-Caching/actions/workflows/ci.yml/badge.svg)](https://github.com/Yosef-AlSabbah/Django-E-Learning-Platform-with-CMS-and-Caching/actions/workflows/ci.yml)
+[![CI](https://github.com/Yosef-AlSabbah/django-elearning/actions/workflows/ci.yml/badge.svg)](https://github.com/Yosef-AlSabbah/django-elearning/actions/workflows/ci.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-2340c8.svg)](LICENSE)
 
 A free, open source site for teaching and learning. Instructors write courses with text, pictures, videos, files and quizzes. Students work through them at their own pace, talk to their class, and earn a certificate. You run it on your own computer or server, with no paid service.
@@ -48,8 +48,8 @@ A free, open source site for teaching and learning. Instructors write courses wi
 You need [Python](https://www.python.org/downloads/) 3.12 or newer and Git.
 
 ```bash
-git clone https://github.com/Yosef-AlSabbah/Django-E-Learning-Platform-with-CMS-and-Caching.git
-cd Django-E-Learning-Platform-with-CMS-and-Caching
+git clone https://github.com/Yosef-AlSabbah/django-elearning.git
+cd django-elearning
 python -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -205,7 +205,7 @@ Not built yet, and good places to help:
 - More languages ([how to translate](CONTRIBUTING.md#translate))
 - Course files that can be exported and imported
 
-[Suggest something else](https://github.com/Yosef-AlSabbah/Django-E-Learning-Platform-with-CMS-and-Caching/issues/new?template=feature.yml).
+[Suggest something else](https://github.com/Yosef-AlSabbah/django-elearning/issues/new?template=feature.yml).
 
 ## Contributing
 

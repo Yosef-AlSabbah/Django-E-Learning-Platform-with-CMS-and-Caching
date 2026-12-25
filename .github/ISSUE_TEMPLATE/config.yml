@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Report a security problem
-    url: https://github.com/Yosef-AlSabbah/Django-E-Learning-Platform-with-CMS-and-Caching/security/advisories/new
+    url: https://github.com/Yosef-AlSabbah/django-elearning/security/advisories/new
     about: Please report vulnerabilities privately, never in a public issue.

@@ -5,14 +5,14 @@ Thank you for helping. Bug reports, translations, documentation, design and code
 ## Before you start
 
 - For a small fix, open a pull request directly.
-- For a new feature or a change in behaviour, [open an issue](https://github.com/Yosef-AlSabbah/Django-E-Learning-Platform-with-CMS-and-Caching/issues/new/choose) first, so we can agree on the approach before you spend time on it.
+- For a new feature or a change in behaviour, [open an issue](https://github.com/Yosef-AlSabbah/django-elearning/issues/new/choose) first, so we can agree on the approach before you spend time on it.
 - Never report a security problem in a public issue. Follow [SECURITY.md](SECURITY.md).
 - Everyone here follows the [code of conduct](CODE_OF_CONDUCT.md).
 
 | You want to | Do this |
 |---|---|
-| Report something broken | Open a [bug report](https://github.com/Yosef-AlSabbah/Django-E-Learning-Platform-with-CMS-and-Caching/issues/new?template=bug.yml) |
-| Suggest a feature | Open a [feature request](https://github.com/Yosef-AlSabbah/Django-E-Learning-Platform-with-CMS-and-Caching/issues/new?template=feature.yml) |
+| Report something broken | Open a [bug report](https://github.com/Yosef-AlSabbah/django-elearning/issues/new?template=bug.yml) |
+| Suggest a feature | Open a [feature request](https://github.com/Yosef-AlSabbah/django-elearning/issues/new?template=feature.yml) |
 | Ask how something works | See [SUPPORT.md](SUPPORT.md) |
 | Fix a bug | Write a test that fails, then make it pass |
 | Change the look | Attach screenshots: desktop and phone, light and dark |
@@ -23,8 +23,8 @@ Thank you for helping. Bug reports, translations, documentation, design and code
 You need Python 3.12 or newer. Redis and PostgreSQL are optional.
 
 ```bash
-git clone https://github.com/Yosef-AlSabbah/Django-E-Learning-Platform-with-CMS-and-Caching.git
-cd Django-E-Learning-Platform-with-CMS-and-Caching
+git clone https://github.com/Yosef-AlSabbah/django-elearning.git
+cd django-elearning
 python -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
