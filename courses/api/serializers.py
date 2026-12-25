@@ -1,7 +1,7 @@
 from django.db.models import Count
 from rest_framework import serializers
 
-from courses.models import Subject, Course, Module, Content
+from courses.models import Content, Course, Module, Subject
 
 
 class SubjectSerializer(serializers.ModelSerializer):
@@ -9,12 +9,10 @@ class SubjectSerializer(serializers.ModelSerializer):
     popular_courses = serializers.SerializerMethodField()
 
     def get_popular_courses(self, obj):
-        courses = obj.courses.annotate(
-            total_students=Count('students')
-        ).order_by('-total_students', 'title')[:3]
-        return [
-            f'{course.title} ({course.total_students})' for course in courses
-        ]
+        courses = obj.courses.annotate(total_students=Count('students')).order_by(
+            '-total_students', 'title'
+        )[:3]
+        return [f'{course.title} ({course.total_students})' for course in courses]
 
     class Meta:
         model = Subject
@@ -32,16 +30,7 @@ class CourseSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Course
-        fields = [
-            'id',
-            'subject',
-            'title',
-            'slug',
-            'overview',
-            'created',
-            'owner',
-            'modules'
-        ]
+        fields = ['id', 'subject', 'title', 'slug', 'overview', 'created', 'owner', 'modules']
 
 
 class ItemRelatedField(serializers.RelatedField):
@@ -70,13 +59,4 @@ class CourseWithModulesSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Course
-        fields = [
-            'id',
-            'subject',
-            'title',
-            'slug',
-            'overview',
-            'created',
-            'owner',
-            'modules'
-        ]
+        fields = ['id', 'subject', 'title', 'slug', 'overview', 'created', 'owner', 'modules']

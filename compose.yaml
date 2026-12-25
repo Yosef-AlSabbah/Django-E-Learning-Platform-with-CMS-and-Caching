@@ -1,0 +1,43 @@
+# A complete site for your own computer: docker compose up --build
+# For a public server, read "Deployment" in the README first.
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      DEBUG: "True"
+      ALLOWED_HOSTS: localhost,127.0.0.1
+      DATABASE_URL: postgres://educa:educa@db:5432/educa
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - media:/data
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: educa
+      POSTGRES_USER: educa
+      POSTGRES_PASSWORD: educa
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U educa"]
+      interval: 3s
+      retries: 20
+
+  redis:
+    image: redis:8-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 20
+
+volumes:
+  database:
+  media:

@@ -80,10 +80,12 @@ class CourseModuleUpdateView(InstructorMixin, TemplateResponseMixin, View):
 
     def get(self, request, *args, **kwargs):
         course = self.get_course()
-        return self.render_to_response({
-            'formset': ModuleFormSet(instance=course),
-            'course': course,
-        })
+        return self.render_to_response(
+            {
+                'formset': ModuleFormSet(instance=course),
+                'course': course,
+            }
+        )
 
     def post(self, request, *args, **kwargs):
         course = self.get_course()
@@ -121,11 +123,13 @@ class ContentCreateUpdateView(InstructorMixin, TemplateResponseMixin, View):
         return form_class(*args, instance=self.obj)
 
     def render_form(self, form):
-        return self.render_to_response({
-            'form': form,
-            'object': self.obj,
-            'module': self.module,
-        })
+        return self.render_to_response(
+            {
+                'form': form,
+                'object': self.obj,
+                'module': self.module,
+            }
+        )
 
     def get(self, request, *args, **kwargs):
         self.load()
@@ -152,9 +156,7 @@ class ContentCreateUpdateView(InstructorMixin, TemplateResponseMixin, View):
 
 class ContentDeleteView(InstructorMixin, View):
     def post(self, request, *args, **kwargs):
-        content = get_object_or_404(
-            Content, pk=kwargs['id'], module__course__owner=request.user
-        )
+        content = get_object_or_404(Content, pk=kwargs['id'], module__course__owner=request.user)
         module_id = content.module_id
         content.delete()
         return redirect('module_content_list', module_id)
@@ -164,9 +166,7 @@ class ModuleContentListView(InstructorMixin, TemplateResponseMixin, View):
     template_name = 'courses/manage/content/content_list.html'
 
     def get(self, request, *args, **kwargs):
-        module = get_object_or_404(
-            Module, pk=kwargs['module_id'], course__owner=request.user
-        )
+        module = get_object_or_404(Module, pk=kwargs['module_id'], course__owner=request.user)
         return self.render_to_response({'module': module})
 
 
@@ -252,13 +252,13 @@ class CourseListView(TemplateResponseMixin, View):
             )
             return list(courses.filter(subject=subject) if subject else courses)
 
-        return self.render_to_response({
-            'subjects': subjects,
-            'subject': subject,
-            'courses': cached_catalogue(
-                f'courses:{subject.pk if subject else "all"}', build
-            ),
-        })
+        return self.render_to_response(
+            {
+                'subjects': subjects,
+                'subject': subject,
+                'courses': cached_catalogue(f'courses:{subject.pk if subject else "all"}', build),
+            }
+        )
 
 
 class CourseDetailView(DetailView):

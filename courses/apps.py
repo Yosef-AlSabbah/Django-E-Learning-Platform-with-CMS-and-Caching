@@ -6,4 +6,6 @@ class CoursesConfig(AppConfig):
     name = 'courses'
 
     def ready(self):
+        from educa import checks  # noqa: F401
+
         from . import signals  # noqa: F401

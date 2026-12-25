@@ -67,4 +67,6 @@ class LessonTests(TestCase):
     def test_visitor_who_signs_in_from_the_enrol_button_lands_on_a_page(self):
         visitor = Client()
         self.assertEqual(visitor.post(reverse('student_enroll_course')).status_code, 302)
-        self.assertRedirects(self.client.get(reverse('student_enroll_course')), reverse('course_list'))
+        self.assertRedirects(
+            self.client.get(reverse('student_enroll_course')), reverse('course_list')
+        )

@@ -16,9 +16,32 @@ IMAGE_FORMATS = {
 }
 
 FILE_EXTENSIONS = {
-    '.csv', '.doc', '.docx', '.epub', '.gz', '.ipynb', '.json', '.md', '.mp3',
-    '.mp4', '.odp', '.ods', '.odt', '.pdf', '.ppt', '.pptx', '.py', '.rtf',
-    '.tar', '.tex', '.txt', '.wav', '.webm', '.xls', '.xlsx', '.zip',
+    '.csv',
+    '.doc',
+    '.docx',
+    '.epub',
+    '.gz',
+    '.ipynb',
+    '.json',
+    '.md',
+    '.mp3',
+    '.mp4',
+    '.odp',
+    '.ods',
+    '.odt',
+    '.pdf',
+    '.ppt',
+    '.pptx',
+    '.py',
+    '.rtf',
+    '.tar',
+    '.tex',
+    '.txt',
+    '.wav',
+    '.webm',
+    '.xls',
+    '.xlsx',
+    '.zip',
 }
 
 
@@ -53,9 +76,7 @@ def validate_document(upload):
 
 def validate_image(upload):
     """Check the bytes, not only the name, and that the two agree."""
-    error = ValidationError(
-        _('Upload a valid JPEG, PNG, GIF or WebP image.'), code='image_type'
-    )
+    error = ValidationError(_('Upload a valid JPEG, PNG, GIF or WebP image.'), code='image_type')
     try:
         upload.seek(0)
         with Image.open(upload) as image:

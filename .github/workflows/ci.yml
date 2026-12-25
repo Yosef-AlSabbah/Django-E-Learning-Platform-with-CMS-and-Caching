@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install ruff==0.17.8
+      - run: ruff check .
+      - run: ruff format --check .
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13", "3.14"]
+        database: [sqlite]
+        include:
+          - python-version: "3.13"
+            database: postgres
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env:
+      DEBUG: "True"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - if: matrix.database == 'postgres'
+        run: echo "DATABASE_URL=postgres://postgres:postgres@localhost:5432/postgres" >> "$GITHUB_ENV"
+      - run: python manage.py check
+      - run: python manage.py makemigrations --check --dry-run
+      - run: coverage run manage.py test
+      - run: coverage report --fail-under=90
+
+  deployment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t educa .
+      - name: Refuse to start without a secret key
+        run: |
+          if docker run --rm educa; then
+            echo "Started without a SECRET_KEY" && exit 1
+          fi
+      - name: Start and answer a request
+        run: |
+          docker run -d --name educa -p 8000:8000 \
+            -e SECRET_KEY="$(openssl rand -hex 32)" -e ALLOWED_HOSTS=localhost \
+            -e DATABASE_URL=sqlite:////data/db.sqlite3 educa
+          for attempt in $(seq 30); do
+            curl -fsS -o /dev/null http://localhost:8000/course/ && exit 0
+            sleep 1
+          done
+          docker logs educa
+          exit 1

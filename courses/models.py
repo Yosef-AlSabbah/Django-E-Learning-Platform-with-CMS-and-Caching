@@ -70,11 +70,7 @@ class Module(models.Model):
 
 
 class ItemBase(models.Model):
-    owner = models.ForeignKey(
-        User,
-        related_name='%(class)s_related',
-        on_delete=models.CASCADE
-    )
+    owner = models.ForeignKey(User, related_name='%(class)s_related', on_delete=models.CASCADE)
     title = models.CharField(max_length=200)
     created = models.DateTimeField(auto_now_add=True)
     updated = models.DateTimeField(auto_now=True)
@@ -90,22 +86,16 @@ class ItemBase(models.Model):
             template_name=f'courses/content/{self._meta.model_name}.html',
             context={
                 'item': self,
-            }
+            },
         )
 
 
 class Content(models.Model):
-    module = models.ForeignKey(
-        Module,
-        related_name='contents',
-        on_delete=models.CASCADE
-    )
+    module = models.ForeignKey(Module, related_name='contents', on_delete=models.CASCADE)
     content_type = models.ForeignKey(
         ContentType,
         on_delete=models.CASCADE,
-        limit_choices_to={
-            'model__in': ('text', 'video', 'image', 'file')
-        }
+        limit_choices_to={'model__in': ('text', 'video', 'image', 'file')},
     )
     object_id = models.PositiveIntegerField()
     item = GenericForeignKey('content_type', 'object_id')
@@ -113,6 +103,9 @@ class Content(models.Model):
 
     class Meta:
         ordering = ['order']
+
+    def __str__(self):
+        return f'{self.order}. {self.item}'
 
 
 class Text(ItemBase):

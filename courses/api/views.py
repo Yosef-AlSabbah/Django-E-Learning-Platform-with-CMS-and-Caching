@@ -5,10 +5,10 @@ from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
+from ..models import Course, Subject
 from .pagination import StandardPagination
 from .permissions import IsEnrolled
-from .serializers import SubjectSerializer, CourseSerializer, CourseWithModulesSerializer
-from ..models import Subject, Course
+from .serializers import CourseSerializer, CourseWithModulesSerializer, SubjectSerializer
 
 
 class SubjectViewSet(viewsets.ReadOnlyModelViewSet):
