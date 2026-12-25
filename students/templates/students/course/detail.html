@@ -40,8 +40,17 @@
                 {% endif %}
               </section>
             {% endif %}{% endwith %}
-          {% empty %}
-            <p class="soft">{% translate "This module has no lessons yet. Check back soon." %}</p>
+          {% endfor %}
+          {% if not contents and not quizzes %}<p class="soft">{% translate "This module has no lessons yet. Check back soon." %}</p>{% endif %}
+          {% for quiz in quizzes %}
+            <section class="quiz-card">
+              <div>
+                <h2>{{ quiz.title }}</h2>
+                <p class="soft">{% blocktranslate with mark=quiz.pass_mark %}Quiz, {{ mark }}% to pass{% endblocktranslate %}</p>
+              </div>
+              {% if quiz.is_passed %}<span class="row"><span class="tag good">{% icon "check" %}{% translate "Passed" %}</span><a href="{{ quiz.get_absolute_url }}">{% translate "Open" %}<span class="visually-hidden"> {{ quiz.title }}</span></a></span>
+              {% else %}<a class="button" href="{{ quiz.get_absolute_url }}">{% icon "quiz" %}{% translate "Take the quiz" %}</a>{% endif %}
+            </section>
           {% endfor %}
         </div>
       </article>

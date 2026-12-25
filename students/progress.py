@@ -1,10 +1,12 @@
 """How far students are in their courses."""
 
+from collections import Counter
 from dataclasses import dataclass
 
 from django.db.models import Count
 
 from courses.models import Content
+from quizzes.models import Attempt, Quiz
 
 from .models import Certificate, Completion
 
@@ -23,20 +25,33 @@ class Progress:
         return self.total > 0 and self.done >= self.total
 
 
-def _count(queryset, course_field):
-    rows = queryset.order_by().values(course_field).annotate(n=Count('pk', distinct=True))
-    return {row[course_field]: row['n'] for row in rows}
+def _count(queryset, group, item='pk'):
+    rows = queryset.order_by().values(group).annotate(n=Count(item, distinct=True))
+    return Counter({row[group]: row['n'] for row in rows})
+
+
+def _totals(courses, group):
+    """Lessons plus quizzes, counted for each course or module."""
+    lessons = Content.objects.filter(module__course__in=courses)
+    quizzes = Quiz.objects.ready().filter(module__course__in=courses)
+    return _count(lessons, group) + _count(quizzes, group)
+
+
+def _done(user, courses, group):
+    """Lessons marked as done plus quizzes passed."""
+    lessons = Completion.objects.filter(user=user, content__module__course__in=courses)
+    quizzes = Attempt.objects.filter(
+        user=user, passed=True, quiz__in=Quiz.objects.ready(), quiz__module__course__in=courses
+    )
+    return _count(lessons, f'content__{group}') + _count(quizzes, f'quiz__{group}', 'quiz')
 
 
 def progress_by_course(user, courses):
-    """Map each course id to the user's progress, in two queries for any number of courses."""
+    """Map each course id to the user's progress, in a few queries for any number of courses."""
     ids = [course.pk for course in courses]
-    totals = _count(Content.objects.filter(module__course__in=ids), 'module__course')
-    done = _count(
-        Completion.objects.filter(user=user, content__module__course__in=ids),
-        'content__module__course',
-    )
-    return {pk: Progress(done.get(pk, 0), totals.get(pk, 0)) for pk in ids}
+    totals = _totals(ids, 'module__course')
+    done = _done(user, ids, 'module__course')
+    return {pk: Progress(done[pk], totals[pk]) for pk in ids}
 
 
 def course_progress(user, course):
@@ -45,11 +60,8 @@ def course_progress(user, course):
 
 def finished_modules(user, course):
     """Ids of the modules in which nothing is left to do."""
-    totals = _count(Content.objects.filter(module__course=course), 'module')
-    done = _count(
-        Completion.objects.filter(user=user, content__module__course=course), 'content__module'
-    )
-    return {pk for pk, total in totals.items() if done.get(pk, 0) >= total}
+    done = _done(user, [course.pk], 'module')
+    return {pk for pk, total in _totals([course.pk], 'module').items() if done[pk] >= total}
 
 
 def award_certificate(user, course):

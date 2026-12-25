@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load course i18n %}
+{% block title %}{% blocktranslate with title=quiz.title %}Result: {{ title }}{% endblocktranslate %}{% endblock %}
+{% block content %}
+<div class="narrow stack">
+  <p><a href="{% url 'student_course_detail_module' course.id module.id %}">{{ module.title }}</a></p>
+  <section class="result {% if attempt.passed %}passed{% endif %}">
+    <p class="result-score">{{ attempt.percent }}%</p>
+    <div>
+      <h1>{% if attempt.passed %}{% translate "You passed" %}{% else %}{% translate "Not yet" %}{% endif %}</h1>
+      <p>{% blocktranslate with score=attempt.score total=attempt.total mark=quiz.pass_mark %}{{ score }} of {{ total }} right. You need {{ mark }}% to pass.{% endblocktranslate %}</p>
+    </div>
+  </section>
+  <div class="row">
+    {% if attempt.passed %}<a class="button" href="{% url 'student_course_detail_module' course.id module.id %}">{% translate "Back to the module" %}</a>
+    {% elif attempts_left != 0 %}<a class="button" href="{{ quiz.get_absolute_url }}">{% translate "Try again" %}</a>
+      <a class="button secondary" href="{% url 'student_course_detail_module' course.id module.id %}">{% translate "Read the lessons again" %}</a>
+    {% else %}<p class="notice">{% translate "You have used all your attempts. Ask the instructor if you want to try again." %}</p>{% endif %}
+  </div>
+  {% if not show_answers %}<p class="soft">{% translate "The right answers appear once you pass." %}</p>{% endif %}
+  <ol class="review">
+    {% for answer in answers %}
+      <li>
+        <h2>{{ answer.question.text|linebreaksbr }}</h2>
+        <p>{% if answer.is_correct %}<span class="tag good">{% icon "check" %}{% translate "Right" %}</span>{% else %}<span class="tag bad">{% translate "Not right" %}</span>{% endif %}</p>
+        <ul class="review-choices">
+          {% for choice in answer.question.choices.all %}
+            {% if choice.pk in answer.picked or show_answers and choice.is_correct %}
+              <li>{{ choice.text }}
+                <span class="soft">({% if choice.pk in answer.picked %}{% translate "your answer" %}{% endif %}{% if show_answers and choice.is_correct %}{% if choice.pk in answer.picked %}, {% endif %}{% translate "right answer" %}{% endif %})</span>
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+        {% if show_answers and answer.question.explanation %}<p>{{ answer.question.explanation }}</p>{% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+</div>
+{% endblock %}

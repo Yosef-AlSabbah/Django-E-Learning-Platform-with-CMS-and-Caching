@@ -9,6 +9,7 @@ from django.db import transaction
 from chat.models import Message
 from courses import demo
 from courses.models import Content, Course, File, Image, Module, Subject, Text, Video
+from quizzes.models import Choice, Question, Quiz
 from students.models import Completion
 from students.progress import award_certificate
 
@@ -59,6 +60,8 @@ class Command(BaseCommand):
                 module = Module.objects.create(course=course, title=title, description=description)
                 for kind, item_title, value in items:
                     self.create_item(module, kind, item_title, value)
+            for module_title, title, questions in demo.QUIZZES.get(course.slug, []):
+                self.create_quiz(course.modules.get(title=module_title), title, questions)
             # The student account keeps two courses to discover.
             course.students.add(*(students[1:] if position < 2 else students[: position + 1]))
             for username, text in demo.CHAT.get(course.slug, []):
@@ -82,6 +85,13 @@ class Command(BaseCommand):
             user.set_password(PASSWORD)
             user.save()
         return user
+
+    def create_quiz(self, module, title, questions):
+        quiz = Quiz.objects.create(module=module, title=title)
+        for text, explanation, choices in questions:
+            question = Question.objects.create(quiz=quiz, text=text, explanation=explanation)
+            for choice, is_correct in choices:
+                Choice.objects.create(question=question, text=choice, is_correct=is_correct)
 
     def create_item(self, module, kind, title, value):
         common = {'owner': module.course.owner, 'title': title}

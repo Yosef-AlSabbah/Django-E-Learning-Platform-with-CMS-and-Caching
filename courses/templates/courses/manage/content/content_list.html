@@ -63,7 +63,20 @@
       <a href="{% url 'module_content_create' module.id 'video' %}">{% icon "video" %}{% translate "Video" %}</a>
       <a href="{% url 'module_content_create' module.id 'file' %}">{% icon "file" %}{% translate "File" %}</a>
     </div>
-    {% block module_extra %}{% endblock %}
+    <h2>{% translate "Quizzes" %}</h2>
+    {% if quizzes %}
+      <ul class="items">
+        {% for quiz in quizzes %}
+          <li>
+            <span class="kind">{% icon "quiz" %}</span>
+            <span class="grow">{{ quiz.title }} <span class="soft">({% blocktranslate count total=quiz.total_questions %}{{ total }} question{% plural %}{{ total }} questions{% endblocktranslate %})</span></span>
+            <a href="{% url 'quizzes:results' quiz.id %}">{% translate "Results" %}<span class="visually-hidden"> {{ quiz.title }}</span></a>
+            <a href="{% url 'quizzes:edit' quiz.id %}">{% translate "Edit" %}<span class="visually-hidden"> {{ quiz.title }}</span></a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    <p><a class="button secondary" href="{% url 'quizzes:create' module.id %}">{% icon "plus" %}{% translate "Add a quiz" %}</a></p>
   </section>
 </div>
 {% endblock %}

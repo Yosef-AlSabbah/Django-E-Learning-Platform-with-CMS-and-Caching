@@ -231,6 +231,72 @@ FILES = {
     ),
 }
 
+QUIZZES = {
+    'python-from-the-first-line': [
+        (
+            'Say something',
+            'Check your first steps',
+            [
+                (
+                    'What does input() give back to your program?',
+                    'input() waits for the person and returns what they typed as text.',
+                    [
+                        ('What the person typed', True),
+                        ('The name of the file', False),
+                        ('Always a number', False),
+                    ],
+                ),
+                (
+                    'Which lines print Hello?',
+                    'Python accepts single and double quotes, as long as both ends match.',
+                    [
+                        ('print("Hello")', True),
+                        ("print('Hello')", True),
+                        ('print(Hello)', False),
+                        ('Print "Hello"', False),
+                    ],
+                ),
+                (
+                    'What runs a program saved as hello.py?',
+                    '',
+                    [('python hello.py', True), ('open hello', False), ('hello.exe', False)],
+                ),
+            ],
+        ),
+    ],
+    'fractions-without-fear': [
+        (
+            'Adding fractions',
+            'Add them up',
+            [
+                (
+                    'What is 1/2 + 1/4?',
+                    'Cut the half into quarters first: 2/4 + 1/4 = 3/4.',
+                    [('2/6', False), ('3/4', True), ('1/6', False)],
+                ),
+                (
+                    'Which fractions equal 1/2?',
+                    'Top and bottom were multiplied by the same number.',
+                    [('2/4', True), ('3/6', True), ('2/3', False)],
+                ),
+            ],
+        ),
+    ],
+    'reading-the-night-sky': [
+        (
+            'Stars or planets?',
+            'Star or planet?',
+            [
+                (
+                    'A bright point shines steadily and has moved since last week. What is it?',
+                    'Planets shine steadily and wander.',
+                    [('A star', False), ('A planet', True)],
+                ),
+            ],
+        ),
+    ],
+}
+
 # Which part of a course the student account has finished.
 PROGRESS = {
     'physics-in-the-kitchen': 1,

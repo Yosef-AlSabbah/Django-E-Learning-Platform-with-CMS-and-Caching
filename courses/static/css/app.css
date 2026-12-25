@@ -693,3 +693,34 @@ input[type="checkbox"], input[type="radio"] { inline-size: 1.25rem; block-size: 
   @page { size: landscape; margin: 1.2cm; }
 }
 .later { margin-block-start: 3.5rem; }
+
+/* Quizzes and tables */
+
+fieldset { min-inline-size: 0; }
+.plain { margin: 0; padding: 0; border: 0; }
+.question { margin: 0; padding: clamp(1.1rem, 3vw, 1.75rem); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.question legend { float: inline-start; inline-size: 100%; margin-block-end: 0.75rem; font-weight: 600; font-size: 1.12rem; }
+.question legend + * { clear: both; }
+.question-number { margin-inline-end: 0.5rem; color: var(--margin-line); font-family: var(--display); font-weight: 700; }
+.option { display: flex; align-items: start; gap: 0.75rem; padding: 0.7rem 0.85rem; border: 1px solid transparent; border-radius: 0.35rem; cursor: pointer; }
+.option input { margin-block-start: 0.15rem; }
+.option:hover { background: var(--tint); }
+.option:has(:checked) { border-color: var(--primary); background: var(--tint); }
+.choice-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.1rem; }
+.choice-row .grow { flex: 1 1 14rem; }
+.result { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; padding: clamp(1.25rem, 4vw, 2.25rem); border-radius: var(--radius); background: var(--tint); }
+.result.passed { background: var(--good-tint); }
+.result-score { font: 800 clamp(2.75rem, 2rem + 4vw, 4.5rem)/1 var(--display); }
+.tag.bad { background: var(--bad-tint); color: var(--bad); }
+.review > li { padding-block: 1.4rem; border-block-start: 1px solid var(--line); }
+.review h2 { margin-block-end: 0.5rem; font: 600 1.12rem/1.4 var(--body); }
+.review ul { margin-block: 0.5rem; padding-inline-start: 1.2rem; list-style: disc; }
+.table { position: relative; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.table table { inline-size: 100%; border-collapse: collapse; }
+.table :is(th, td) { padding: 0.75rem 1rem; text-align: start; border-block-end: 1px solid var(--line); }
+.table tbody tr:last-child > * { border: 0; }
+.table thead { color: var(--soft); font-size: 0.95rem; white-space: nowrap; }
+.table tbody th { font-weight: 600; min-inline-size: 9rem; }
+.table td { white-space: nowrap; }
+.quiz-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-block-start: 1.5rem; padding: 1.25rem; border: 2px solid var(--ink); border-radius: var(--radius); }
+.quiz-card h2 { font-size: 1.25rem; }

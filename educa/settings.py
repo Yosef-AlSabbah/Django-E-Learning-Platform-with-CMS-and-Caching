@@ -56,6 +56,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'students.apps.StudentsConfig',
     'chat.apps.ChatConfig',
+    'quizzes.apps.QuizzesConfig',
     'rest_framework',
 ]
 

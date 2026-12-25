@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load course i18n %}
+{% block title %}{{ quiz.title }}{% endblock %}
+{% block content %}
+<div class="narrow stack">
+  <p><a href="{% url 'student_course_detail_module' course.id module.id %}">{{ module.title }}</a></p>
+  <div>
+    <h1>{{ quiz.title }}</h1>
+    <p class="meta" style="margin-block-start: .6rem">
+      <span>{% blocktranslate count total=form.questions|length %}{{ total }} question{% plural %}{{ total }} questions{% endblocktranslate %}</span>
+      <span>{% blocktranslate with mark=quiz.pass_mark %}{{ mark }}% to pass{% endblocktranslate %}</span>
+      {% if attempts_left is not None and enrolled %}<span>{% blocktranslate count left=attempts_left %}{{ left }} attempt left{% plural %}{{ left }} attempts left{% endblocktranslate %}</span>{% endif %}
+    </p>
+  </div>
+  {% if quiz.introduction %}<div class="prose">{{ quiz.introduction|markdown }}</div>{% endif %}
+  {% if attempts %}
+    <p class="soft">{% translate "Earlier attempts:" %}
+      {% for attempt in attempts|slice:":5" %}<a href="{{ attempt.get_absolute_url }}">{{ attempt.percent }}%</a>{% if not forloop.last %}, {% endif %}{% endfor %}
+    </p>
+  {% endif %}
+  {% if attempts_left == 0 %}
+    <p class="notice">{% translate "You have used all your attempts. Ask the instructor if you want to try again." %}</p>
+  {% else %}
+    <form class="form" method="post" novalidate>
+      {% csrf_token %}
+      {% if form.errors %}<p class="notice error" role="alert">{% translate "Some questions still need an answer." %}</p>{% endif %}
+      {% for field in form %}
+        <fieldset class="question" {% if field.errors %}aria-describedby="{{ field.auto_id }}_error"{% endif %}>
+          <legend><span class="question-number">{{ forloop.counter }}</span> {{ field.label|linebreaksbr }}</legend>
+          {% if field.help_text %}<p class="field-hint">{{ field.help_text }}</p>{% endif %}
+          {% if field.errors %}<p class="field-error" id="{{ field.auto_id }}_error">{{ field.errors.0 }}</p>{% endif %}
+          {% for option in field %}<label class="option">{{ option.tag }} <span>{{ option.choice_label }}</span></label>{% endfor %}
+        </fieldset>
+      {% endfor %}
+      {% if enrolled %}<div><button class="button large" type="submit">{% translate "Hand in answers" %}</button></div>
+      {% else %}<p class="notice">{% translate "This is a preview. Only enrolled students can hand in answers." %}</p>{% endif %}
+    </form>
+  {% endif %}
+</div>
+{% endblock %}
