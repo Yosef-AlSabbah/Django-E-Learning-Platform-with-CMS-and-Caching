@@ -214,19 +214,12 @@ The project is one Django site. It serves pages and the chat's WebSocket through
 
 ```mermaid
 flowchart LR
-    B([Browser]) -->|pages, chat| D
+    B([Browser]) -->|pages and chat| D
     A([Apps and scripts]) -->|REST API| D
-    subgraph site [One Django site]
-        D[Daphne] --> C[courses]
-        D --> S[students]
-        D --> Q[quizzes]
-        D --> H[chat]
-        D --> M[community]
-        D --> U[accounts]
-    end
-    site --> DB[(SQLite or PostgreSQL)]
-    site -.->|only for several processes| R[(Redis)]
-    site --> F[/Uploads/]
+    D[Daphne] --> P["Django apps<br>courses, students, quizzes<br>chat, community, accounts"]
+    P --> DB[("SQLite or PostgreSQL")]
+    P --> F["Uploaded files"]
+    P -.->|for several processes| R[("Redis")]
 ```
 
 | Folder | Responsible for |
