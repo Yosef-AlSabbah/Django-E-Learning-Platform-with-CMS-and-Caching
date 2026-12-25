@@ -68,6 +68,21 @@ CI runs the same checks, repeats the tests on PostgreSQL and several Python vers
 - **Make text translatable** with `{% translate %}` or `gettext`.
 - **Think before adding a package.** Say in the pull request why it is worth maintaining.
 
+## Translate
+
+The site speaks English and Arabic. To add or improve a language you need [GNU gettext](https://www.gnu.org/software/gettext/):
+
+```bash
+python manage.py makemessages -l fr --no-obsolete --add-location file
+```
+
+1. Fill in `locale/fr/LC_MESSAGES/django.po`. Tools such as Poedit help.
+2. Add a new language to `LANGUAGES` in `educa/settings.py`.
+3. Run `python manage.py compilemessages` and commit both the `.po` and the `.mo` file, so the site works without gettext.
+4. Open a few pages in the language, also on a phone.
+
+When you change a text, run `makemessages` for each language too. Texts without a translation appear in English.
+
 ## Pull requests
 
 - Keep each pull request to one subject, and explain what changes for the person using the site.

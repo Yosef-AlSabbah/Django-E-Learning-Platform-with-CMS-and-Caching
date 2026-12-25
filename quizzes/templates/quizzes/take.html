@@ -12,7 +12,7 @@
       {% if attempts_left is not None and enrolled %}<span>{% blocktranslate count left=attempts_left %}{{ left }} attempt left{% plural %}{{ left }} attempts left{% endblocktranslate %}</span>{% endif %}
     </p>
   </div>
-  {% if quiz.introduction %}<div class="prose">{{ quiz.introduction|markdown }}</div>{% endif %}
+  {% if quiz.introduction %}<div class="prose" dir="auto">{{ quiz.introduction|markdown }}</div>{% endif %}
   {% if attempts %}
     <p class="soft">{% translate "Earlier attempts:" %}
       {% for attempt in attempts|slice:":5" %}<a href="{{ attempt.get_absolute_url }}">{{ attempt.percent }}%</a>{% if not forloop.last %}, {% endif %}{% endfor %}
@@ -26,10 +26,10 @@
       {% if form.errors %}<p class="notice error" role="alert">{% translate "Some questions still need an answer." %}</p>{% endif %}
       {% for field in form %}
         <fieldset class="question" {% if field.errors %}aria-describedby="{{ field.auto_id }}_error"{% endif %}>
-          <legend><span class="question-number">{{ forloop.counter }}</span> {{ field.label|linebreaksbr }}</legend>
+          <legend><span class="question-number">{{ forloop.counter }}</span> <bdi>{{ field.label|linebreaksbr }}</bdi></legend>
           {% if field.help_text %}<p class="field-hint">{{ field.help_text }}</p>{% endif %}
           {% if field.errors %}<p class="field-error" id="{{ field.auto_id }}_error">{{ field.errors.0 }}</p>{% endif %}
-          {% for option in field %}<label class="option">{{ option.tag }} <span>{{ option.choice_label }}</span></label>{% endfor %}
+          {% for option in field %}<label class="option">{{ option.tag }} <bdi>{{ option.choice_label }}</bdi></label>{% endfor %}
         </fieldset>
       {% endfor %}
       {% if enrolled %}<div><button class="button large" type="submit">{% translate "Hand in answers" %}</button></div>

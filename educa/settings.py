@@ -162,7 +162,8 @@ DEFAULT_FROM_EMAIL = env.str('DEFAULT_FROM_EMAIL', default='webmaster@localhost'
 
 LANGUAGE_CODE = 'en'
 TIME_ZONE = env.str('TIME_ZONE', default='UTC')
-LANGUAGES = [('en', 'English')]
+LANGUAGES = [('en', 'English'), ('ar', 'العربية')]
+LOCALE_PATHS = [BASE_DIR / 'locale']
 USE_I18N = True
 USE_TZ = True
 

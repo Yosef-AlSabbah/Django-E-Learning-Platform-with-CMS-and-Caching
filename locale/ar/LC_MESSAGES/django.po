@@ -1,0 +1,1739 @@
+#  Arabic translation of the e-learning platform.
+#  This file is distributed under the MIT licence of the project.
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Educa\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 06:37+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Educa contributors\n"
+"Language-Team: Arabic\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#: accounts/forms.py
+msgid "Only used to reset your password."
+msgstr "يُستخدم فقط لإعادة تعيين كلمة المرور."
+
+#: accounts/forms.py
+msgid "Too many attempts. Wait ten minutes, or reset your password."
+msgstr "محاولات كثيرة. انتظر عشر دقائق، أو أعد تعيين كلمة المرور."
+
+#: accounts/forms.py
+msgid "Letters, digits and @ . + - _"
+msgstr "حروف وأرقام والرموز @ . + - _"
+
+#: accounts/forms.py
+msgid "Shown to your class and on certificates."
+msgstr "يظهر لزملائك وعلى الشهادات."
+
+#: accounts/templates/accounts/profile.html courses/templates/base.html
+msgid "Your account"
+msgstr "حسابك"
+
+#: accounts/templates/accounts/profile.html
+#, python-format
+msgid "You sign in as <strong>%(name)s</strong>."
+msgstr "تسجّل الدخول باسم <strong>%(name)s</strong>."
+
+#: accounts/templates/accounts/profile.html
+#: community/templates/community/announcement_form.html
+msgid "Save"
+msgstr "حفظ"
+
+#: accounts/templates/accounts/profile.html
+msgid "Password"
+msgstr "كلمة المرور"
+
+#: accounts/templates/accounts/profile.html
+#: courses/templates/registration/password_change_form.html
+msgid "Change password"
+msgstr "تغيير كلمة المرور"
+
+#: accounts/templates/accounts/profile.html
+msgid "API access"
+msgstr "الوصول عبر واجهة API"
+
+#: accounts/templates/accounts/profile.html
+msgid "An app is signed in with your API token."
+msgstr "هناك تطبيق مسجّل الدخول برمز API الخاص بك."
+
+#: accounts/templates/accounts/profile.html
+msgid "Sign apps out"
+msgstr "تسجيل خروج التطبيقات"
+
+#: accounts/templates/accounts/profile.html
+msgid "Teach"
+msgstr "التدريس"
+
+#: accounts/templates/accounts/profile.html
+msgid "Share what you know. Your courses stay private until you publish them."
+msgstr "شارك ما تعرفه. تبقى دوراتك خاصة حتى تنشرها."
+
+#: accounts/templates/accounts/profile.html courses/templates/home.html
+msgid "Become an instructor"
+msgstr "أصبح مدرّسًا"
+
+#: accounts/views.py
+msgid "Your account is saved."
+msgstr "حُفظ حسابك."
+
+#: accounts/views.py
+msgid "You can teach now. Create your first course."
+msgstr "يمكنك التدريس الآن. أنشئ دورتك الأولى."
+
+#: accounts/views.py
+msgid "Apps that used your API token are signed out."
+msgstr "سُجّل خروج التطبيقات التي استخدمت رمز API الخاص بك."
+
+#: accounts/views.py
+msgid "Your password is changed."
+msgstr "تغيّرت كلمة المرور."
+
+#: chat/templates/chat/chat_room.html
+#, python-format
+msgid "%(title)s: class chat"
+msgstr "%(title)s: محادثة الصف"
+
+#: chat/templates/chat/chat_room.html
+#: students/templates/students/course/detail.html
+msgid "Class chat"
+msgstr "محادثة الصف"
+
+#: chat/templates/chat/chat_room.html
+msgid "Messages"
+msgstr "الرسائل"
+
+#: chat/templates/chat/chat_room.html
+msgid "Show earlier messages"
+msgstr "عرض رسائل أقدم"
+
+#: chat/templates/chat/chat_room.html
+msgid "Say hello"
+msgstr "ألقِ التحية"
+
+#: chat/templates/chat/chat_room.html
+msgid ""
+"Ask a question or share what helped you. Everyone in the course can read it."
+msgstr "اطرح سؤالًا أو شارك ما أفادك. يستطيع كل من في الدورة قراءته."
+
+#: chat/templates/chat/chat_room.html
+msgid "Your message"
+msgstr "رسالتك"
+
+#: chat/templates/chat/chat_room.html
+msgid "Write a message"
+msgstr "اكتب رسالة"
+
+#: chat/templates/chat/chat_room.html
+msgid "Send"
+msgstr "إرسال"
+
+#: chat/templates/chat/message.html chat/views.py
+msgid "You"
+msgstr "أنت"
+
+#: chat/templates/chat/message.html community/templates/community/roster.html
+msgid "Remove"
+msgstr "إزالة"
+
+#: chat/views.py
+msgid "Connecting…"
+msgstr "جارٍ الاتصال…"
+
+#: chat/views.py
+msgid "Connected"
+msgstr "متصل"
+
+#: chat/views.py
+msgid "Disconnected"
+msgstr "غير متصل"
+
+#: chat/views.py
+msgid "That message could not be sent."
+msgstr "تعذّر إرسال الرسالة."
+
+#: chat/views.py
+msgid "Remove this message for everyone?"
+msgstr "هل تريد إزالة هذه الرسالة لدى الجميع؟"
+
+#: chat/views.py
+msgid "That message could not be removed."
+msgstr "تعذّرت إزالة الرسالة."
+
+#: chat/views.py
+msgid "Earlier messages could not be loaded. Try again."
+msgstr "تعذّر تحميل الرسائل الأقدم. حاول مرة أخرى."
+
+#: chat/views.py
+msgid "That message is too long."
+msgstr "الرسالة طويلة جدًا."
+
+#: chat/views.py
+msgid "You are sending messages too quickly. Wait a few seconds."
+msgstr "ترسل الرسائل بسرعة كبيرة. انتظر بضع ثوانٍ."
+
+#: community/forms.py community/models.py
+#: community/templates/community/roster.html
+msgid "Rating"
+msgstr "التقييم"
+
+#: community/models.py
+msgid "Your review"
+msgstr "مراجعتك"
+
+#: community/models.py courses/forms.py quizzes/models.py
+msgid "Title"
+msgstr "العنوان"
+
+#: community/models.py
+msgid "Message"
+msgstr "الرسالة"
+
+#: community/models.py
+msgid "You can use Markdown."
+msgstr "يمكنك استخدام Markdown."
+
+#: community/templates/community/announcement_form.html
+msgid "Edit announcement"
+msgstr "تعديل الإعلان"
+
+#: community/templates/community/announcement_form.html
+#: community/templates/community/review.html
+#: courses/templates/courses/manage/content/form.html
+#: courses/templates/courses/manage/course/form.html
+#: courses/templates/courses/manage/module/formset.html
+#: quizzes/templates/quizzes/question_form.html
+#: quizzes/templates/quizzes/quiz_form.html
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: community/templates/community/announcements.html
+#, python-format
+msgid "Announcements: %(title)s"
+msgstr "الإعلانات: %(title)s"
+
+#: community/templates/community/announcements.html
+#: community/templates/community/roster.html
+#: students/templates/students/course/detail.html
+msgid "Announcements"
+msgstr "الإعلانات"
+
+#: community/templates/community/announcements.html
+msgid "Post to the class"
+msgstr "نشر للصف"
+
+#: community/templates/community/announcements.html
+#: courses/templates/courses/manage/content/content_list.html
+#: quizzes/templates/quizzes/quiz_form.html
+msgid "Edit"
+msgstr "تعديل"
+
+#: community/templates/community/announcements.html
+msgid "Delete this announcement?"
+msgstr "هل تريد حذف هذا الإعلان؟"
+
+#: community/templates/community/announcements.html
+#: courses/templates/courses/manage/content/content_list.html
+#: quizzes/templates/quizzes/question_form.html
+#: quizzes/templates/quizzes/quiz_form.html
+msgid "Delete"
+msgstr "حذف"
+
+#: community/templates/community/announcements.html
+msgid "No announcements yet"
+msgstr "لا إعلانات بعد"
+
+#: community/templates/community/announcements.html
+msgid "Tell your students about new lessons, dates or changes."
+msgstr "أخبر طلابك بالدروس الجديدة أو المواعيد أو التغييرات."
+
+#: community/templates/community/announcements.html
+msgid "News from the instructor appears here."
+msgstr "تظهر هنا أخبار المدرّس."
+
+#: community/templates/community/news.html
+msgid "News from your courses"
+msgstr "أخبار دوراتك"
+
+#: community/templates/community/review.html
+#, python-format
+msgid "Review: %(title)s"
+msgstr "مراجعة: %(title)s"
+
+#: community/templates/community/review.html
+msgid "How was the course?"
+msgstr "كيف كانت الدورة؟"
+
+#: community/templates/community/review.html
+msgid "1 is poor, 5 is excellent."
+msgstr "1 ضعيف، 5 ممتاز."
+
+#: community/templates/community/review.html
+#: courses/templates/includes/fields.html
+msgid "optional"
+msgstr "اختياري"
+
+#: community/templates/community/review.html
+msgid "Everyone can read it, next to your name."
+msgstr "يستطيع الجميع قراءتها بجانب اسمك."
+
+#: community/templates/community/review.html
+msgid "Save review"
+msgstr "حفظ المراجعة"
+
+#: community/templates/community/review.html
+msgid "Delete review"
+msgstr "حذف المراجعة"
+
+#: community/templates/community/reviews.html
+msgid "Reviews"
+msgstr "المراجعات"
+
+#: community/templates/community/reviews.html
+msgid "Change your review"
+msgstr "تعديل مراجعتك"
+
+#: community/templates/community/reviews.html
+msgid "Write a review"
+msgstr "كتابة مراجعة"
+
+#: community/templates/community/reviews.html
+msgid "Nobody has reviewed this course yet."
+msgstr "لم يراجع أحد هذه الدورة بعد."
+
+#: community/templates/community/roster.html
+#, python-format
+msgid "Students: %(title)s"
+msgstr "الطلاب: %(title)s"
+
+#: community/templates/community/roster.html courses/templates/base.html
+#: courses/templates/courses/manage/course/list.html
+msgid "Teaching"
+msgstr "التدريس"
+
+#: community/templates/community/roster.html
+#: courses/templates/courses/manage/course/list.html
+msgid "Students"
+msgstr "الطلاب"
+
+#: community/templates/community/roster.html
+msgid "Average progress"
+msgstr "متوسط التقدّم"
+
+#: community/templates/community/roster.html
+msgid "Certificates"
+msgstr "الشهادات"
+
+#: community/templates/community/roster.html
+msgid "None yet"
+msgstr "لا يوجد بعد"
+
+#: community/templates/community/roster.html
+#: quizzes/templates/quizzes/results.html
+msgid "Student"
+msgstr "الطالب"
+
+#: community/templates/community/roster.html
+msgid "Progress"
+msgstr "التقدّم"
+
+#: community/templates/community/roster.html
+msgid "Last opened"
+msgstr "آخر فتح"
+
+#: community/templates/community/roster.html
+#: students/templates/students/course/shelf.html
+msgid "Certificate"
+msgstr "الشهادة"
+
+#: community/templates/community/roster.html
+#: quizzes/templates/quizzes/results.html
+msgid "Actions"
+msgstr "إجراءات"
+
+#: community/templates/community/roster.html
+msgid "Never"
+msgstr "لم يفتحها"
+
+#: community/templates/community/roster.html
+msgid "Earned"
+msgstr "حصل عليها"
+
+#: community/templates/community/roster.html
+#, python-format
+msgid "Remove %(name)s from the course? They can enrol again."
+msgstr "هل تريد إزالة %(name)s من الدورة؟ يمكنه الالتحاق بها مجددًا."
+
+#: community/templates/community/roster.html
+msgid "No students yet"
+msgstr "لا طلاب بعد"
+
+#: community/templates/community/roster.html
+msgid "Share the link to your course page to invite the first ones."
+msgstr "شارك رابط صفحة الدورة لدعوة أول الطلاب."
+
+#: community/templates/community/roster.html
+msgid "Open the course page"
+msgstr "فتح صفحة الدورة"
+
+#: community/templates/community/stars.html
+msgid "Rating, out of 5:"
+msgstr "التقييم من 5:"
+
+#: community/templates/community/stars.html
+msgid "review"
+msgid_plural "reviews"
+msgstr[0] "مراجعة"
+msgstr[1] "مراجعة"
+msgstr[2] "مراجعتان"
+msgstr[3] "مراجعات"
+msgstr[4] "مراجعة"
+msgstr[5] "مراجعة"
+
+#: community/views.py
+msgid "Your review is deleted."
+msgstr "حُذفت مراجعتك."
+
+#: community/views.py
+msgid "Thank you for your review."
+msgstr "شكرًا على مراجعتك."
+
+#: community/views.py
+msgid "Announcement posted."
+msgstr "نُشر الإعلان."
+
+#: community/views.py
+msgid "Announcement deleted."
+msgstr "حُذف الإعلان."
+
+#: community/views.py
+#, python-format
+msgid "%(name)s is no longer in the course."
+msgstr "لم يعد %(name)s في الدورة."
+
+#: courses/forms.py
+msgid "Subject"
+msgstr "الموضوع"
+
+#: courses/forms.py
+msgid "Address"
+msgstr "العنوان في الرابط"
+
+#: courses/forms.py
+msgid "Overview"
+msgstr "نظرة عامة"
+
+#: courses/forms.py
+msgid ""
+"The last part of the course link. Leave empty to make one from the title."
+msgstr "الجزء الأخير من رابط الدورة. اتركه فارغًا ليُنشأ من العنوان."
+
+#: courses/forms.py
+msgid "What will students be able to do afterwards? Who is it for?"
+msgstr "ماذا سيستطيع الطلاب فعله بعدها؟ ولمن هي؟"
+
+#: courses/forms.py
+msgid "Description"
+msgstr "الوصف"
+
+#: courses/forms.py courses/templates/courses/manage/content/content_list.html
+msgid "Text"
+msgstr "النص"
+
+#: courses/forms.py
+msgid "Video address"
+msgstr "رابط الفيديو"
+
+#: courses/forms.py courses/templates/courses/manage/content/content_list.html
+msgid "File"
+msgstr "الملف"
+
+#: courses/forms.py
+msgid ""
+"You can use Markdown: **bold**, *italic*, # headings, - lists and ``` for "
+"code."
+msgstr ""
+"يمكنك استخدام Markdown: ‎**غامق**‎ و‎*مائل*‎ و# للعناوين و- للقوائم و``` للشيفرة."
+
+#: courses/forms.py
+msgid "A YouTube or Vimeo link, or the address of an MP4 or WebM file."
+msgstr "رابط من YouTube أو Vimeo، أو عنوان ملف MP4 أو WebM."
+
+#: courses/forms.py
+msgid "Also read aloud to people who cannot see the picture."
+msgstr "يُقرأ أيضًا بصوت عالٍ لمن لا يستطيع رؤية الصورة."
+
+#: courses/models.py courses/templates/courses/manage/content/content_list.html
+#: courses/templates/courses/manage/course/list.html
+msgid "Draft"
+msgstr "مسودة"
+
+#: courses/models.py courses/templates/courses/manage/content/content_list.html
+#: courses/templates/courses/manage/course/list.html
+msgid "Published"
+msgstr "منشورة"
+
+#: courses/templates/400.html
+msgid "That request did not work"
+msgstr "لم ينجح هذا الطلب"
+
+#: courses/templates/400.html
+msgid "Go back and try again."
+msgstr "ارجع وحاول مرة أخرى."
+
+#: courses/templates/403.html
+msgid "You cannot open this page"
+msgstr "لا يمكنك فتح هذه الصفحة"
+
+#: courses/templates/403.html
+msgid ""
+"Your account does not have access. If you think it should, ask the "
+"instructor or an administrator."
+msgstr ""
+"لا يملك حسابك صلاحية الوصول. إن كنت ترى أنه يجب أن يملكها، فاسأل المدرّس أو "
+"أحد المشرفين."
+
+#: courses/templates/403_csrf.html
+msgid "This form has expired"
+msgstr "انتهت صلاحية هذا النموذج"
+
+#: courses/templates/403_csrf.html
+msgid ""
+"Go back, reload the page and send it again. Your browser must accept cookies."
+msgstr ""
+"ارجع وأعد تحميل الصفحة ثم أرسله مجددًا. يجب أن يقبل متصفحك ملفات تعريف "
+"الارتباط."
+
+#: courses/templates/404.html
+msgid "This page is missing"
+msgstr "هذه الصفحة غير موجودة"
+
+#: courses/templates/404.html
+msgid ""
+"The address may be wrong, the page may have moved, or your account may not "
+"have access to it."
+msgstr ""
+"قد يكون العنوان خاطئًا، أو نُقلت الصفحة، أو لا يملك حسابك صلاحية الوصول إليها."
+
+#: courses/templates/base.html
+msgid "Skip to content"
+msgstr "الانتقال إلى المحتوى"
+
+#: courses/templates/base.html
+msgid "Main"
+msgstr "الرئيسية"
+
+#: courses/templates/base.html
+msgid "Courses"
+msgstr "الدورات"
+
+#: courses/templates/base.html courses/templates/home.html
+#: students/templates/students/course/detail.html
+#: students/templates/students/course/list.html
+msgid "My learning"
+msgstr "تعلّمي"
+
+#: courses/templates/base.html
+msgid "Dark theme"
+msgstr "المظهر الداكن"
+
+#: courses/templates/base.html
+msgid "Account menu"
+msgstr "قائمة الحساب"
+
+#: courses/templates/base.html
+msgid "Administration"
+msgstr "الإدارة"
+
+#: courses/templates/base.html
+msgid "Sign out"
+msgstr "تسجيل الخروج"
+
+#: courses/templates/base.html courses/templates/courses/course/detail.html
+#: courses/templates/registration/login.html
+#: courses/templates/registration/password_reset_complete.html
+#: students/templates/students/student/registration.html
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
+#: courses/templates/base.html
+#, python-format
+msgid "%(SITE_NAME)s is free, open source software for teaching and learning."
+msgstr "%(SITE_NAME)s برنامج حر ومفتوح المصدر للتعليم والتعلّم."
+
+#: courses/templates/base.html
+msgid "Footer"
+msgstr "التذييل"
+
+#: courses/templates/base.html
+msgid "Source code"
+msgstr "الشيفرة المصدرية"
+
+#: courses/templates/courses/content/file.html
+msgid "Download"
+msgstr "تنزيل"
+
+#: courses/templates/courses/content/video.html
+msgid "Watch the video (opens in a new tab)"
+msgstr "مشاهدة الفيديو (يُفتح في تبويب جديد)"
+
+#: courses/templates/courses/course/detail.html
+msgid "Draft: only you and enrolled students can see this page."
+msgstr "مسودة: لا يرى هذه الصفحة سواك والطلاب الملتحقين."
+
+#: courses/templates/courses/course/detail.html
+msgid "Go to the lessons"
+msgstr "الذهاب إلى الدروس"
+
+#: courses/templates/courses/course/detail.html
+msgid "Leave this course? Your progress is kept if you enrol again."
+msgstr "هل تريد مغادرة هذه الدورة؟ يُحفظ تقدّمك إن التحقت بها مجددًا."
+
+#: courses/templates/courses/course/detail.html
+msgid "Leave this course"
+msgstr "مغادرة هذه الدورة"
+
+#: courses/templates/courses/course/detail.html
+msgid "Enrol for free"
+msgstr "الالتحاق مجانًا"
+
+#: courses/templates/courses/course/detail.html
+msgid "Create an account to enrol"
+msgstr "أنشئ حسابًا للالتحاق"
+
+#: courses/templates/courses/course/detail.html
+msgid "Already have one?"
+msgstr "لديك حساب؟"
+
+#: courses/templates/courses/course/detail.html
+#, python-format
+msgid "Taught by %(name)s"
+msgstr "تدريس %(name)s"
+
+#: courses/templates/courses/course/detail.html
+#: courses/templates/includes/course_card.html courses/tests/test_languages.py
+#, python-format
+msgid "%(total)s module"
+msgid_plural "%(total)s modules"
+msgstr[0] "لا وحدات"
+msgstr[1] "وحدة واحدة"
+msgstr[2] "وحدتان"
+msgstr[3] "%(total)s وحدات"
+msgstr[4] "%(total)s وحدة"
+msgstr[5] "%(total)s وحدة"
+
+#: courses/templates/courses/course/detail.html
+msgid "What you will cover"
+msgstr "ماذا ستتعلم"
+
+#: courses/templates/courses/course/detail.html
+#: students/templates/students/course/detail.html
+msgid "The instructor has not added any modules yet."
+msgstr "لم يُضف المدرّس أي وحدات بعد."
+
+#: courses/templates/courses/course/list.html
+msgid "All courses"
+msgstr "كل الدورات"
+
+#: courses/templates/courses/course/list.html
+msgid "Search courses"
+msgstr "البحث في الدورات"
+
+#: courses/templates/courses/course/list.html
+msgid "Search by topic, title or instructor"
+msgstr "ابحث بالموضوع أو العنوان أو المدرّس"
+
+#: courses/templates/courses/course/list.html
+msgid "Order"
+msgstr "الترتيب"
+
+#: courses/templates/courses/course/list.html
+msgid "Newest first"
+msgstr "الأحدث أولًا"
+
+#: courses/templates/courses/course/list.html
+msgid "Most popular first"
+msgstr "الأكثر إقبالًا أولًا"
+
+#: courses/templates/courses/course/list.html
+msgid "Best rated first"
+msgstr "الأعلى تقييمًا أولًا"
+
+#: courses/templates/courses/course/list.html
+msgid "Search"
+msgstr "بحث"
+
+#: courses/templates/courses/course/list.html
+msgid "Subjects"
+msgstr "المواضيع"
+
+#: courses/templates/courses/course/list.html
+msgid "All"
+msgstr "الكل"
+
+#: courses/templates/courses/course/list.html
+#, python-format
+msgid "%(total)s course matches “%(query)s”"
+msgid_plural "%(total)s courses match “%(query)s”"
+msgstr[0] "لا دورات تطابق «%(query)s»"
+msgstr[1] "دورة واحدة تطابق «%(query)s»"
+msgstr[2] "دورتان تطابقان «%(query)s»"
+msgstr[3] "%(total)s دورات تطابق «%(query)s»"
+msgstr[4] "%(total)s دورة تطابق «%(query)s»"
+msgstr[5] "%(total)s دورة تطابق «%(query)s»"
+
+#: courses/templates/courses/course/list.html
+msgid "Clear search"
+msgstr "مسح البحث"
+
+#: courses/templates/courses/course/list.html
+msgid "No course matches that"
+msgstr "لا دورة تطابق ذلك"
+
+#: courses/templates/courses/course/list.html
+msgid "Try fewer or more general words, or look through all courses."
+msgstr "جرّب كلمات أقل أو أعم، أو تصفّح كل الدورات."
+
+#: courses/templates/courses/course/list.html courses/templates/home.html
+msgid "See all courses"
+msgstr "عرض كل الدورات"
+
+#: courses/templates/courses/course/list.html
+msgid "No courses here yet"
+msgstr "لا دورات هنا بعد"
+
+#: courses/templates/courses/course/list.html
+msgid "Nobody has published a course on this subject so far."
+msgstr "لم ينشر أحد دورة في هذا الموضوع حتى الآن."
+
+#: courses/templates/courses/course/list.html courses/templates/home.html
+msgid "Courses appear here as soon as an instructor adds one."
+msgstr "تظهر الدورات هنا فور أن يضيف مدرّس واحدة."
+
+#: courses/templates/courses/manage/content/content_list.html
+msgid "Order saved."
+msgstr "حُفظ الترتيب."
+
+#: courses/templates/courses/manage/content/content_list.html
+msgid "The order could not be saved. Reload the page and try again."
+msgstr "تعذّر حفظ الترتيب. أعد تحميل الصفحة وحاول مرة أخرى."
+
+#: courses/templates/courses/manage/content/content_list.html
+#: courses/templates/courses/manage/course/form.html
+#: courses/templates/courses/manage/course/list.html
+#: courses/templates/courses/manage/module/formset.html
+msgid "Courses you teach"
+msgstr "الدورات التي تدرّسها"
+
+#: courses/templates/courses/manage/content/content_list.html
+msgid "View as a student"
+msgstr "العرض كطالب"
+
+#: courses/templates/courses/manage/content/content_list.html
+msgid "Unpublish"
+msgstr "إلغاء النشر"
+
+#: courses/templates/courses/manage/content/content_list.html
+msgid "Publish"
+msgstr "نشر"
+
+#: courses/templates/courses/manage/content/content_list.html
+#: courses/templates/courses/manage/course/list.html
+#: courses/templates/courses/manage/module/formset.html
+#: students/templates/students/course/detail.html
+msgid "Modules"
+msgstr "الوحدات"
+
+#: courses/templates/courses/manage/content/content_list.html
+msgid "Add, rename or remove modules"
+msgstr "إضافة الوحدات أو إعادة تسميتها أو إزالتها"
+
+#: courses/templates/courses/manage/content/content_list.html
+#, python-format
+msgid "Lessons in %(title)s"
+msgstr "دروس %(title)s"
+
+#: courses/templates/courses/manage/content/content_list.html
+#, python-format
+msgid "Delete “%(title)s”? This cannot be undone."
+msgstr "هل تريد حذف «%(title)s»؟ لا يمكن التراجع عن ذلك."
+
+#: courses/templates/courses/manage/content/content_list.html
+msgid "Nothing in this module yet"
+msgstr "لا شيء في هذه الوحدة بعد"
+
+#: courses/templates/courses/manage/content/content_list.html
+msgid ""
+"Add the first lesson below. Students see lessons in the order you give them "
+"here."
+msgstr "أضف الدرس الأول أدناه. يرى الطلاب الدروس بالترتيب الذي تضعه هنا."
+
+#: courses/templates/courses/manage/content/content_list.html
+#: courses/templates/courses/manage/content/form.html
+msgid "Add a lesson"
+msgstr "إضافة درس"
+
+#: courses/templates/courses/manage/content/content_list.html
+msgid "Picture"
+msgstr "صورة"
+
+#: courses/templates/courses/manage/content/content_list.html
+msgid "Video"
+msgstr "فيديو"
+
+#: courses/templates/courses/manage/content/content_list.html
+msgid "Quizzes"
+msgstr "الاختبارات"
+
+#: courses/templates/courses/manage/content/content_list.html
+#: quizzes/templates/quizzes/take.html
+#, python-format
+msgid "%(total)s question"
+msgid_plural "%(total)s questions"
+msgstr[0] "لا أسئلة"
+msgstr[1] "سؤال واحد"
+msgstr[2] "سؤالان"
+msgstr[3] "%(total)s أسئلة"
+msgstr[4] "%(total)s سؤالًا"
+msgstr[5] "%(total)s سؤال"
+
+#: courses/templates/courses/manage/content/content_list.html
+#: quizzes/templates/quizzes/quiz_form.html
+#: quizzes/templates/quizzes/results.html
+msgid "Results"
+msgstr "النتائج"
+
+#: courses/templates/courses/manage/content/content_list.html
+msgid "Add a quiz"
+msgstr "إضافة اختبار"
+
+#: courses/templates/courses/manage/content/form.html
+msgid "Edit lesson"
+msgstr "تعديل الدرس"
+
+#: courses/templates/courses/manage/content/form.html
+msgid "Save lesson"
+msgstr "حفظ الدرس"
+
+#: courses/templates/courses/manage/course/delete.html
+msgid "Delete course"
+msgstr "حذف الدورة"
+
+#: courses/templates/courses/manage/course/delete.html
+#, python-format
+msgid "Delete “%(title)s”?"
+msgstr "هل تريد حذف «%(title)s»؟"
+
+#: courses/templates/courses/manage/course/delete.html
+msgid ""
+"This removes its modules, lessons, uploaded files and chat messages for "
+"everyone. It cannot be undone."
+msgstr ""
+"يزيل هذا وحداتها ودروسها وملفاتها المرفوعة ورسائل محادثتها لدى الجميع. لا "
+"يمكن التراجع عن ذلك."
+
+#: courses/templates/courses/manage/course/delete.html
+msgid "Keep it"
+msgstr "الإبقاء عليها"
+
+#: courses/templates/courses/manage/course/form.html
+msgid "Course details"
+msgstr "تفاصيل الدورة"
+
+#: courses/templates/courses/manage/course/form.html
+#: courses/templates/courses/manage/course/list.html
+msgid "New course"
+msgstr "دورة جديدة"
+
+#: courses/templates/courses/manage/course/form.html
+msgid "Save details"
+msgstr "حفظ التفاصيل"
+
+#: courses/templates/courses/manage/course/form.html
+msgid "Save and add modules"
+msgstr "حفظ وإضافة الوحدات"
+
+#: courses/templates/courses/manage/course/form.html
+msgid "Delete this course"
+msgstr "حذف هذه الدورة"
+
+#: courses/templates/courses/manage/course/list.html
+#, python-format
+msgid "%(total)s student"
+msgid_plural "%(total)s students"
+msgstr[0] "لا طلاب"
+msgstr[1] "طالب واحد"
+msgstr[2] "طالبان"
+msgstr[3] "%(total)s طلاب"
+msgstr[4] "%(total)s طالبًا"
+msgstr[5] "%(total)s طالب"
+
+#: courses/templates/courses/manage/course/list.html
+msgid "Lessons"
+msgstr "الدروس"
+
+#: courses/templates/courses/manage/course/list.html
+msgid "Details"
+msgstr "التفاصيل"
+
+#: courses/templates/courses/manage/course/list.html
+msgid "View"
+msgstr "عرض"
+
+#: courses/templates/courses/manage/course/list.html
+msgid "Teach your first course"
+msgstr "درّس دورتك الأولى"
+
+#: courses/templates/courses/manage/course/list.html
+msgid ""
+"Give it a title and a short overview, split it into modules, then fill them "
+"with text, pictures, videos and files."
+msgstr ""
+"أعطها عنوانًا ونظرة عامة قصيرة، وقسّمها إلى وحدات، ثم املأها بالنصوص والصور "
+"والفيديوهات والملفات."
+
+#: courses/templates/courses/manage/module/formset.html
+#, python-format
+msgid "Modules of %(title)s"
+msgstr "وحدات %(title)s"
+
+#: courses/templates/courses/manage/module/formset.html
+msgid ""
+"A module is one sitting: a title, a line about it, and the lessons inside. "
+"Leave spare rows empty."
+msgstr ""
+"الوحدة جلسة واحدة: عنوان، وسطر عنه، والدروس بداخلها. اترك الصفوف الزائدة "
+"فارغة."
+
+#: courses/templates/courses/manage/module/formset.html
+#, python-format
+msgid "Module %(number)s"
+msgstr "الوحدة %(number)s"
+
+#: courses/templates/courses/manage/module/formset.html
+msgid "New module"
+msgstr "وحدة جديدة"
+
+#: courses/templates/courses/manage/module/formset.html
+msgid "Save modules"
+msgstr "حفظ الوحدات"
+
+#: courses/templates/error.html
+msgid "Go to the home page"
+msgstr "الذهاب إلى الصفحة الرئيسية"
+
+#: courses/templates/home.html
+msgid "Learn at your own pace"
+msgstr "تعلّم بالسرعة التي تناسبك"
+
+#: courses/templates/home.html
+msgid "Open a course, work through its lessons, and talk to your class."
+msgstr "افتح دورة، وأنجز دروسها، وتحدّث مع صفّك."
+
+#: courses/templates/home.html
+msgid "Open a notebook. <mark>Learn something.</mark>"
+msgstr "افتح دفترًا. <mark>تعلّم شيئًا.</mark>"
+
+#: courses/templates/home.html
+msgid ""
+"Pick a course, work through its lessons in your own time, and ask your class "
+"when you get stuck."
+msgstr "اختر دورة، وأنجز دروسها في وقتك، واسأل صفّك حين تتعثّر."
+
+#: courses/templates/home.html students/templates/students/course/list.html
+msgid "Browse courses"
+msgstr "تصفّح الدورات"
+
+#: courses/templates/home.html courses/templates/registration/login.html
+#: students/templates/students/student/registration.html
+msgid "Create an account"
+msgstr "إنشاء حساب"
+
+#: courses/templates/home.html
+msgid "New courses"
+msgstr "دورات جديدة"
+
+#: courses/templates/home.html
+msgid "The shelf is still empty"
+msgstr "ما زال الرف فارغًا"
+
+#: courses/templates/home.html
+msgid "Try a question"
+msgstr "جرّب سؤالًا"
+
+#: courses/templates/home.html
+msgid "Quizzes tell you right away what you know and what to read again."
+msgstr "تخبرك الاختبارات فورًا بما تعرفه وما عليك قراءته مجددًا."
+
+#: courses/templates/home.html
+msgid "Which is more, one third or one quarter of the same ribbon?"
+msgstr "أيهما أكبر: ثلث الشريط نفسه أم ربعه؟"
+
+#: courses/templates/home.html
+msgid "One third"
+msgstr "الثلث"
+
+#: courses/templates/home.html
+msgid "One quarter"
+msgstr "الربع"
+
+#: courses/templates/home.html
+msgid "They are the same"
+msgstr "متساويان"
+
+#: courses/templates/home.html
+msgid "Right."
+msgstr "صحيح."
+
+#: courses/templates/home.html
+msgid "Cut into fewer pieces, each piece is bigger."
+msgstr "كلما قلّت القطع، كبرت كل قطعة."
+
+#: courses/templates/home.html
+msgid "Not quite."
+msgstr "ليس تمامًا."
+
+#: courses/templates/home.html
+msgid "Look at the ribbons: cut into three, each piece is bigger."
+msgstr "انظر إلى الشريطين: عند تقسيمه إلى ثلاث قطع تكون كل قطعة أكبر."
+
+#: courses/templates/home.html
+msgid "From first page to certificate"
+msgstr "من الصفحة الأولى إلى الشهادة"
+
+#: courses/templates/home.html
+msgid "Read"
+msgstr "اقرأ"
+
+#: courses/templates/home.html
+msgid ""
+"Lessons mix text, pictures, videos and files. The course opens where you "
+"stopped."
+msgstr ""
+"تجمع الدروس بين النصوص والصور والفيديوهات والملفات. وتُفتح الدورة من حيث "
+"توقفت."
+
+#: courses/templates/home.html
+msgid "Say something"
+msgstr "قل شيئًا"
+
+#: courses/templates/home.html students/templates/students/course/detail.html
+msgid "Done"
+msgstr "تمّ"
+
+#: courses/templates/home.html
+msgid "Check"
+msgstr "اختبر نفسك"
+
+#: courses/templates/home.html
+msgid ""
+"Take the quiz at the end of a module. Explanations follow once you pass."
+msgstr "أجب عن الاختبار في نهاية الوحدة. تظهر الشروح بعد أن تنجح."
+
+#: courses/templates/home.html quizzes/templates/quizzes/result.html
+msgid "You passed"
+msgstr "لقد نجحت"
+
+#: courses/templates/home.html
+msgid "3 of 3 right"
+msgstr "3 من 3 صحيحة"
+
+#: courses/templates/home.html
+msgid "Ask"
+msgstr "اسأل"
+
+#: courses/templates/home.html
+msgid "Every course has a live chat with your class and the instructor."
+msgstr "لكل دورة محادثة مباشرة مع صفّك والمدرّس."
+
+#: courses/templates/home.html
+msgid "Why does it print an empty name?"
+msgstr "لماذا يطبع اسمًا فارغًا؟"
+
+#: courses/templates/home.html
+msgid "You pressed Enter too soon. I did that too!"
+msgstr "ضغطت Enter قبل الأوان. حدث لي ذلك أيضًا!"
+
+#: courses/templates/home.html
+msgid "Finish"
+msgstr "أكمل"
+
+#: courses/templates/home.html
+msgid ""
+"Your certificate has its own link, so a school or employer can check it."
+msgstr "لشهادتك رابط خاص بها، فتستطيع مدرسة أو جهة عمل التحقق منها."
+
+#: courses/templates/home.html
+msgid "Certificate of completion"
+msgstr "شهادة إتمام"
+
+#: courses/templates/home.html
+msgid "Pick a subject"
+msgstr "اختر موضوعًا"
+
+#: courses/templates/home.html
+msgid "course"
+msgid_plural "courses"
+msgstr[0] "دورة"
+msgstr[1] "دورة"
+msgstr[2] "دورتان"
+msgstr[3] "دورات"
+msgstr[4] "دورة"
+msgstr[5] "دورة"
+
+#: courses/templates/home.html
+msgid "Teach what you know"
+msgstr "علّم ما تعرفه"
+
+#: courses/templates/home.html
+msgid ""
+"Write lessons, add pictures, videos and files, and drag them into order. "
+"Quizzes grade themselves. A course stays private until you publish it."
+msgstr ""
+"اكتب الدروس، وأضف الصور والفيديوهات والملفات، واسحبها لترتيبها. تُصحَّح "
+"الاختبارات تلقائيًا. وتبقى الدورة خاصة حتى تنشرها."
+
+#: courses/templates/home.html
+msgid "Your courses"
+msgstr "دوراتك"
+
+#: courses/templates/home.html
+msgid "Run your own site"
+msgstr "شغّل موقعك الخاص"
+
+#: courses/templates/includes/move.html
+#, python-format
+msgid "Move %(name)s up"
+msgstr "نقل %(name)s إلى أعلى"
+
+#: courses/templates/includes/move.html
+#, python-format
+msgid "Move %(name)s down"
+msgstr "نقل %(name)s إلى أسفل"
+
+#: courses/templates/includes/pages.html
+msgid "Pages"
+msgstr "الصفحات"
+
+#: courses/templates/includes/pages.html
+msgid "Previous"
+msgstr "السابق"
+
+#: courses/templates/includes/pages.html
+#, python-format
+msgid "Page %(number)s of %(total)s"
+msgstr "الصفحة %(number)s من %(total)s"
+
+#: courses/templates/includes/pages.html
+msgid "Next"
+msgstr "التالي"
+
+#: courses/templates/registration/logged_out.html
+msgid "Signed out"
+msgstr "تم تسجيل الخروج"
+
+#: courses/templates/registration/logged_out.html
+msgid "You are signed out"
+msgstr "سجّلت خروجك"
+
+#: courses/templates/registration/logged_out.html
+msgid "Your place in every course is kept for next time."
+msgstr "مكانك في كل دورة محفوظ للمرة القادمة."
+
+#: courses/templates/registration/logged_out.html
+msgid "Sign in again"
+msgstr "تسجيل الدخول مجددًا"
+
+#: courses/templates/registration/login.html
+msgid "Carry on where you left off."
+msgstr "تابع من حيث توقفت."
+
+#: courses/templates/registration/login.html
+#: courses/templates/registration/password_reset_form.html
+msgid "Forgot your password?"
+msgstr "نسيت كلمة المرور؟"
+
+#: courses/templates/registration/login.html
+msgid "New here?"
+msgstr "جديد هنا؟"
+
+#: courses/templates/registration/password_change_form.html
+msgid "Back to your account"
+msgstr "العودة إلى حسابك"
+
+#: courses/templates/registration/password_reset_complete.html
+msgid "Your new password works"
+msgstr "كلمة المرور الجديدة جاهزة"
+
+#: courses/templates/registration/password_reset_confirm.html
+msgid "Choose a new password"
+msgstr "اختر كلمة مرور جديدة"
+
+#: courses/templates/registration/password_reset_confirm.html
+msgid "Save password"
+msgstr "حفظ كلمة المرور"
+
+#: courses/templates/registration/password_reset_confirm.html
+msgid "This link no longer works"
+msgstr "لم يعد هذا الرابط يعمل"
+
+#: courses/templates/registration/password_reset_confirm.html
+msgid "It was used already, or it is too old."
+msgstr "استُخدم من قبل، أو مضى عليه وقت طويل."
+
+#: courses/templates/registration/password_reset_confirm.html
+msgid "Send a new link"
+msgstr "إرسال رابط جديد"
+
+#: courses/templates/registration/password_reset_done.html
+msgid "Look in your inbox"
+msgstr "تفقّد بريدك"
+
+#: courses/templates/registration/password_reset_done.html
+msgid ""
+"If an account uses that address, a link is on its way. It works once, for "
+"three days."
+msgstr ""
+"إن كان هناك حساب يستخدم هذا العنوان، فالرابط في الطريق. يعمل مرة واحدة، "
+"ولمدة ثلاثة أيام."
+
+#: courses/templates/registration/password_reset_done.html
+msgid ""
+"Nothing there? Check the spam folder. If your account has no e-mail address, "
+"ask the people who run this site."
+msgstr ""
+"لم يصل شيء؟ تفقّد مجلد الرسائل غير المرغوبة. إن لم يكن في حسابك بريد "
+"إلكتروني، فاسأل القائمين على هذا الموقع."
+
+#: courses/templates/registration/password_reset_email.html
+#, python-format
+msgid ""
+"Hello %(name)s,\n"
+"\n"
+"someone asked for a new password for your account. If it was you, open this "
+"link:"
+msgstr ""
+"مرحبًا %(name)s،\n"
+"\n"
+"طلب أحدهم كلمة مرور جديدة لحسابك. إن كنت أنت، فافتح هذا الرابط:"
+
+#: courses/templates/registration/password_reset_email.html
+msgid "If it was not you, ignore this message. Your password stays the same."
+msgstr "إن لم تكن أنت، فتجاهل هذه الرسالة. تبقى كلمة المرور كما هي."
+
+#: courses/templates/registration/password_reset_form.html
+msgid ""
+"Enter the e-mail address of your account. We send you a link to choose a new "
+"password."
+msgstr ""
+"أدخل عنوان البريد الإلكتروني لحسابك. سنرسل لك رابطًا لاختيار كلمة مرور جديدة."
+
+#: courses/templates/registration/password_reset_form.html
+msgid "Send the link"
+msgstr "إرسال الرابط"
+
+#: courses/templates/registration/password_reset_form.html
+msgid "Back to sign in"
+msgstr "العودة إلى تسجيل الدخول"
+
+#: courses/templates/registration/password_reset_subject.txt
+#, python-format
+msgid "Choose a new password for %(site_name)s"
+msgstr "اختر كلمة مرور جديدة في %(site_name)s"
+
+#: courses/validators.py
+#, python-format
+msgid "This file is too large. The limit is %(limit)s."
+msgstr "هذا الملف كبير جدًا. الحد الأقصى %(limit)s."
+
+#: courses/validators.py
+#, python-format
+msgid "This file type is not allowed. Allowed types: %(types)s."
+msgstr "نوع الملف غير مسموح. الأنواع المسموحة: %(types)s."
+
+#: courses/validators.py
+msgid "Upload a valid JPEG, PNG, GIF or WebP image."
+msgstr "ارفع صورة صالحة بصيغة JPEG أو PNG أو GIF أو WebP."
+
+#: courses/validators.py
+#, python-format
+msgid "“%(slug)s” is used by the site itself. Choose another one."
+msgstr "«%(slug)s» يستخدمه الموقع نفسه. اختر غيره."
+
+#: courses/views.py
+msgid "Course details saved."
+msgstr "حُفظت تفاصيل الدورة."
+
+#: courses/views.py
+msgid "Course deleted."
+msgstr "حُذفت الدورة."
+
+#: courses/views.py
+msgid "Add at least one lesson before you publish."
+msgstr "أضف درسًا واحدًا على الأقل قبل النشر."
+
+#: courses/views.py
+msgid "Published. Students can find the course now."
+msgstr "نُشرت الدورة. يستطيع الطلاب العثور عليها الآن."
+
+#: courses/views.py
+msgid "Back to draft. Only students who already joined can open it."
+msgstr "عادت الدورة مسودة. لا يفتحها إلا الطلاب الملتحقون بها."
+
+#: courses/views.py
+msgid "Modules saved."
+msgstr "حُفظت الوحدات."
+
+#: courses/views.py
+msgid "Lesson saved."
+msgstr "حُفظ الدرس."
+
+#: courses/views.py
+msgid "Lesson deleted."
+msgstr "حُذف الدرس."
+
+#: quizzes/forms.py
+msgid "Give at least two answers to choose from."
+msgstr "أعطِ إجابتين على الأقل للاختيار بينهما."
+
+#: quizzes/forms.py
+msgid "Mark at least one answer as right."
+msgstr "حدّد إجابة صحيحة واحدة على الأقل."
+
+#: quizzes/forms.py
+msgid "Choose every right answer."
+msgstr "اختر كل الإجابات الصحيحة."
+
+#: quizzes/forms.py
+msgid "Answer this question."
+msgstr "أجب عن هذا السؤال."
+
+#: quizzes/models.py
+msgid "Introduction"
+msgstr "مقدمة"
+
+#: quizzes/models.py
+msgid "Pass mark (%)"
+msgstr "علامة النجاح (%)"
+
+#: quizzes/models.py
+msgid "Number of attempts"
+msgstr "عدد المحاولات"
+
+#: quizzes/models.py
+msgid "Leave empty to let students try as often as they like."
+msgstr "اتركه فارغًا ليحاول الطلاب كما يشاؤون."
+
+#: quizzes/models.py quizzes/templates/quizzes/question_form.html
+msgid "Question"
+msgstr "السؤال"
+
+#: quizzes/models.py
+msgid "Explanation"
+msgstr "الشرح"
+
+#: quizzes/models.py
+msgid "Shown together with the right answer."
+msgstr "يظهر مع الإجابة الصحيحة."
+
+#: quizzes/models.py
+msgid "Answer"
+msgstr "الإجابة"
+
+#: quizzes/models.py
+msgid "This answer is right"
+msgstr "هذه الإجابة صحيحة"
+
+#: quizzes/templates/quizzes/question_form.html
+msgid "Edit question"
+msgstr "تعديل السؤال"
+
+#: quizzes/templates/quizzes/question_form.html
+msgid "New question"
+msgstr "سؤال جديد"
+
+#: quizzes/templates/quizzes/question_form.html
+msgid "Answers"
+msgstr "الإجابات"
+
+#: quizzes/templates/quizzes/question_form.html
+msgid ""
+"Mark every right answer. With more than one, students are asked to choose "
+"several. Leave spare rows empty."
+msgstr ""
+"حدّد كل الإجابات الصحيحة. إن كانت أكثر من واحدة، يُطلب من الطلاب اختيار عدة "
+"إجابات. اترك الصفوف الزائدة فارغة."
+
+#: quizzes/templates/quizzes/question_form.html
+#, python-format
+msgid "Answer %(number)s"
+msgstr "الإجابة %(number)s"
+
+#: quizzes/templates/quizzes/question_form.html
+#: quizzes/templates/quizzes/result.html
+msgid "Right"
+msgstr "صحيحة"
+
+#: quizzes/templates/quizzes/question_form.html
+msgid "Save question"
+msgstr "حفظ السؤال"
+
+#: quizzes/templates/quizzes/question_form.html
+msgid "Save and add another"
+msgstr "حفظ وإضافة آخر"
+
+#: quizzes/templates/quizzes/quiz_form.html
+msgid "New quiz"
+msgstr "اختبار جديد"
+
+#: quizzes/templates/quizzes/quiz_form.html
+msgid "Questions"
+msgstr "الأسئلة"
+
+#: quizzes/templates/quizzes/quiz_form.html
+msgid "Preview"
+msgstr "معاينة"
+
+#: quizzes/templates/quizzes/quiz_form.html
+msgid "Delete this question and the answers students gave to it?"
+msgstr "هل تريد حذف هذا السؤال وإجابات الطلاب عنه؟"
+
+#: quizzes/templates/quizzes/quiz_form.html
+msgid "Students see this quiz once it has a question."
+msgstr "يرى الطلاب هذا الاختبار حالما يحتوي على سؤال."
+
+#: quizzes/templates/quizzes/quiz_form.html
+msgid "Add a question"
+msgstr "إضافة سؤال"
+
+#: quizzes/templates/quizzes/quiz_form.html
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: quizzes/templates/quizzes/quiz_form.html
+msgid "Save quiz"
+msgstr "حفظ الاختبار"
+
+#: quizzes/templates/quizzes/quiz_form.html
+msgid "Save and add questions"
+msgstr "حفظ وإضافة الأسئلة"
+
+#: quizzes/templates/quizzes/quiz_form.html
+msgid "Delete this quiz and all its results?"
+msgstr "هل تريد حذف هذا الاختبار وكل نتائجه؟"
+
+#: quizzes/templates/quizzes/quiz_form.html
+msgid "Delete this quiz"
+msgstr "حذف هذا الاختبار"
+
+#: quizzes/templates/quizzes/result.html
+#, python-format
+msgid "Result: %(title)s"
+msgstr "النتيجة: %(title)s"
+
+#: quizzes/templates/quizzes/result.html quizzes/templates/quizzes/results.html
+msgid "Not yet"
+msgstr "ليس بعد"
+
+#: quizzes/templates/quizzes/result.html
+#, python-format
+msgid "%(score)s of %(total)s right. You need %(mark)s%% to pass."
+msgstr "%(score)s من %(total)s صحيحة. تحتاج إلى %(mark)s%% للنجاح."
+
+#: quizzes/templates/quizzes/result.html
+msgid "Back to the module"
+msgstr "العودة إلى الوحدة"
+
+#: quizzes/templates/quizzes/result.html
+msgid "Try again"
+msgstr "حاول مجددًا"
+
+#: quizzes/templates/quizzes/result.html
+msgid "Read the lessons again"
+msgstr "قراءة الدروس مجددًا"
+
+#: quizzes/templates/quizzes/result.html quizzes/templates/quizzes/take.html
+msgid ""
+"You have used all your attempts. Ask the instructor if you want to try again."
+msgstr "استنفدت كل محاولاتك. اسأل المدرّس إن أردت المحاولة مجددًا."
+
+#: quizzes/templates/quizzes/result.html
+msgid "The right answers appear once you pass."
+msgstr "تظهر الإجابات الصحيحة بعد أن تنجح."
+
+#: quizzes/templates/quizzes/result.html
+msgid "Not right"
+msgstr "غير صحيحة"
+
+#: quizzes/templates/quizzes/result.html
+msgid "your answer"
+msgstr "إجابتك"
+
+#: quizzes/templates/quizzes/result.html
+msgid "right answer"
+msgstr "الإجابة الصحيحة"
+
+#: quizzes/templates/quizzes/results.html
+#, python-format
+msgid "Results: %(title)s"
+msgstr "النتائج: %(title)s"
+
+#: quizzes/templates/quizzes/results.html
+#, python-format
+msgid "%(total)s student tried, %(passed)s passed."
+msgid_plural "%(total)s students tried, %(passed)s passed."
+msgstr[0] "لم يحاول أي طالب."
+msgstr[1] "حاول طالب واحد، ونجح %(passed)s."
+msgstr[2] "حاول طالبان، ونجح %(passed)s."
+msgstr[3] "حاول %(total)s طلاب، ونجح %(passed)s."
+msgstr[4] "حاول %(total)s طالبًا، ونجح %(passed)s."
+msgstr[5] "حاول %(total)s طالب، ونجح %(passed)s."
+
+#: quizzes/templates/quizzes/results.html
+msgid "Best score"
+msgstr "أفضل نتيجة"
+
+#: quizzes/templates/quizzes/results.html
+msgid "Attempts"
+msgstr "المحاولات"
+
+#: quizzes/templates/quizzes/results.html
+msgid "Last attempt"
+msgstr "آخر محاولة"
+
+#: quizzes/templates/quizzes/results.html
+msgid "Result"
+msgstr "النتيجة"
+
+#: quizzes/templates/quizzes/results.html
+#: students/templates/students/course/detail.html
+msgid "Passed"
+msgstr "ناجح"
+
+#: quizzes/templates/quizzes/results.html
+#, python-format
+msgid "Delete all attempts by %(name)s?"
+msgstr "هل تريد حذف كل محاولات %(name)s؟"
+
+#: quizzes/templates/quizzes/results.html
+msgid "Reset attempts"
+msgstr "إعادة ضبط المحاولات"
+
+#: quizzes/templates/quizzes/results.html
+msgid "No answers yet"
+msgstr "لا إجابات بعد"
+
+#: quizzes/templates/quizzes/results.html
+msgid "Results appear here as soon as a student hands in the quiz."
+msgstr "تظهر النتائج هنا فور أن يسلّم طالب الاختبار."
+
+#: quizzes/templates/quizzes/take.html
+#, python-format
+msgid "%(mark)s%% to pass"
+msgstr "%(mark)s%% للنجاح"
+
+#: quizzes/templates/quizzes/take.html
+#, python-format
+msgid "%(left)s attempt left"
+msgid_plural "%(left)s attempts left"
+msgstr[0] "لا محاولات متبقية"
+msgstr[1] "محاولة واحدة متبقية"
+msgstr[2] "محاولتان متبقيتان"
+msgstr[3] "%(left)s محاولات متبقية"
+msgstr[4] "%(left)s محاولة متبقية"
+msgstr[5] "%(left)s محاولة متبقية"
+
+#: quizzes/templates/quizzes/take.html
+msgid "Earlier attempts:"
+msgstr "محاولات سابقة:"
+
+#: quizzes/templates/quizzes/take.html
+msgid "Some questions still need an answer."
+msgstr "ما زالت بعض الأسئلة تحتاج إلى إجابة."
+
+#: quizzes/templates/quizzes/take.html
+msgid "Hand in answers"
+msgstr "تسليم الإجابات"
+
+#: quizzes/templates/quizzes/take.html
+msgid "This is a preview. Only enrolled students can hand in answers."
+msgstr "هذه معاينة. لا يسلّم الإجابات إلا الطلاب الملتحقون."
+
+#: quizzes/views.py
+msgid "Only enrolled students can hand in answers."
+msgstr "لا يسلّم الإجابات إلا الطلاب الملتحقون."
+
+#: quizzes/views.py
+msgid "You have no attempts left."
+msgstr "لم تبقَ لديك محاولات."
+
+#: quizzes/views.py
+msgid "Quiz saved."
+msgstr "حُفظ الاختبار."
+
+#: quizzes/views.py
+msgid "Quiz deleted."
+msgstr "حُذف الاختبار."
+
+#: quizzes/views.py
+msgid "Question saved."
+msgstr "حُفظ السؤال."
+
+#: quizzes/views.py
+msgid "Question deleted."
+msgstr "حُذف السؤال."
+
+#: quizzes/views.py
+msgid "The student can start this quiz again."
+msgstr "يستطيع الطالب بدء هذا الاختبار من جديد."
+
+#: students/templates/students/certificate.html
+#, python-format
+msgid "Certificate of %(name)s"
+msgstr "شهادة %(name)s"
+
+#: students/templates/students/certificate.html
+msgid "This certifies that"
+msgstr "تشهد هذه الوثيقة بأن"
+
+#: students/templates/students/certificate.html
+msgid "completed the course"
+msgstr "أكمل الدورة"
+
+#: students/templates/students/certificate.html
+msgid "Instructor"
+msgstr "المدرّس"
+
+#: students/templates/students/certificate.html
+msgid "Date"
+msgstr "التاريخ"
+
+#: students/templates/students/certificate.html
+msgid "Issued by"
+msgstr "صادرة عن"
+
+#: students/templates/students/certificate.html
+msgid "Check this certificate at"
+msgstr "تحقّق من هذه الشهادة على"
+
+#: students/templates/students/certificate.html
+msgid "Print or save as PDF"
+msgstr "طباعة أو حفظ بصيغة PDF"
+
+#: students/templates/students/course/detail.html
+#: students/templates/students/course/list.html
+msgid "Finished"
+msgstr "مكتملة"
+
+#: students/templates/students/course/detail.html
+msgid "Your certificate"
+msgstr "شهادتك"
+
+#: students/templates/students/course/detail.html
+msgid "About this course"
+msgstr "عن هذه الدورة"
+
+#: students/templates/students/course/detail.html
+msgid "Not done yet"
+msgstr "لم يتمّ بعد"
+
+#: students/templates/students/course/detail.html
+msgid "Mark as done"
+msgstr "وضع علامة «تمّ»"
+
+#: students/templates/students/course/detail.html
+msgid "This module has no lessons yet. Check back soon."
+msgstr "لا دروس في هذه الوحدة بعد. عُد قريبًا."
+
+#: students/templates/students/course/detail.html
+#, python-format
+msgid "Quiz, %(mark)s%% to pass"
+msgstr "اختبار، %(mark)s%% للنجاح"
+
+#: students/templates/students/course/detail.html
+msgid "Open"
+msgstr "فتح"
+
+#: students/templates/students/course/detail.html
+msgid "Take the quiz"
+msgstr "بدء الاختبار"
+
+#: students/templates/students/course/detail.html
+msgid "Between modules"
+msgstr "بين الوحدات"
+
+#: students/templates/students/course/detail.html
+msgid "Finish module and continue"
+msgstr "إنهاء الوحدة والمتابعة"
+
+#: students/templates/students/course/detail.html
+msgid "Finish module"
+msgstr "إنهاء الوحدة"
+
+#: students/templates/students/course/list.html
+msgid "Keep going"
+msgstr "تابع التعلّم"
+
+#: students/templates/students/course/list.html
+#, python-format
+msgid "You stopped at <strong>%(module)s</strong>."
+msgstr "توقفت عند <strong>%(module)s</strong>."
+
+#: students/templates/students/course/list.html
+msgid "Continue"
+msgstr "متابعة"
+
+#: students/templates/students/course/list.html
+msgid "Start"
+msgstr "ابدأ"
+
+#: students/templates/students/course/list.html
+msgid "Your shelf is empty"
+msgstr "رفّك فارغ"
+
+#: students/templates/students/course/list.html
+msgid "Enrol in a course and it stays here, ready to open again."
+msgstr "التحق بدورة فتبقى هنا، جاهزة لتفتحها مجددًا."
+
+#: students/templates/students/course/list.html
+msgid "Other certificates"
+msgstr "شهادات أخرى"
+
+#: students/templates/students/progress.html
+msgid "Progress in this course"
+msgstr "التقدّم في هذه الدورة"
+
+#: students/templates/students/progress.html
+#, python-format
+msgid "%(done)s of %(total)s done"
+msgstr "أُنجز %(done)s من %(total)s"
+
+#: students/templates/students/student/registration.html
+msgid "It is free, and takes a minute."
+msgstr "مجاني، ولا يستغرق سوى دقيقة."
+
+#: students/templates/students/student/registration.html
+msgid "Create account"
+msgstr "إنشاء الحساب"
+
+#: students/templates/students/student/registration.html
+msgid "Already have an account?"
+msgstr "لديك حساب بالفعل؟"
+
+#: students/views.py
+msgid "You are enrolled. Enjoy the course!"
+msgstr "لقد التحقت بالدورة. استمتع بها!"
+
+#: students/views.py
+msgid "You left the course. Your progress is kept if you enrol again."
+msgstr "غادرت الدورة. يُحفظ تقدّمك إن التحقت بها مجددًا."
+
+#: students/views.py
+msgid "You finished the course. Congratulations!"
+msgstr "لقد أكملت الدورة. تهانينا!"

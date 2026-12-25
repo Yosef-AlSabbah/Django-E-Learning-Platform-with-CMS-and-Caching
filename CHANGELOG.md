@@ -6,6 +6,7 @@ Changes that people who use or run the platform will notice. The format follows 
 
 ### Added
 
+- The site in Arabic, right to left. Visitors get their browser's language and can switch in the footer.
 - A fuller home page with a question to try, the way through a course, and the subjects.
 - **My learning** starts with the course and module you opened last.
 - Password reset by e-mail, password change and an account page.

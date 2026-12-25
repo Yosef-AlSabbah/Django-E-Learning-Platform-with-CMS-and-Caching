@@ -26,13 +26,13 @@
         <ul class="review-choices">
           {% for choice in answer.question.choices.all %}
             {% if choice.pk in answer.picked or show_answers and choice.is_correct %}
-              <li>{{ choice.text }}
+              <li><bdi>{{ choice.text }}</bdi>
                 <span class="soft">({% if choice.pk in answer.picked %}{% translate "your answer" %}{% endif %}{% if show_answers and choice.is_correct %}{% if choice.pk in answer.picked %}, {% endif %}{% translate "right answer" %}{% endif %})</span>
               </li>
             {% endif %}
           {% endfor %}
         </ul>
-        {% if show_answers and answer.question.explanation %}<p>{{ answer.question.explanation }}</p>{% endif %}
+        {% if show_answers and answer.question.explanation %}<p dir="auto">{{ answer.question.explanation }}</p>{% endif %}
       </li>
     {% endfor %}
   </ol>
