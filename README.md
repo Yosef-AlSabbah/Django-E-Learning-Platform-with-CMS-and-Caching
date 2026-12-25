@@ -217,9 +217,9 @@ flowchart LR
     B([Browser]) -->|pages and chat| D
     A([Apps and scripts]) -->|REST API| D
     D[Daphne] --> P["Django apps<br>courses, students, quizzes<br>chat, community, accounts"]
+    P -.->|for several processes| R[("Redis")]
     P --> DB[("SQLite or PostgreSQL")]
     P --> F["Uploaded files"]
-    P -.->|for several processes| R[("Redis")]
 ```
 
 | Folder | Responsible for |
