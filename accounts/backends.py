@@ -2,6 +2,7 @@
 
 import hashlib
 
+from django.conf import settings
 from django.contrib.auth.backends import ModelBackend
 from django.contrib.auth.signals import user_logged_in, user_login_failed
 from django.core.cache import cache
@@ -12,9 +13,19 @@ MAX_FAILURES = 10
 WINDOW = 10 * 60
 
 
+def client_address(request):
+    """The visitor's address. Behind a proxy, the one the proxy added last:
+    anything before it was written by the visitor."""
+    if settings.BEHIND_PROXY:
+        forwarded = request.META.get('HTTP_X_FORWARDED_FOR', '').rpartition(',')[2].strip()
+        if forwarded:
+            return forwarded
+    return request.META.get('REMOTE_ADDR', '')
+
+
 def _key(request, username):
     # Counted per address and name, so nobody can lock out someone else.
-    who = f'{request.META.get("REMOTE_ADDR", "")}|{str(username).casefold()}'
+    who = f'{client_address(request)}|{str(username).casefold()}'
     return f'login-failures:{hashlib.sha256(who.encode()).hexdigest()}'
 
 

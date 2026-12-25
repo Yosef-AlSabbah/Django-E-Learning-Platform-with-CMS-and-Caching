@@ -843,7 +843,6 @@ fieldset { min-inline-size: 0; }
 /* Motion. Everything above is complete without it. */
 
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
   /* Only covers move. The rest of the page must take clicks at once. */
   :root { view-transition-name: none; }
   ::view-transition { pointer-events: none; }

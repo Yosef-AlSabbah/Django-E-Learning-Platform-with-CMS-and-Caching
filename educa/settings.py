@@ -34,11 +34,27 @@ if not DEBUG and not TESTING and SECRET_KEY in ('', PUBLIC_SECRET_KEY):
 ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=[])
 CSRF_TRUSTED_ORIGINS = env.list('CSRF_TRUSTED_ORIGINS', default=[])
 
+# What pages may load. Scripts only come from this site, so text that slipped
+# past the cleaning of lessons still could not run.
+CONTENT_SECURITY_POLICY = {
+    'default-src': "'self'",
+    'script-src': "'self' 'inline-speculation-rules'",
+    'style-src': "'self' 'unsafe-inline'",
+    'img-src': "'self' data: https: http:",
+    'media-src': "'self' https: http:",
+    'frame-src': 'https://www.youtube-nocookie.com https://player.vimeo.com',
+    'object-src': "'none'",
+    'base-uri': "'none'",
+    'form-action': "'self'",
+    'frame-ancestors': "'none'",
+}
+
 # Set HTTPS=True once the site is served over HTTPS.
 HTTPS = env.bool('HTTPS', default=False)
 SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = SECURE_SSL_REDIRECT = HTTPS
 SECURE_HSTS_SECONDS = env.int('HSTS_SECONDS', default=0)
-if env.bool('BEHIND_PROXY', default=False):
+BEHIND_PROXY = env.bool('BEHIND_PROXY', default=False)
+if BEHIND_PROXY:
     # Only behind a proxy that always sets this header itself.
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
@@ -69,6 +85,7 @@ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'educa.middleware.CompressPagesMiddleware',
+    'educa.middleware.ContentSecurityPolicyMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',

@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.14"
       - run: pip install ruff==0.17.8
       - run: ruff check .
       - run: ruff format --check .
@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.14"
       - run: sudo apt-get update -q && sudo apt-get install -yq gettext
       - run: pip install -r requirements.txt
       - name: Compiled files match their sources
@@ -48,11 +48,11 @@ jobs:
         python-version: ["3.12", "3.13", "3.14"]
         database: [sqlite]
         include:
-          - python-version: "3.13"
+          - python-version: "3.14"
             database: postgres
     services:
       postgres:
-        image: postgres:17-alpine
+        image: postgres:18-alpine
         env:
           POSTGRES_PASSWORD: postgres
         ports: ["5432:5432"]
