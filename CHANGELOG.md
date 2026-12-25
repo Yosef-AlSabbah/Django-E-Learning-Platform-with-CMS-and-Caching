@@ -6,6 +6,11 @@ Changes that people who use or run the platform will notice. The format follows 
 
 ### Added
 
+- Password reset by e-mail, password change and an account page.
+- Names and e-mail addresses at sign-up.
+- An "Instructors" group with the right permissions, and an optional button to become an instructor.
+- API: tokens, joined courses, progress, marking lessons as done, file downloads and documentation at `/api/docs/`.
+- Ten wrong passwords in ten minutes pause sign-in for that name and address, on the site, the admin and the API.
 - Ratings and reviews, and courses ordered by rating.
 - Announcements for a class, shown on the students' start page.
 - A page for each course with its students, their progress and its rating. Instructors can remove a student.

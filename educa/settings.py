@@ -58,7 +58,11 @@ INSTALLED_APPS = [
     'chat.apps.ChatConfig',
     'quizzes.apps.QuizzesConfig',
     'community.apps.CommunityConfig',
+    'accounts.apps.AccountsConfig',
     'rest_framework',
+    'rest_framework.authtoken',
+    'drf_spectacular',
+    'drf_spectacular_sidecar',
 ]
 
 MIDDLEWARE = [
@@ -130,11 +134,19 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
+AUTHENTICATION_BACKENDS = ['accounts.backends.LimitedModelBackend']
+# Off: administrators choose instructors by adding them to the Instructors group.
+INSTRUCTOR_SELF_SIGNUP = env.bool('INSTRUCTOR_SELF_SIGNUP', default=False)
 LOGIN_REDIRECT_URL = reverse_lazy('student_course_list')
 
 if TESTING:
     # Cheap password hashes keep the tests fast.
     PASSWORD_HASHERS = ['django.contrib.auth.hashers.MD5PasswordHasher']
+
+# E-mail, for password resets. Printed on the console unless EMAIL_URL is set.
+
+vars().update(env.email_url('EMAIL_URL', default='consolemail://'))
+DEFAULT_FROM_EMAIL = env.str('DEFAULT_FROM_EMAIL', default='webmaster@localhost')
 
 # Language and time
 
@@ -164,9 +176,25 @@ MAX_FILE_UPLOAD_SIZE = env.int('MAX_FILE_UPLOAD_MB', default=50) * 1024 * 1024
 # API
 
 REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
+        'rest_framework.authentication.BasicAuthentication',
+    ],
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.DjangoModelPermissionsOrAnonReadOnly',
     ],
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': f'{SITE_NAME} API',
+    'DESCRIPTION': 'Browse courses, enrol, read lessons and keep track of progress.',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+    # The documentation page works offline, without a CDN.
+    'SWAGGER_UI_DIST': 'SIDECAR',
+    'SWAGGER_UI_FAVICON_HREF': 'SIDECAR',
 }
 
 # Development tools from requirements-dev.txt.

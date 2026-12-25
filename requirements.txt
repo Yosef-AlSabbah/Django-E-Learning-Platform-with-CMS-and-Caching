@@ -1,9 +1,11 @@
-channels==4.3.2
 channels-redis==4.3.0
+channels==4.3.2
 daphne==4.2.3
-Django==5.2.20
 django-environ==0.14.0
+Django==5.2.20
 djangorestframework==3.18.3
+drf-spectacular-sidecar==2026.10.1
+drf-spectacular==0.30.0
 Markdown==3.11.4
 nh3==0.3.8
 pillow==13.0.0

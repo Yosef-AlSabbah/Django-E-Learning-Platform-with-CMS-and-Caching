@@ -8,8 +8,8 @@
   {% csrf_token %}
   {% include "includes/fields.html" %}
   <input type="hidden" name="next" value="{{ next }}">
+  <p><a href="{% url 'password_reset' %}">{% translate "Forgot your password?" %}</a></p>
   <button class="button" type="submit">{% translate "Sign in" %}</button>
 </form>
 <p>{% translate "New here?" %} <a href="{% url 'student_registration' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "Create an account" %}</a></p>
-{% block entry_extra %}{% endblock %}
 {% endblock %}

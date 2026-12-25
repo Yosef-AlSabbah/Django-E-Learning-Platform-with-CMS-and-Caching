@@ -19,18 +19,20 @@ def main():
     args = parser.parse_args()
     password = os.environ.get('EDUCA_PASSWORD') or getpass.getpass()
 
+    def call(method, url, **kwargs):
+        response = requests.request(method, url, timeout=10, **kwargs)
+        response.raise_for_status()
+        return response.json()
+
+    login = {'username': args.username, 'password': password}
+    token = call('post', f'{args.base_url}auth/token/', json=login)['token']
+    headers = {'Authorization': f'Token {token}'}
+
     url = f'{args.base_url}courses/'
     while url:
-        response = requests.get(url, timeout=10)
-        response.raise_for_status()
-        page = response.json()
+        page = call('get', url)
         for course in page['results']:
-            enrolment = requests.post(
-                f'{args.base_url}courses/{course["id"]}/enroll/',
-                auth=(args.username, password),
-                timeout=10,
-            )
-            enrolment.raise_for_status()
+            call('post', f'{args.base_url}courses/{course["id"]}/enroll/', headers=headers)
             print(f'Enrolled in {course["title"]}')
         url = page['next']
 
