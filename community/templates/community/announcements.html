@@ -15,8 +15,8 @@
   {% for item in page_obj %}
     <article class="announcement" id="announcement-{{ item.id }}">
       <h2>{{ item.title }}</h2>
-      <p class="soft"><time datetime="{{ item.created|date:'c' }}">{{ item.created|date:"DATETIME_FORMAT" }}</time></p>
-      <div class="prose">{{ item.body|markdown }}</div>
+      <p class="soft"><time datetime="{{ item.created|date:'c' }}">{{ item.created|date }}, {{ item.created|time }}</time></p>
+      <div class="prose" dir="auto">{{ item.body|markdown }}</div>
       {% if teaches %}
         <div class="row">
           <a href="{% url 'community:announcement_edit' item.id %}">{% translate "Edit" %}<span class="visually-hidden"> {{ item.title }}</span></a>

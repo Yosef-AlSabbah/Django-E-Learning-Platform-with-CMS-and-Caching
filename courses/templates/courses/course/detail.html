@@ -33,7 +33,7 @@
         <span>{% blocktranslate count total=modules|length %}{{ total }} module{% plural %}{{ total }} modules{% endblocktranslate %}</span>
       </p>
     </div>
-    <div class="prose">{{ course.overview|markdown }}</div>
+    <div class="prose" dir="auto">{{ course.overview|markdown }}</div>
     <section class="stack">
       <h2>{% translate "What you will cover" %}</h2>
       {% if modules %}

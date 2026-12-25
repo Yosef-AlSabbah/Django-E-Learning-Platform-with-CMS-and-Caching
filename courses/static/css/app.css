@@ -325,6 +325,10 @@ code, pre { font-family: var(--mono); font-size: 0.94em; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; padding-block: 1.5rem; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 .site-footer a { color: inherit; }
+.languages { display: flex; gap: 0.25rem 1rem; }
+/* The system font: one word is not worth a font download on English pages. */
+[dir="ltr"] .languages [lang="ar"] { font-family: system-ui, sans-serif; }
+.languages [aria-current] { color: var(--ink); font-weight: 700; text-decoration: none; }
 
 /* Buttons */
 
@@ -486,6 +490,14 @@ code, pre { font-family: var(--mono); font-size: 0.94em; }
 /* Home */
 
 .hero { display: grid; gap: 3rem; align-items: center; padding-block: 1rem 4rem; }
+/* Arabic letters join, so they are never spaced, and marks need room. */
+[dir="rtl"] body :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.4; }
+
+/* What people wrote reads in its own direction, on the page's side. */
+input, textarea, .bubble, .lead, .syllabus p, .reviews p:not(.meta), .review h2 { unicode-bidi: plaintext; text-align: left; }
+[dir="rtl"] :is(input, textarea, .bubble, .lead, .syllabus p, .reviews p:not(.meta), .review h2) { text-align: right; }
+.soft .when { margin-inline-start: 0.6rem; }
+
 .hero h1 { font-size: clamp(2.5rem, 1.3rem + 4.4vw, 5rem); font-weight: 800; line-height: 1.04; letter-spacing: -0.03em; }
 .hero .lead { font-size: 1.25rem; margin-block: 1.6rem 1.9rem; }
 .hero mark { background: linear-gradient(transparent 58%, var(--marker) 58% 92%, transparent 92%); color: inherit; }
@@ -824,6 +836,7 @@ fieldset { min-inline-size: 0; }
 .resume { display: grid; grid-template-columns: clamp(7.75rem, 32vw, 13rem) minmax(0, 1fr); gap: clamp(1.1rem, 4vw, 3rem); align-items: center; padding: clamp(1rem, 3vw, 2rem); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .resume h3 { font-size: clamp(1.35rem, 1rem + 2vw, 2.25rem); }
 .resume p { margin-block-start: 0.5rem; }
+.resume strong { unicode-bidi: isolate; }
 .resume .progress { max-inline-size: 26rem; margin-block: 1rem 1.4rem; }
 .resume + .shelf { margin-block-start: 2.5rem; }
 

@@ -1,4 +1,4 @@
-{% load course i18n static %}{% get_current_language as LANGUAGE_CODE %}{% get_current_language_bidi as LANGUAGE_BIDI %}<!DOCTYPE html>
+{% load course i18n static %}{% get_available_languages as LANGUAGES %}{% get_current_language as LANGUAGE_CODE %}{% get_current_language_bidi as LANGUAGE_BIDI %}<!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
 <head>
   <meta charset="utf-8">
@@ -81,6 +81,14 @@
       <a href="{% url 'course_list' %}">{% translate "Courses" %}</a>
       <a href="https://github.com/Yosef-AlSabbah/Django-E-Learning-Platform-with-CMS-and-Caching">{% translate "Source code" %}</a>
     </nav>
+    <form class="languages" action="{% url 'set_language' %}" method="post">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      {% for code, _ in LANGUAGES %}
+        {% get_language_info for code as language %}
+        <button class="text-button" name="language" value="{{ code }}" lang="{{ code }}"{% if code == LANGUAGE_CODE %} aria-current="true"{% endif %}>{{ language.name_local|title }}</button>
+      {% endfor %}
+    </form>
   </div>
 </footer>
 <script type="module" src="{% static 'js/app.js' %}"></script>

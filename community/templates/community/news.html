@@ -3,7 +3,7 @@
   <section class="news" aria-labelledby="news-title">
     <h2 id="news-title">{% icon "megaphone" %}{% translate "News from your courses" %}</h2>
     <ul>
-      {% for item in news %}<li><a href="{{ item.get_absolute_url }}">{{ item.title }}</a> <span class="soft">{{ item.course.title }}, {{ item.created|date }}</span></li>{% endfor %}
+      {% for item in news %}<li><a href="{{ item.get_absolute_url }}">{{ item.title }}</a> <span class="soft"><bdi>{{ item.course.title }}</bdi> <span class="when">{{ item.created|date }}</span></span></li>{% endfor %}
     </ul>
   </section>
 {% endif %}

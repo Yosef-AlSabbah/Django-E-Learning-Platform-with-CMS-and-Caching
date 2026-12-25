@@ -24,6 +24,22 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
 
+  translations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: sudo apt-get update -q && sudo apt-get install -yq gettext
+      - run: pip install -r requirements.txt
+      - name: Compiled files match their sources
+        env:
+          DEBUG: "True"
+        run: |
+          python manage.py compilemessages --ignore .venv
+          git diff --exit-code
+
   test:
     runs-on: ubuntu-latest
     strategy:
