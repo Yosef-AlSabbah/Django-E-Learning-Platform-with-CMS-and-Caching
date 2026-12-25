@@ -1,47 +1,149 @@
+<div align="center">
+
 # Django e-learning platform
 
+**A free, open source site for teaching and learning.**<br>
+Write courses, quiz your students, talk to the class, and hand out certificates, on your own server.
+
 [![CI](https://github.com/Yosef-AlSabbah/django-elearning/actions/workflows/ci.yml/badge.svg)](https://github.com/Yosef-AlSabbah/django-elearning/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Yosef-AlSabbah/django-elearning?color=2340c8)](https://github.com/Yosef-AlSabbah/django-elearning/releases)
+[![Python 3.12 to 3.14](https://img.shields.io/badge/python-3.12_to_3.14-2340c8.svg)](#quick-start)
+[![Django 5.2 LTS](https://img.shields.io/badge/django-5.2_LTS-1f6b52.svg)](https://www.djangoproject.com/)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-2340c8.svg)](LICENSE)
 
-A free, open source site for teaching and learning. Instructors write courses with text, pictures, videos, files and quizzes. Students work through them at their own pace, talk to their class, and earn a certificate. You run it on your own computer or server, with no paid service.
+[Tour](#tour) · [Quick start](#quick-start) · [Configuration](#configuration) · [Architecture](#architecture) · [API](#api) · [Deployment](#deployment) · [Contributing](#contributing)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/readme-dark.webp">
-  <img src="docs/screenshots/readme-light.webp" alt="The home page: a large headline and three illustrated course covers">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/home-dark.webp">
+  <img src="docs/screenshots/home-light.webp" alt="The home page: a large headline next to three illustrated course covers">
 </picture>
 
-[Features](#features) · [Quick start](#quick-start) · [Configuration](#configuration) · [Architecture](#architecture) · [API](#api) · [Testing](#testing) · [Deployment](#deployment) · [Roadmap](#roadmap) · [Contributing](#contributing)
+</div>
 
-## Features
+- **Complete.** Courses, quizzes, progress, live chat, announcements, reviews and certificates work together from the start.
+- **Yours.** It runs on your own computer or server, with no paid service and no code or fonts from other servers.
+- **Light.** Ordinary HTML and a little plain JavaScript. There is no front-end framework and nothing to build.
+- **For everyone.** English and Arabic, light and dark, phone and desktop, mouse and keyboard.
 
-**For students**
+Try it with example courses in a few minutes: [quick start](#quick-start).
 
-- A course catalogue with search, subjects, ratings and generated covers
-- Lessons that open where you stopped, with progress for every course
-- Quizzes that grade themselves and explain the answers once you pass
-- A live chat, announcements and reviews in every course
-- Certificates with a public link, ready to print
+## Tour
 
-**For instructors**
+From the home page to a certificate:
 
-- Courses made of modules, with text in Markdown, pictures, YouTube, Vimeo or uploaded videos, and files
-- Reordering by dragging, or with buttons and the keyboard
-- Drafts, so nobody sees a course before it is ready
-- An overview of each student's progress and quiz results
-- Chat moderation
+<div align="center">
+<img src="docs/screenshots/tour.gif" width="800" alt="A tour in eight steps: the home page, the catalogue, a course, a lesson, a quiz, its result, the class chat and a certificate">
+</div>
 
-**For everyone**
+### Find a course
 
-- Light and dark themes, on phones and desktops
-- English and Arabic, including right-to-left layouts
-- Use by keyboard and with reduced motion. An automated accessibility check covers the main pages in both themes.
-- Small, quick pages: no front-end framework, and no code or fonts from other servers
+Search by topic, title or instructor, pick a subject, or sort by rating. The site draws a cover for every course, so none looks empty.
 
-| | |
-|---|---|
-| ![A lesson with text and code, in both themes and on a phone](docs/screenshots/lesson.webp) **Lesson** | ![A course page with its modules and reviews](docs/screenshots/course.webp) **Course page** |
-| ![A quiz with several kinds of question](docs/screenshots/quiz.webp) **Quiz** | ![The class chat](docs/screenshots/chat.webp) **Class chat** |
-| ![The instructor's view of a module, with its lessons and quiz](docs/screenshots/teaching.webp) **Teaching** | ![The site in Arabic, read from right to left](docs/screenshots/arabic.webp) **Arabic** |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/catalogue-dark.webp">
+  <img src="docs/screenshots/catalogue-light.webp" alt="The catalogue: a search field, subjects and illustrated course covers with ratings">
+</picture>
+
+### Learn at your own pace
+
+Lessons hold text, code, pictures, videos and files. Every course remembers where you stopped and shows how much is done.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/lesson-dark.webp">
+  <img src="docs/screenshots/lesson-light.webp" alt="A lesson with text and code, next to the list of modules and the progress">
+</picture>
+<br><b>A lesson</b>, with the way through the course beside it
+</td>
+<td width="50%" valign="top">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/my-learning-dark.webp">
+  <img src="docs/screenshots/my-learning-light.webp" alt="The start page of a student: news from the courses and the course to continue">
+</picture>
+<br><b>My learning</b>, with news and the course to continue
+</td>
+</tr>
+</table>
+
+### Practise, ask, finish
+
+Quizzes grade themselves and explain the answers once you pass. Every course has a live chat. At the end there is a certificate with a public link, ready to print.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/quiz-dark.webp">
+  <img src="docs/screenshots/quiz-light.webp" alt="A quiz with questions that have one or several right answers">
+</picture>
+<br><b>A quiz</b>, with one or several right answers
+</td>
+<td width="50%" valign="top">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/result-dark.webp">
+  <img src="docs/screenshots/result-light.webp" alt="The result of a quiz: 100 percent, passed, with an explanation of each answer">
+</picture>
+<br><b>The result</b>, with explanations
+</td>
+</tr>
+</table>
+<table>
+<tr>
+<td width="50%" valign="top">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/chat-dark.webp">
+  <img src="docs/screenshots/chat-light.webp" alt="The live chat of a class">
+</picture>
+<br><b>Class chat</b>, live and with its history
+</td>
+<td width="50%" valign="top">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/certificate-dark.webp">
+  <img src="docs/screenshots/certificate-light.webp" alt="A certificate with the name of the student, the course, the instructor and a link to check it">
+</picture>
+<br><b>A certificate</b> that anyone can check
+</td>
+</tr>
+</table>
+
+### Teach
+
+Build a course from modules, and reorder everything by dragging or with the keyboard. Work on a draft until it is ready. Then follow the progress of every student, post announcements and moderate the chat.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/teaching-dark.webp">
+  <img src="docs/screenshots/teaching-light.webp" alt="The page of a module for its instructor, with lessons, quizzes and buttons to add more">
+</picture>
+<br><b>A course in the making</b>
+</td>
+<td width="50%" valign="top">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/students-dark.webp">
+  <img src="docs/screenshots/students-light.webp" alt="The students of a course with their progress, the average and the rating">
+</picture>
+<br><b>The class</b> and its progress
+</td>
+</tr>
+</table>
+
+### On a phone, and in Arabic
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/phones-dark.webp">
+  <img src="docs/screenshots/phones-light.webp" alt="Four phone screens: the home page, my learning, a lesson and the class chat">
+</picture>
+
+Arabic is a full translation with a layout that runs from right to left. Visitors get the language of their browser and can switch at the bottom of each page.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/arabic-dark.webp">
+  <img src="docs/screenshots/arabic-light.webp" alt="The home page in Arabic, read from right to left">
+</picture>
 
 ## Quick start
 
@@ -109,6 +211,16 @@ Settings come from environment variables or a `.env` file. [`.env.example`](.env
 ## Architecture
 
 The project is one Django site. It serves pages and the chat's WebSocket through [Daphne](https://github.com/django/daphne). Pages are ordinary HTML with a little plain JavaScript, so there is nothing to build.
+
+```mermaid
+flowchart LR
+    B([Browser]) -->|pages and chat| D
+    A([Apps and scripts]) -->|REST API| D
+    D[Daphne] --> P["Django apps<br>courses, students, quizzes<br>chat, community, accounts"]
+    P -.->|for several processes| R[("Redis")]
+    P --> DB[("SQLite or PostgreSQL")]
+    P --> F["Uploaded files"]
+```
 
 | Folder | Responsible for |
 |---|---|
