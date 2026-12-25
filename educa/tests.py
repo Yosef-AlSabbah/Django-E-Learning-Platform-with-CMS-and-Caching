@@ -1,7 +1,7 @@
 import os
-import re
 import subprocess
 import sys
+from html.parser import HTMLParser
 
 from django.conf import settings
 from django.test import SimpleTestCase, TestCase, override_settings
@@ -34,6 +34,22 @@ class ProductionSettingsTests(SimpleTestCase):
         self.assertEqual(redis_check(None)[0].id, 'educa.W001')
 
 
+class InlineScripts(HTMLParser):
+    """Collects the type of every script written into a page."""
+
+    @classmethod
+    def types_in(cls, html):
+        parser = cls()
+        parser.types = []
+        parser.feed(html)
+        return parser.types
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'script' and 'src' not in attrs:
+            self.types.append(attrs.get('type'))
+
+
 class ContentSecurityPolicyTests(TestCase):
     def test_scripts_only_come_from_this_site(self):
         for name in ('home', 'login', 'api:docs', 'admin:login'):
@@ -41,5 +57,5 @@ class ContentSecurityPolicyTests(TestCase):
             policy = response['Content-Security-Policy']
             self.assertIn("script-src 'self' 'inline-speculation-rules';", policy)
             self.assertIn("frame-ancestors 'none'", policy)
-            for script in re.findall(r'<script(?![^>]*\bsrc=)([^>]*)>', response.content.decode()):
-                self.assertRegex(script, 'speculationrules|json', name)
+            for script in InlineScripts.types_in(response.content.decode()):
+                self.assertIn(script, ('speculationrules', 'application/json'), name)
