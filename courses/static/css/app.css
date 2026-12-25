@@ -724,3 +724,30 @@ fieldset { min-inline-size: 0; }
 .table td { white-space: nowrap; }
 .quiz-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-block-start: 1.5rem; padding: 1.25rem; border: 2px solid var(--ink); border-radius: var(--radius); }
 .quiz-card h2 { font-size: 1.25rem; }
+
+/* Reviews, announcements and students */
+
+.stars { display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stars .icon { color: var(--primary); fill: currentcolor; }
+.news .soft { display: block; }
+.stars .soft { font-weight: 400; }
+.reviews { display: grid; gap: 1.4rem; padding: 0; list-style: none; }
+.reviews .meta strong { color: var(--ink); }
+.plain legend { font-weight: 600; }
+.rating { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-start: 0.5rem; }
+.rating input { position: absolute; opacity: 0; }
+.rating span { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.6rem 0.95rem; border: 2px solid var(--line); border-radius: var(--radius); font-weight: 600; cursor: pointer; }
+.rating :checked + span { border-color: var(--primary); background: var(--tint); }
+.rating :checked + span .icon { fill: currentcolor; }
+.rating :focus-visible + span { outline: 3px solid var(--primary); outline-offset: 2px; }
+.announcement { padding-block: 1.5rem; border-block-start: 1px solid var(--line); scroll-margin-block-start: 5rem; }
+.announcement .prose { margin-block: 0.75rem; }
+.news { margin-block-end: 2.5rem; padding: 1.25rem 1.5rem; border-radius: var(--radius); background: var(--tint); }
+.news h2 { display: flex; align-items: center; gap: 0.6rem; font-size: 1.2rem; }
+.news ul { display: grid; gap: 0.5rem; margin-block-start: 0.75rem; padding: 0; list-style: none; }
+.figures { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin-block: 1.25rem; }
+.figures dt { color: var(--soft); }
+.figures dd { margin: 0; font: 700 clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem)/1.2 var(--display); }
+.table progress { inline-size: 7rem; accent-color: var(--good); vertical-align: middle; }
+.chat-earlier { align-self: center; }
+.message .text-button { font-size: inherit; }

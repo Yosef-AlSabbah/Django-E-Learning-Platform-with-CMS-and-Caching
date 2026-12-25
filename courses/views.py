@@ -5,7 +5,8 @@ from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.core.paginator import Paginator
 from django.db import transaction
-from django.db.models import Count, Q
+from django.db.models import Avg, Count, F, OuterRef, Q, Subquery
+from django.db.models.functions import Coalesce
 from django.http import FileResponse, Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse, reverse_lazy
@@ -15,6 +16,7 @@ from django.views.generic.base import TemplateResponseMixin, View
 from django.views.generic.edit import CreateView, DeleteView, UpdateView
 from django.views.generic.list import ListView
 
+from community.models import Review
 from students.forms import CourseEnrollForm
 
 from .caching import cached_catalogue
@@ -60,7 +62,13 @@ class ManageCourseListView(OwnerCourseMixin, ListView):
     template_name = 'courses/manage/course/list.html'
 
     def get_queryset(self):
-        return super().get_queryset().select_related('subject').prefetch_related('modules')
+        return (
+            super()
+            .get_queryset()
+            .select_related('subject')
+            .prefetch_related('modules')
+            .annotate(total_students=Count('students'))
+        )
 
 
 class CourseCreateView(OwnerCourseMixin, OwnerEditMixin, CreateView):
@@ -296,11 +304,25 @@ def published_courses():
     return Count('courses', filter=Q(courses__status=Course.Status.PUBLISHED))
 
 
+def per_course(model, value):
+    """An aggregate over the rows of one course.
+
+    A subquery, because joining modules, reviews and students in one query
+    multiplies their rows.
+    """
+    rows = model.objects.filter(course=OuterRef('pk')).order_by().values('course')
+    return Subquery(rows.annotate(result=value).values('result'))
+
+
 def catalogue():
     return (
         Course.objects.published()
         .select_related('subject', 'owner')
-        .annotate(total_modules=Count('modules', distinct=True))
+        .annotate(
+            total_modules=Coalesce(per_course(Module, Count('pk')), 0),
+            rating=per_course(Review, Avg('rating')),
+            total_reviews=Coalesce(per_course(Review, Count('pk')), 0),
+        )
     )
 
 
@@ -321,6 +343,7 @@ class CourseListView(TemplateResponseMixin, View):
         'newest': ('-created', '-pk'),
         # Enrolments do not refresh the cache, so this may lag a few minutes.
         'popular': ('-total_students', '-created', '-pk'),
+        'rated': (F('rating').desc(nulls_last=True), '-total_reviews', '-pk'),
     }
 
     def get_courses(self, subject, words, order):
@@ -337,7 +360,9 @@ class CourseListView(TemplateResponseMixin, View):
                 | Q(pk__in=Module.objects.filter(title__icontains=word).values('course'))
             )
         if order == 'popular':
-            courses = courses.annotate(total_students=Count('students', distinct=True))
+            courses = courses.annotate(
+                total_students=Coalesce(per_course(Course.students.through, Count('pk')), 0)
+            )
         return courses.order_by(*self.orders[order])
 
     def get(self, request, *args, **kwargs):

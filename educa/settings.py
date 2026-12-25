@@ -57,6 +57,7 @@ INSTALLED_APPS = [
     'students.apps.StudentsConfig',
     'chat.apps.ChatConfig',
     'quizzes.apps.QuizzesConfig',
+    'community.apps.CommunityConfig',
     'rest_framework',
 ]
 

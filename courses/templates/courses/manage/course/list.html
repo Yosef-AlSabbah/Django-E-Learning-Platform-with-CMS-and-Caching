@@ -13,7 +13,7 @@
         <div class="notebook" aria-hidden="true">{% cover_art course.slug course.subject_id %}</div>
         <div class="grow">
           <h2>{{ course.title }}</h2>
-          <p class="meta">{% block course_meta %}{% if course.is_published %}<span class="tag good">{% translate "Published" %}</span>{% else %}<span class="tag">{% translate "Draft" %}</span>{% endif %}<span>{{ course.subject.title }}</span>{% endblock %}</p>
+          <p class="meta">{% if course.is_published %}<span class="tag good">{% translate "Published" %}</span>{% else %}<span class="tag">{% translate "Draft" %}</span>{% endif %}<span>{{ course.subject.title }}</span><span>{% blocktranslate count total=course.total_students %}{{ total }} student{% plural %}{{ total }} students{% endblocktranslate %}</span></p>
         </div>
         <div class="row">
           {% with module=course.modules.first %}
@@ -21,6 +21,7 @@
           {% endwith %}
           <a href="{% url 'course_module_update' course.id %}">{% translate "Modules" %}</a>
           <a href="{% url 'course_edit' course.id %}">{% translate "Details" %}</a>
+          <a href="{% url 'community:roster' course.id %}">{% translate "Students" %}</a>
           <a href="{{ course.get_absolute_url }}">{% translate "View" %}</a>
         </div>
       </li>

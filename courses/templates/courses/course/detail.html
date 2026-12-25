@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load course i18n %}
+{% load community course i18n %}
 {% block title %}{{ course.title }}{% endblock %}
 {% block meta %}<meta name="description" content="{{ course.overview|truncatechars:155 }}">{% endblock %}
 {% block content %}
@@ -34,7 +34,6 @@
       </p>
     </div>
     <div class="prose">{{ course.overview|markdown }}</div>
-    {% block course_extra %}{% endblock %}
     <section class="stack">
       <h2>{% translate "What you will cover" %}</h2>
       {% if modules %}
@@ -47,7 +46,7 @@
         <p class="soft">{% translate "The instructor has not added any modules yet." %}</p>
       {% endif %}
     </section>
-    {% block course_end %}{% endblock %}
+    {% course_reviews course %}
   </div>
 </div>
 {% endblock %}

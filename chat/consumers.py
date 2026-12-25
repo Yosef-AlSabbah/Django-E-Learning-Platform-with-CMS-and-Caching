@@ -4,6 +4,7 @@ from collections import deque
 
 from channels.db import database_sync_to_async
 from channels.generic.websocket import AsyncWebsocketConsumer
+from django.utils import timezone
 
 from chat.models import Message
 from courses.models import Course
@@ -42,10 +43,17 @@ class ChatConsumer(AsyncWebsocketConsumer):
 
     async def receive(self, text_data=None, bytes_data=None):
         try:
-            content = json.loads(text_data)['message']
-        except (TypeError, ValueError, KeyError):
+            data = json.loads(text_data)
+        except (TypeError, ValueError, RecursionError):
+            data = None
+        if not isinstance(data, dict):
             await self.send_error('invalid')
-            return
+        elif 'remove' in data:
+            await self.remove_message(data['remove'])
+        else:
+            await self.add_message(data.get('message'))
+
+    async def add_message(self, content):
         if not isinstance(content, str) or not content.strip():
             await self.send_error('invalid')
             return
@@ -65,20 +73,36 @@ class ChatConsumer(AsyncWebsocketConsumer):
         message = await Message.objects.acreate(
             user=self.user, course_id=self.course_id, content=content
         )
+        await self.channel_layer.group_send(self.room_group_name, message.as_event())
+
+    async def remove_message(self, message_id):
+        if not isinstance(message_id, int) or not await self.hide(message_id):
+            await self.send_error('not_removed')
+            return
         await self.channel_layer.group_send(
-            self.room_group_name,
-            {
-                'type': 'chat_message',
-                'id': message.pk,
-                'message': message.content,
-                'user': self.user.get_username(),
-                'name': self.user.get_full_name() or self.user.get_username(),
-                'datetime': message.sent_on.isoformat(),
-            },
+            self.room_group_name, {'type': 'chat_removed', 'id': message_id}
         )
+
+    @database_sync_to_async
+    def hide(self, message_id):
+        """Students remove their own messages; the instructor removes any."""
+        course = Course.objects.filter(pk=self.course_id).first()
+        if course is None or not course.can_access(self.user):
+            return False
+        messages = course.chat_messages.visible().filter(pk=message_id)
+        if not course.can_moderate(self.user):
+            messages = messages.filter(user=self.user)
+        return messages.update(removed_on=timezone.now(), removed_by=self.user)
 
     async def chat_message(self, event):
         await self.send(text_data=json.dumps(event))
+
+    async def chat_removed(self, event):
+        await self.send(text_data=json.dumps(event))
+
+    async def enrolment_ended(self, event):
+        if self.user.pk in event['users'] and not await self.can_access():
+            await self.close(code=NOT_ALLOWED)
 
     async def send_error(self, code):
         await self.send(text_data=json.dumps({'type': 'error', 'code': code}))

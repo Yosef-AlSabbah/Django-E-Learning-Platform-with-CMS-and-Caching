@@ -1,10 +1,11 @@
-{% load course i18n %}<li class="course-card">
+{% load community course i18n %}<li class="course-card">
   {% include "includes/cover.html" %}
   <div>
     <h2 class="card-title"><a href="{{ course.get_absolute_url }}">{{ course.title }}</a></h2>
     <p class="meta">
       <span>{{ course.owner|person }}</span>
       <span>{% blocktranslate count total=course.total_modules %}{{ total }} module{% plural %}{{ total }} modules{% endblocktranslate %}</span>
+      {% if course.rating %}{% stars course.rating course.total_reviews %}{% endif %}
     </p>
   </div>
 </li>

@@ -1,0 +1,1 @@
+{% load course i18n %}<span class="stars">{% icon "star" %}<span class="visually-hidden">{% translate "Rating, out of 5:" %}</span> {{ rating|floatformat:"-1" }}{% if total %} <span class="soft">({{ total }}<span class="visually-hidden"> {% blocktranslate count total=total %}review{% plural %}reviews{% endblocktranslate %}</span>)</span>{% endif %}</span>

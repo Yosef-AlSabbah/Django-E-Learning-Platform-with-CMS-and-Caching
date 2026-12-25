@@ -7,6 +7,7 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
 from chat.models import Message
+from community.models import Announcement, Review
 from courses import demo
 from courses.models import Content, Course, File, Image, Module, Subject, Text, Video
 from quizzes.models import Choice, Question, Quiz
@@ -64,6 +65,12 @@ class Command(BaseCommand):
                 self.create_quiz(course.modules.get(title=module_title), title, questions)
             # The student account keeps two courses to discover.
             course.students.add(*(students[1:] if position < 2 else students[: position + 1]))
+            for title, body in demo.ANNOUNCEMENTS.get(course.slug, []):
+                Announcement.objects.create(course=course, title=title, body=body)
+            for username, rating, text in demo.REVIEWS.get(course.slug, []):
+                Review.objects.create(
+                    course=course, user=people[username], rating=rating, text=text
+                )
             for username, text in demo.CHAT.get(course.slug, []):
                 Message.objects.create(user=people[username], course=course, content=text)
 

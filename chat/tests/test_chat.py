@@ -4,6 +4,7 @@ from channels.testing import WebsocketCommunicator
 from django.contrib.auth.models import AnonymousUser
 from django.test import Client, TestCase, TransactionTestCase, override_settings
 from django.urls import reverse
+from django.utils import timezone
 
 from chat.consumers import MAX_MESSAGE_LENGTH, RATE_LIMIT, ChatConsumer
 from chat.models import Message
@@ -29,6 +30,32 @@ class ChatPageTests(TestCase):
         Message.objects.create(user=self.student, course=self.course, content='<script>x</script>')
         self.client.force_login(self.student)
         self.assertContains(self.client.get(self.url), '&lt;script&gt;x&lt;/script&gt;')
+
+    def test_earlier_and_missed_messages(self):
+        messages = [
+            Message.objects.create(user=self.student, course=self.course, content=f'Line {n}')
+            for n in range(55)
+        ]
+        messages[3].removed_on = timezone.now()
+        messages[3].save()
+        Message.objects.create(user=self.student, course=make_course(), content='Elsewhere')
+        self.client.force_login(self.student)
+        page = self.client.get(self.url)
+        self.assertContains(page, 'Show earlier messages')
+        self.assertNotContains(page, 'Line 3<')
+        url = reverse('chat:course_messages', args=[self.course.pk])
+        earlier = self.client.get(url, {'before': messages[5].pk}).json()
+        self.assertEqual(
+            [item['message'] for item in earlier['messages']],
+            ['Line 0', 'Line 1', 'Line 2', 'Line 4'],
+        )
+        self.assertFalse(earlier['more'])
+        missed = self.client.get(url, {'after': messages[53].pk}).json()
+        self.assertEqual([item['message'] for item in missed['messages']], ['Line 54'])
+        self.assertEqual(self.client.get(url, {'before': 'x'}).status_code, 400)
+        self.assertEqual(self.client.get(url, {'before': '9' * 40}).status_code, 200)
+        self.client.force_login(make_user())
+        self.assertEqual(self.client.get(url).status_code, 403)
 
     def test_unknown_course(self):
         client = Client()
@@ -70,6 +97,42 @@ class ChatSocketTests(TransactionTestCase):
         self.assertEqual((stored.content, stored.pk), ('Hello', received['id']))
         await sender.disconnect()
         await reader.disconnect()
+
+    @async_to_sync
+    async def test_removing_messages(self):
+        create = Message.objects.acreate
+        mine = await create(user=self.student, course=self.course, content='Mine')
+        other = await create(user=self.course.owner, course=self.course, content='Not mine')
+        student, owner = self.socket(self.student), self.socket(self.course.owner)
+        await student.connect()
+        await owner.connect()
+        for bad in (other.pk, 'x', 10**30, None):
+            await student.send_json_to({'remove': bad})
+            self.assertEqual((await student.receive_json_from())['code'], 'not_removed')
+        await student.send_json_to({'remove': mine.pk})
+        for socket in (student, owner):
+            self.assertEqual(
+                await socket.receive_json_from(), {'type': 'chat_removed', 'id': mine.pk}
+            )
+        mine2 = await create(user=self.student, course=self.course, content='Rude')
+        await owner.send_json_to({'remove': mine2.pk})
+        self.assertEqual((await student.receive_json_from())['id'], mine2.pk)
+        await mine2.arefresh_from_db()
+        self.assertEqual(mine2.removed_by_id, self.course.owner_id)
+        self.assertEqual(await Message.objects.visible().acount(), 1)
+        await student.disconnect()
+        await owner.disconnect()
+
+    @async_to_sync
+    async def test_chat_closes_when_a_student_leaves(self):
+        student, owner = self.socket(self.student), self.socket(self.course.owner)
+        await student.connect()
+        await owner.connect()
+        await database_sync_to_async(self.course.students.remove)(self.student)
+        closed = await student.receive_output()
+        self.assertEqual((closed['type'], closed['code']), ('websocket.close', 4403))
+        self.assertTrue(await owner.receive_nothing())
+        await owner.disconnect()
 
     @async_to_sync
     async def test_bad_messages_are_refused(self):

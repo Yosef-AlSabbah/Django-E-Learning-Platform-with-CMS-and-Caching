@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load course i18n %}
+{% block title %}{% blocktranslate with title=course.title %}Review: {{ title }}{% endblocktranslate %}{% endblock %}
+{% block content %}
+<div class="narrow stack">
+  <p><a href="{{ course.get_absolute_url }}">{{ course.title }}</a></p>
+  <h1>{% translate "How was the course?" %}</h1>
+  <form class="form panel" method="post" novalidate>
+    {% csrf_token %}
+    <fieldset class="plain" {% if form.rating.errors %}aria-describedby="rating-error"{% endif %}>
+      <legend>{{ form.rating.label }}</legend>
+      <p class="field-hint">{% translate "1 is poor, 5 is excellent." %}</p>
+      <div class="rating">
+        {% for option in form.rating %}<label>{{ option.tag }}<span>{% icon "star" %}{{ option.choice_label }}</span></label>{% endfor %}
+      </div>
+      {% for error in form.rating.errors %}<p class="field-error" id="rating-error">{{ error }}</p>{% endfor %}
+    </fieldset>
+    <div class="field">
+      <label for="{{ form.text.id_for_label }}">{{ form.text.label }} <span class="soft">({% translate "optional" %})</span></label>
+      {{ form.text }}
+      {% for error in form.text.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+      <p class="field-hint">{% translate "Everyone can read it, next to your name." %}</p>
+    </div>
+    <div class="form-actions">
+      <button class="button" type="submit">{% translate "Save review" %}</button>
+      {% if review %}<button class="button danger" type="submit" name="delete" value="1">{% translate "Delete review" %}</button>{% endif %}
+      <a class="button secondary" href="{{ course.get_absolute_url }}">{% translate "Cancel" %}</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
