@@ -57,14 +57,5 @@ class PasswordChangeView(auth_views.PasswordChangeView):
     success_url = reverse_lazy('profile')
 
     def form_valid(self, form):
-        response = super().form_valid(form)
-        Token.objects.filter(user=form.user).delete()
         messages.success(self.request, _('Your password is changed.'))
-        return response
-
-
-class PasswordResetConfirmView(auth_views.PasswordResetConfirmView):
-    def form_valid(self, form):
-        response = super().form_valid(form)
-        Token.objects.filter(user=form.user).delete()
-        return response
+        return super().form_valid(form)

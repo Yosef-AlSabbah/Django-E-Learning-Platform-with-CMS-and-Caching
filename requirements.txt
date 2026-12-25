@@ -6,7 +6,7 @@ Django==5.2.20
 djangorestframework==3.18.3
 drf-spectacular-sidecar==2026.10.1
 drf-spectacular==0.30.0
-Markdown==3.11.4
+Markdown==3.11.5
 nh3==0.3.8
 pillow==13.0.0
 psycopg[binary,pool]==3.3.11

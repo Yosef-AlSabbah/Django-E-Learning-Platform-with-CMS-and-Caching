@@ -95,7 +95,7 @@ Settings come from environment variables or a `.env` file. [`.env.example`](.env
 | `DATABASE_POOL_SIZE` | `10` | Connections each process keeps open to PostgreSQL |
 | `REDIS_URL` | none | Cache and chat for several processes. One process works without it. |
 | `HTTPS` | `False` | Secure cookies, and a redirect from HTTP |
-| `BEHIND_PROXY` | `False` | Trust the proxy's `X-Forwarded-Proto` header |
+| `BEHIND_PROXY` | `False` | Trust `X-Forwarded-Proto`, and the last address in `X-Forwarded-For`, from the proxy |
 | `HSTS_SECONDS` | `0` | How long browsers must insist on HTTPS |
 | `EMAIL_URL` | server log | Mail server for password resets, such as `smtp+tls://user:password@host:587` |
 | `DEFAULT_FROM_EMAIL` | `webmaster@localhost` | Sender of those messages |
@@ -156,7 +156,7 @@ pip install -r requirements-dev.txt
 python manage.py test --parallel
 ```
 
-The tests need neither Redis nor an internet connection. GitHub Actions runs them on Python 3.12, 3.13 and 3.14, and on PostgreSQL. It also checks style, migrations and translations, and starts the Docker image.
+The tests need neither Redis nor an internet connection. GitHub Actions runs them on Python 3.12, 3.13 and 3.14, and on PostgreSQL. It also checks style, migrations and translations, and starts the Docker image. CodeQL, a dependency review and pip-audit look for security problems on every pull request and once a week.
 
 ## Deployment
 
@@ -184,7 +184,7 @@ docker run -d --name educa --restart unless-stopped \
 ```
 
 1. Keep the secret key and use the same one next time. A new key signs everyone out.
-2. Put a web server with a certificate in front, such as Caddy or nginx. It must set `X-Forwarded-Proto` itself, replace any value sent by visitors, and pass on WebSocket connections under `/ws/`.
+2. Put a web server with a certificate in front, such as Caddy or nginx. It must set `X-Forwarded-Proto` itself, replacing any value sent by visitors, add the visitor's address to `X-Forwarded-For`, and pass on WebSocket connections under `/ws/`. Caddy does all of this on its own; nginx needs a line for each.
 3. Create an administrator: `docker exec -it educa python manage.py createsuperuser`.
 4. Set `EMAIL_URL`, or people cannot reset their password.
 5. Back up the database and the `/data` volume, which holds the uploads.

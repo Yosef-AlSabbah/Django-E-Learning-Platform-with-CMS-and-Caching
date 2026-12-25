@@ -4,6 +4,7 @@ from collections import deque
 
 from channels.db import database_sync_to_async
 from channels.generic.websocket import AsyncWebsocketConsumer
+from django.contrib.auth.models import User
 from django.utils import timezone
 
 from chat.models import Message
@@ -86,8 +87,8 @@ class ChatConsumer(AsyncWebsocketConsumer):
     @database_sync_to_async
     def hide(self, message_id):
         """Students remove their own messages; the instructor removes any."""
-        course = Course.objects.filter(pk=self.course_id).first()
-        if course is None or not course.can_access(self.user):
+        course = self.get_course()
+        if course is None:
             return False
         messages = course.chat_messages.visible().filter(pk=message_id)
         if not course.can_moderate(self.user):
@@ -116,5 +117,16 @@ class ChatConsumer(AsyncWebsocketConsumer):
 
     @database_sync_to_async
     def can_access(self):
+        return self.get_course() is not None
+
+    def get_course(self):
+        """The course, if the account may still use its chat.
+
+        The account is read again: it can be switched off while the page is open.
+        """
+        user = User.objects.filter(pk=self.user.pk, is_active=True).first()
         course = Course.objects.filter(pk=self.course_id).first()
-        return course is not None and course.can_access(self.user)
+        if user is None or course is None or not course.can_access(user):
+            return None
+        self.user = user
+        return course

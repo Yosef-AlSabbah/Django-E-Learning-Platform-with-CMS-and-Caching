@@ -7,6 +7,8 @@
   <title>{% block title %}{% endblock %} · {{ SITE_NAME }}</title>
   {% block meta %}{% endblock %}
   <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
+  {# Here and not in app.css, so the browser knows it before it shows the page. #}
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <script src="{% static 'js/theme.js' %}"></script>
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
 </head>

@@ -1,5 +1,6 @@
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
 from django.db.models import Avg
 from django.http import Http404
@@ -56,11 +57,15 @@ class AnnouncementListView(LoginRequiredMixin, TemplateView):
 
     template_name = 'community/announcements.html'
 
+    def teaches(self, course):
+        user = self.request.user
+        return course.owner_id == user.pk and user.has_perm(InstructorMixin.permission_required)
+
     def show(self, form=None):
         course = get_object_or_404(Course, pk=self.kwargs['pk'])
         if not course.can_access(self.request.user):
             raise Http404
-        teaches = course.owner_id == self.request.user.pk
+        teaches = self.teaches(course)
         page = Paginator(course.announcements.all(), 20).get_page(self.request.GET.get('page'))
         return self.render_to_response(
             {
@@ -76,6 +81,8 @@ class AnnouncementListView(LoginRequiredMixin, TemplateView):
 
     def post(self, request, *args, **kwargs):
         course = get_object_or_404(Course, pk=kwargs['pk'], owner=request.user)
+        if not self.teaches(course):
+            raise PermissionDenied
         form = AnnouncementForm(request.POST)
         if not form.is_valid():
             return self.show(form)

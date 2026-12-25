@@ -79,7 +79,7 @@ def validate_image(upload):
     error = ValidationError(_('Upload a valid JPEG, PNG, GIF or WebP image.'), code='image_type')
     try:
         upload.seek(0)
-        with Image.open(upload) as image:
+        with Image.open(upload, formats=list(IMAGE_FORMATS)) as image:
             image_format = image.format
             image.verify()
     except (UnidentifiedImageError, OSError, SyntaxError, ValueError, Image.DecompressionBombError):

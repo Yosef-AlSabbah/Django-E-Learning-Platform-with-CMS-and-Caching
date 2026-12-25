@@ -7,6 +7,7 @@ class AccountsConfig(AppConfig):
     name = 'accounts'
 
     def ready(self):
+        from . import signals  # noqa: F401
         from .instructors import create_instructor_group
 
         # Django only sends this signal for apps with models; groups belong to auth.

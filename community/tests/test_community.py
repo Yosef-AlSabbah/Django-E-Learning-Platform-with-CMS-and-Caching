@@ -120,3 +120,15 @@ class RosterTests(CommunityTestCase):
         self.assertFalse(self.course.students.exists())
         self.assertTrue(User.objects.filter(pk=self.student.pk).exists())
         self.assertContains(self.client.get(self.url('roster')), 'No students yet')
+
+
+class FormerInstructorTests(CommunityTestCase):
+    def test_cannot_post_announcements(self):
+        self.course.owner.groups.clear()
+        self.course.owner.user_permissions.clear()
+        self.client.force_login(User.objects.get(pk=self.course.owner_id))
+        url = self.url('announcements')
+        self.assertNotContains(self.client.get(url), 'Post to the class')
+        response = self.client.post(url, {'title': 'Hi', 'body': 'There'})
+        self.assertEqual(response.status_code, 403)
+        self.assertFalse(Announcement.objects.exists())

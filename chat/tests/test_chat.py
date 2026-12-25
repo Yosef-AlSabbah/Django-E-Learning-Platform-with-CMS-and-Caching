@@ -169,3 +169,12 @@ class ChatSocketTests(TransactionTestCase):
         await socket.send_json_to({'message': 'still here?'})
         self.assertEqual((await socket.receive_output())['type'], 'websocket.close')
         self.assertEqual(await Message.objects.acount(), 0)
+
+    @async_to_sync
+    async def test_switching_off_an_account_closes_its_chat(self):
+        socket = self.socket(self.student)
+        await socket.connect()
+        self.student.is_active = False
+        await self.student.asave()
+        self.assertEqual((await socket.receive_output())['type'], 'websocket.close')
+        self.assertFalse((await self.socket(self.student).connect())[0])

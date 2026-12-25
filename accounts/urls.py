@@ -4,7 +4,7 @@ from django.contrib.auth import views as auth_views
 from django.urls import path
 
 from . import views
-from .forms import SignInForm
+from .forms import ResetForm, SignInForm
 
 urlpatterns = [
     path(
@@ -19,7 +19,11 @@ urlpatterns = [
     path('become-instructor/', views.BecomeInstructorView.as_view(), name='become_instructor'),
     path('revoke-token/', views.RevokeTokenView.as_view(), name='revoke_token'),
     path('password-change/', views.PasswordChangeView.as_view(), name='password_change'),
-    path('password-reset/', auth_views.PasswordResetView.as_view(), name='password_reset'),
+    path(
+        'password-reset/',
+        auth_views.PasswordResetView.as_view(form_class=ResetForm),
+        name='password_reset',
+    ),
     path(
         'password-reset/sent/',
         auth_views.PasswordResetDoneView.as_view(),
@@ -27,7 +31,7 @@ urlpatterns = [
     ),
     path(
         'reset/<uidb64>/<token>/',
-        views.PasswordResetConfirmView.as_view(),
+        auth_views.PasswordResetConfirmView.as_view(),
         name='password_reset_confirm',
     ),
     path(

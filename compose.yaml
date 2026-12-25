@@ -19,13 +19,13 @@ services:
         condition: service_healthy
 
   db:
-    image: postgres:17-alpine
+    image: postgres:18-alpine
     environment:
       POSTGRES_DB: educa
       POSTGRES_USER: educa
       POSTGRES_PASSWORD: educa
     volumes:
-      - database:/var/lib/postgresql/data
+      - database:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U educa"]
       interval: 3s

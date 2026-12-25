@@ -48,6 +48,12 @@ Changes that people who use or run the platform will notice. The format follows 
 
 ### Security
 
+- A Content-Security-Policy: pages only run scripts from the site itself.
+- Switching off an account closes its chats at once. Any change of password signs apps out.
+- Behind a proxy, wrong passwords are counted for each visitor's own address.
+- People who left the Instructors group can no longer post announcements.
+- One password-reset message to the same account every two minutes.
+- CodeQL, dependency review and pip-audit run on every pull request.
 - Production refuses to start with the secret key published in the git history.
 - Instructor pages, chat connections and uploaded files check who is asking.
 - Chat messages can no longer run scripts in other people's browsers.

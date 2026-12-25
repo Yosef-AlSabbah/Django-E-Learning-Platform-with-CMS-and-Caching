@@ -149,3 +149,34 @@ class InstructorTests(AccountTestCase):
         group.permissions.clear()
         create_instructor_group(using='default')
         self.assertFalse(group.permissions.exists())
+
+
+class SafetyTests(AccountTestCase):
+    def test_password_set_by_an_administrator_signs_apps_out(self):
+        Token.objects.create(user=self.user)
+        self.user.first_name = 'Ada'
+        self.user.save()
+        self.assertTrue(Token.objects.exists())
+        self.user.set_password(NEW_PASSWORD)
+        self.user.save()
+        self.assertFalse(Token.objects.exists())
+
+    def test_inbox_is_not_flooded(self):
+        for _ in range(3):
+            response = self.client.post(reverse('password_reset'), {'email': 'ada@example.com'})
+            self.assertRedirects(response, reverse('password_reset_done'))
+        self.assertEqual(len(mail.outbox), 1)
+
+    @override_settings(BEHIND_PROXY=True)
+    def test_strangers_behind_the_same_proxy_do_not_lock_anyone_out(self):
+        for number in range(MAX_FAILURES + 1):
+            # The first address is made up by the attacker, the last is the proxy's.
+            self.sign_in('wrong', HTTP_X_FORWARDED_FOR=f'10.1.1.{number}, 203.0.113.9')
+        blocked = self.sign_in(HTTP_X_FORWARDED_FOR='203.0.113.9')
+        self.assertContains(blocked, 'Too many attempts')
+        self.assertEqual(self.sign_in(HTTP_X_FORWARDED_FOR='198.51.100.7').status_code, 302)
+
+    def test_forwarded_addresses_are_ignored_without_a_proxy(self):
+        for number in range(MAX_FAILURES):
+            self.sign_in('wrong', HTTP_X_FORWARDED_FOR=f'10.1.1.{number}')
+        self.assertContains(self.sign_in(), 'Too many attempts')
